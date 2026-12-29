@@ -181,6 +181,11 @@ footer a{color:var(--accent2);}
 .mat-map a{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;padding:3px 12px;border-radius:6px;text-decoration:none;border:2px solid var(--card-border);color:var(--accent2);transition:all .2s;background:var(--paper);}
 .mat-map a:hover{border-color:var(--accent2);}
 code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.float-nav ~ .container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}}
+.opt-head span{overflow-wrap:anywhere;min-width:0;}
+.opt-head .opt-letter{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -213,8 +218,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <div class="container">
 
 <div class="prereq-banner">
-  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT PART OF THE ASSIGNMENTS</div>
-  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded, and none of it will appear in the course assignments</strong>（補充先備知識，不列入作業範圍）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
+  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT GRADED</div>
+  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded</strong>（補充先備知識，不列入成績）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
 </div>
 
 <!-- TOC -->
@@ -285,7 +290,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <div class="section-number">PREREQ P2.2 · LOGICAL OPERATORS &amp; PRECEDENCE</div>
   <h2>P2.2 Logical operators &amp; precedence</h2>
 
-  <p>The three <strong>Boolean operators</strong> — <code>and</code>, <code>or</code>, and <code>not</code> — operate on Boolean values and, like comparison operators, evaluate their expressions down to a single <code>True</code> or <code>False</code>. Python evaluates the left expression first, then the right one:</p>
+  <p>The three <strong>Boolean operators</strong> — <code>and</code>, <code>or</code>, and <code>not</code> — operate on Boolean values and, like comparison operators, evaluate their expressions down to a single <code>True</code> or <code>False</code>. Python evaluates the left expression first, and looks at the right one only if it still matters (<code>False and …</code> is already <code>False</code>):</p>
   <table class="cmp-table">
     <tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th></tr>
     <tr><td>True</td><td>True</td><td class="best">True</td><td class="best">True</td></tr>
@@ -360,7 +365,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <span class="line"><span class="kw">if</span> name == <span class="str">'Alice'</span>:</span>
 <span class="line">    <span class="fn">print</span>(<span class="str">'Hi, Alice.'</span>)</span>
 <span class="line"><span class="kw">elif</span> age &lt; <span class="num">12</span>:</span>
-<span class="line">    <span class="fn">print</span>(<span class="str">'You are not Alice, kidd.'</span>)</span>
+<span class="line">    <span class="fn">print</span>(<span class="str">'You are not Alice, kid.'</span>)</span>
 <span class="line"><span class="kw">else</span>:</span>
 <span class="line">    <span class="fn">print</span>(<span class="str">'You are neither Alice nor a little kid.'</span>)   <span class="com"># ← this branch runs</span></span></div>
   <div class="info-box">
@@ -493,7 +498,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <span class="line">    <span class="kw">for</span> column <span class="kw">in</span> <span class="fn">range</span>(__, __):</span>
 <span class="line">        <span class="fn">print</span>(<span class="str">'*'</span>, end=<span class="str">''</span>)</span>
 <span class="line">    <span class="fn">print</span>()</span></div>
-    <p style="margin-bottom:0;">Predict what the two blanks must be before you try — then check yourself in the notebook, where the exercise cell is waiting.</p>
+    <p style="margin-bottom:0;">Predict what the four blanks must be before you try — then check yourself in the notebook, where the exercise cell is waiting.</p>
   </div>
 </section>
 
@@ -532,7 +537,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="quiz">
   <div class="section-number">QUIZ · PREREQUISITE SELF-CHECK · NOT GRADED</div>
   <h2>Self-check quiz: 6 questions</h2>
-  <p>Purely for your own calibration — <strong>this quiz is not graded and not part of the course assignments</strong>. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
+  <p>Purely for your own calibration — <strong>this quiz is not graded</strong>. Questions marked <strong>MULTI</strong> have more than one correct option: find them all. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
   <div class="quiz-progress" id="quizProgress">Solved 0 / 6</div>
   <div id="quizContainer"></div>
 </section>
@@ -564,7 +569,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
     <tr><td>(4 &lt; 5) and (5 &lt; 6)</td><td>True</td><td class="tl">and needs both sides True; or needs at least one</td></tr>
     <tr><td>not (1 == 3) and (3 == 4)</td><td>False</td><td class="tl">precedence: not first, then and, then or</td></tr>
     <tr><td>0 &lt; x &lt; 5</td><td>chained</td><td class="tl">same as (x &gt; 0) and (x &lt; 5) — more concise</td></tr>
-    <tr><td>bool('') · bool(0) · bool(None)</td><td>False</td><td class="tl">falsy values — everything else is truthy</td></tr>
+    <tr><td>bool('') · bool(0) · bool(None)</td><td>False</td><td class="tl">falsy values, like any empty container ([], {}); most other values are truthy</td></tr>
   </table>
 
   <h3>Loop &amp; exit keywords</h3>
@@ -614,7 +619,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 </div><!-- /container -->
 
 <footer>
-  Scientific Computing with Python · Prerequisite P2: Flow Control · supplementary self-study — not graded, not part of the assignments<br>
+  Scientific Computing with Python · Prerequisite P2: Flow Control · supplementary self-study — not graded<br>
   Digest of <code>02_Flow_control.ipynb</code> · quiz &amp; flashcards from the notebook's own question bank
 </footer>
 <script>
@@ -652,7 +657,8 @@ function buildQuiz(containerId, progressId, data) {
     const q = data[+opt.dataset.q], a = q.answers[+opt.dataset.a];
     opt.classList.add('revealed', a.correct ? 'correct' : 'wrong');
     opt.querySelector('.opt-fb').textContent = (a.correct ? '✔ Correct: ' : '✘ Not quite: ') + a.feedback;
-    if (a.correct) {
+    const found = opt.parentElement.querySelectorAll('.quiz-opt.correct').length;
+    if (a.correct && found === q.answers.filter(x => x.correct).length) {
       solved.add(+opt.dataset.q);
       progress.textContent = `Solved ${solved.size} / ${data.length}`;
     }
@@ -694,7 +700,7 @@ const QUIZ_DATA = [
     { answer:"One or more.", correct:true, feedback:"Yes, a block must contain at least one statement and can have many statements." },
     { answer:"One or more, and each must contain the same number.", correct:false, feedback:"The blocks may contain different numbers of statements!" } ] },
   { question:"Which of the following is a Boolean expression? Select all that apply.", multi:true, answers:[
-    { answer:"True", correct:true, feedback:"A boolean expression is an expression that evaluates to a boolean value. True and False itsself are also expression!" },
+    { answer:"True", correct:true, feedback:"A boolean expression is an expression that evaluates to a boolean value. True and False themselves are also expressions!" },
     { answer:"3 == 4", correct:true, feedback:"The comparison between two numbers via == results in either True or False." },
     { answer:"3 + 4", correct:false, feedback:"3+4 evaluates to 7, which is a number, not a Boolean value. So it is an expression but not Boolean expression!" },
     { answer:"3 + 4 == 7", correct:true, feedback:"3+4 evaluates to 7. 7 == 7 then evaluates to True, which is a Boolean value." },
@@ -712,7 +718,7 @@ const QUIZ_DATA = [
     { answer:"x > 0 and < 5", correct:false, feedback:"Each comparison must be between exactly two values. In this case the right-hand expression < 5 lacks a value on its left." },
     { answer:"0 < x < 5", correct:true, feedback:"The expression is equivalent to writing ``x > 0 and x < 5``, but this chained comparison is even more concise!" },
     { answer:"x > 0 or x < 5", correct:false, feedback:"It will evaluate to true for all numbers that are either greater than 0 or less than 5. Because all numbers are either greater than 0 or less than 5, this expression will always be True!" },
-    { answer:"x > 0 and x < 5", correct:true, feedback:"Yes, with an ``and`` keyword both expressions must be true so the number must be greater than 0 an less than 5 for this expression to be true." } ] },
+    { answer:"x > 0 and x < 5", correct:true, feedback:"Yes, with the and keyword both expressions must be true so the number must be greater than 0 and less than 5 for this expression to be true." } ] },
   { question:"The following code contains an infinite loop. Which is the best explanation for why the loop does not terminate?", code:"n = 10 \nanswer = 1 \nwhile ( n > 0 ):\n    answer = answer + n\n    n = n + 1\nprint(answer)", answers:[
     { answer:"n starts at 10 and is incremented by 1 each time through the loop, so it will always be positive", correct:true, feedback:"The loop will run as long as n is positive. In this case, we can see that n will never become non-positive." },
     { answer:"answer starts at 1 and is incremented by n each time, so it will always be positive", correct:false, feedback:"While it is true that answer will always be positive, answer is not considered in the loop condition." },
@@ -735,7 +741,7 @@ const CARD_DATA = [
   {front:"repetition statement", back:"A loop that repeats a block of code until a condition is met (e.g., for or while loops)."},
   {front:"structured programming", back:"A style of programming that uses blocks, loops, and functions to create clear, logical code."},
   {front:"condition", back:"A boolean expression used to decide which code path to take."},
-  {front:"clause", back:"A part of a control structure, such as the condition part of an if-statement."},
+  {front:"clause", back:"The indented block of code under a header such as if, for, or while."},
   {front:"block of code", back:"A group of statements that are executed together, usually defined by indentation."},
   {front:"indentation", back:"Spaces at the beginning of a line that define blocks of code in Python."},
   {front:"control structures", back:"Constructs like loops and conditional statements that control the flow of execution."},

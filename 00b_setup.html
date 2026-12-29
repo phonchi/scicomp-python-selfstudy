@@ -273,6 +273,11 @@ a.mm-doc.placeholder{opacity:.55;cursor:default;pointer-events:none;border-style
 .check-item.done{background:#eafaf1;border-color:var(--accent3);color:#14532d;}
 .check-item.done::before{content:'✔';color:var(--accent3);}
 code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.float-nav ~ .container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}}
+.opt-head span{overflow-wrap:anywhere;min-width:0;}
+.opt-head .opt-letter{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -339,7 +344,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <div class="video-card">
     <div class="vc-tag">ORIENTATION VIDEOS</div>
     <div class="vc-file">1.0_Overview.mp4 · 0.1_Introduction to Colab.mp4</div>
-    <div class="vc-meta"><a class="vc-lms" data-video="1.0_Overview.mp4" href="#">📺 Watch on 網路大學</a></div>
+    <div class="vc-meta"><a class="vc-lms" data-video="1.0_Overview.mp4" href="#">📺 Overview</a> <a class="vc-lms" data-video="0.1_Introduction to Colab.mp4" href="#">📺 Introduction to Colab</a></div>
     <details>
       <summary>▸ What they cover</summary>
       <table class="vb-table">
@@ -368,7 +373,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   </ol>
   <div class="info-box green">
     <div class="info-label">✔ EVERY COURSE LIBRARY IS PRE-INSTALLED</div>
-    <p style="margin-bottom:0;">Colab already ships with <strong>all five libraries this course uses</strong> — NumPy, Matplotlib, SymPy, SciPy, and Pandas — so every notebook from Module 1 to Module 5 runs out of the box. (Each course notebook also starts with a package-check cell that installs anything missing.)</p>
+    <p style="margin-bottom:0;">Colab already ships with <strong>all five libraries this course uses</strong> — NumPy, Matplotlib, SymPy, SciPy, and Pandas — so every notebook from Module 1 to Module 5 works right away without setup. (Each course notebook also starts with a package-check cell that installs anything missing.)</p>
   </div>
   <div class="info-box warm">
     <div class="info-label">⚠ GOOD TO KNOW</div>
@@ -388,8 +393,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
     <li>Launch <strong>Jupyter Notebook</strong> (from Anaconda Navigator or by running <code>jupyter notebook</code> in a terminal), browse to the course folder, and open a notebook such as <code>01_Basic_NumPy.ipynb</code>.</li>
   </ol>
   <div class="info-box warm">
-    <div class="info-label">⚠ COMMON HICCUPS</div>
-    <p style="margin-bottom:0;">The installer is large (500&nbsp;MB+): allow 10–20 minutes and ~5&nbsp;GB of disk. If the download stalls, antivirus software or a restrictive network is the usual culprit — try another network. On Windows, prefer "Just Me" installation if you hit permission errors.</p>
+    <div class="info-label">⚠ COMMON PROBLEMS</div>
+    <p style="margin-bottom:0;">The installer is large (500&nbsp;MB+): allow 10–20 minutes and ~5&nbsp;GB of disk. If the download stalls, antivirus software or a restrictive network is the most common cause — try another network. On Windows, prefer "Just Me" installation if you hit permission errors.</p>
   </div>
   <div class="info-box">
     <div class="info-label">🎞 OPTIONAL · SLIDE MODE</div>
@@ -428,7 +433,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <table class="cmp-table">
     <tr><th>Feature</th><th>What it does</th></tr>
     <tr><td>Custom Instructions</td><td class="tl">Store your preferences — your style rules, which module you're on, "answer using only methods we've covered" — <em>at the notebook level</em>. The instructions travel with the notebook, so a study group can share one pre-configured assistant.</td></tr>
-    <tr><td>Learn Mode</td><td class="tl">Powered by Custom Instructions. When on, Gemini <strong>stops handing you finished code to copy-paste</strong>. Instead it answers with step-by-step guidance that breaks down the concept — like a tutor beside you, not a ghostwriter. Toggle it in the Gemini chat window.</td></tr>
+    <tr><td>Learn Mode</td><td class="tl">Powered by Custom Instructions. When on, Gemini <strong>stops handing you finished code to copy-paste</strong>. Instead it answers with step-by-step guidance that breaks down the concept — like a tutor beside you, not a tool that writes the code for you. Toggle it in the Gemini chat window.</td></tr>
   </table>
 
   <div class="info-box green">
@@ -466,7 +471,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
       <div class="check-item">I can open at least one course notebook (e.g. 01_Basic_NumPy.ipynb)</div>
       <div class="check-item">I ran the first code cell and saw its output</div>
       <div class="check-item">The five-library import check prints all versions without errors</div>
-      <div class="check-item">(Colab only, optional) I found the Gemini chat window and tried Learn Mode</div>
+      <div class="check-item optional">(Colab only, optional) I found the Gemini chat window and tried Learn Mode</div>
     </div>
     <div class="sandbox-result" id="checkResult"></div>
   </div>
@@ -499,7 +504,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
     <ul>
       <li>You can open and run a course notebook, and the five-library import check passes.</li>
       <li>You know where the videos, notebooks, and slides live (網路大學).</li>
-      <li>Bonus: your Colab Gemini is switched into tutor mode, not ghostwriter mode.</li>
+      <li>Bonus: your Colab Gemini is switched into tutor mode.</li>
     </ul>
     <p class="bb-next">NEXT ▸ Module 1 begins: NumPy — where the vectors and matrices from your math courses become objects you can actually compute with.</p>
   </div>
@@ -553,9 +558,9 @@ const DOC_URLS  = {};
 (function initChecklist(){
   const list = document.getElementById('checkList');
   const result = document.getElementById('checkResult');
-  const items = list.querySelectorAll('.check-item');
+  const items = list.querySelectorAll('.check-item:not(.optional)');
   function update(){
-    const done = list.querySelectorAll('.check-item.done').length;
+    const done = list.querySelectorAll('.check-item.done:not(.optional)').length;
     if (done === 0) result.innerHTML = '<span class="bad">0 / ' + items.length + '</span> click each item as you complete it';
     else if (done < items.length) result.innerHTML = '<span class="ok">' + done + ' / ' + items.length + '</span> keep going…';
     else result.innerHTML = '<span class="ok">✔ ' + done + ' / ' + items.length + '</span> environment ready — see you in Module 1! 🎉';

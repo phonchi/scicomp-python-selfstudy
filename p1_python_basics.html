@@ -181,6 +181,11 @@ footer a{color:var(--accent2);}
 .mat-map a{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;padding:3px 12px;border-radius:6px;text-decoration:none;border:2px solid var(--card-border);color:var(--accent2);transition:all .2s;background:var(--paper);}
 .mat-map a:hover{border-color:var(--accent2);}
 code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.float-nav ~ .container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}}
+.opt-head span{overflow-wrap:anywhere;min-width:0;}
+.opt-head .opt-letter{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -212,8 +217,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <div class="container">
 
 <div class="prereq-banner">
-  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT PART OF THE ASSIGNMENTS</div>
-  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded, and none of it will appear in the course assignments</strong>（補充先備知識，不列入作業範圍）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
+  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT GRADED</div>
+  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded</strong>（補充先備知識，不列入成績）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
 </div>
 
 <!-- TOC -->
@@ -289,14 +294,14 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
     <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
     <tr><td>+ − * </td><td class="tl">add, subtract, multiply</td><td>7 * 8</td><td>56</td></tr>
     <tr><td>/</td><td class="tl">true division — always float</td><td>45 / 4</td><td>11.25</td></tr>
-    <tr><td>//</td><td class="tl">floor division — drop the fraction</td><td>45 // 4</td><td>11</td></tr>
+    <tr><td>//</td><td class="tl">floor division — round down</td><td>45 // 4</td><td>11</td></tr>
     <tr><td>%</td><td class="tl">modulus — the remainder</td><td>45 % 4</td><td>1</td></tr>
     <tr><td>**</td><td class="tl">exponentiation (NOT ^ — that's bitwise XOR)</td><td>2 ** 10</td><td>1024</td></tr>
   </table>
   <div class="info-box warm">
     <div class="info-label">⚠️ TWO CLASSIC TRAPS</div>
     <ul style="margin-bottom:0;">
-      <li><code>18.0 // 4</code> → <code>4.0</code>, not <code>4</code> — floor division <em>truncates</em>, but mixing a float in makes the <em>result</em> a float.</li>
+      <li><code>18.0 // 4</code> → <code>4.0</code>, not <code>4</code> — floor division rounds <em>down</em> (so <code>-5 // 2</code> is <code>-3</code>), but mixing a float in makes the <em>result</em> a float.</li>
       <li><code>16 - 2 * 5 // 3 + 1</code> → <code>14</code> — precedence: <code>2*5</code> first, then <code>10//3 → 3</code>, then left to right. When in doubt, add parentheses.</li>
     </ul>
   </div>
@@ -387,7 +392,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="quiz">
   <div class="section-number">QUIZ · PREREQUISITE SELF-CHECK · NOT GRADED</div>
   <h2>Self-check quiz: 7 questions</h2>
-  <p>Purely for your own calibration — <strong>this quiz is not graded and not part of the course assignments</strong>. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
+  <p>Purely for your own calibration — <strong>this quiz is not graded</strong>. Questions marked <strong>MULTI</strong> have more than one correct option: find them all. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
   <div class="quiz-progress" id="quizProgress">Solved 0 / 7</div>
   <div id="quizContainer"></div>
 </section>
@@ -414,7 +419,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <table class="cmp-table">
     <tr><th>Expression</th><th>Value</th><th>Watch out for</th></tr>
     <tr><td>45 / 4</td><td>11.25</td><td class="tl">/ always returns a float</td></tr>
-    <tr><td>45 // 4 · 45 % 4</td><td>11 · 1</td><td class="tl">floor division truncates (no rounding); % gives the remainder</td></tr>
+    <tr><td>45 // 4 · 45 % 4</td><td>11 · 1</td><td class="tl">floor division rounds down (-45 // 4 is -12); % gives the remainder</td></tr>
     <tr><td>18.0 // 4</td><td>4.0</td><td class="tl">a float operand makes the result a float — even for //</td></tr>
     <tr><td>2 ** 10</td><td>1024</td><td class="tl">exponent is **, not ^</td></tr>
     <tr><td>'ab' + 'cd' · 'ab' * 2</td><td>'abcd' · 'abab'</td><td class="tl">+ concatenates, * replicates — strings only combine with strings</td></tr>
@@ -464,7 +469,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 </div><!-- /container -->
 
 <footer>
-  Scientific Computing with Python · Prerequisite P1: Python Basics · supplementary self-study — not graded, not part of the assignments<br>
+  Scientific Computing with Python · Prerequisite P1: Python Basics · supplementary self-study — not graded<br>
   Digest of <code>01_Python.ipynb</code> · quiz &amp; flashcards from the notebook's own question bank
 </footer>
 <script>
@@ -502,7 +507,8 @@ function buildQuiz(containerId, progressId, data) {
     const q = data[+opt.dataset.q], a = q.answers[+opt.dataset.a];
     opt.classList.add('revealed', a.correct ? 'correct' : 'wrong');
     opt.querySelector('.opt-fb').textContent = (a.correct ? '✔ Correct: ' : '✘ Not quite: ') + a.feedback;
-    if (a.correct) {
+    const found = opt.parentElement.querySelectorAll('.quiz-opt.correct').length;
+    if (a.correct && found === q.answers.filter(x => x.correct).length) {
       solved.add(+opt.dataset.q);
       progress.textContent = `Solved ${solved.size} / ${data.length}`;
     }
@@ -538,11 +544,11 @@ function buildFlashcards(gridId, data) {
    (answers and feedback carried over verbatim)
    ============================================================ */
 const QUIZ_DATA = [
-  { question:"Which one is the definition of an algorithm?", multi:true, answers:[
+  { question:"Which statements describe an algorithm?", multi:true, answers:[
     { answer:"A special kind of notation used to describe how to solve a problem.", correct:false, feedback:"Programmers used notation such as Pseudo Code to illustrate an algorithm, but this is not the definition of an algorithm." },
-    { answer:"It must be decribed using programming language.", correct:false, feedback:"It can be described in many ways incluing Pseudo Code and Programming language." },
+    { answer:"It must be described using a programming language.", correct:false, feedback:"It can be described in many ways, including pseudocode and programming languages." },
     { answer:"A step-by-step list of instructions for solving any instance of the problem that might arise", correct:true, feedback:"Correct." },
-    { answer:"It contains well-defined, unambiguous steps and must procude result in a finite time.", correct:true, feedback:"The formal definition of algorithm." } ] },
+    { answer:"It contains well-defined, unambiguous steps and must produce a result in a finite time.", correct:true, feedback:"The formal definition of algorithm." } ] },
   { question:"What is printed when the following statements execute?", code:"day = \"Thursday\" \nday = 32.5 \nday = 19 \nprint(day)", answers:[
     { answer:"Nothing is printed. A runtime error occurs.", correct:false, feedback:"It is legal to change the type of data that a variable holds in Python." },
     { answer:"Thursday", correct:false, feedback:"This is the first value assigned to the variable day, but the next statements reassign that variable to new values." },
@@ -557,7 +563,7 @@ const QUIZ_DATA = [
     { answer:"53", correct:true, feedback:"The int function truncates all values after the decimal and prints the integer value." },
     { answer:"54", correct:false, feedback:"When converting to an integer, the int function does not round." },
     { answer:"53.785", correct:false, feedback:"The int function removes the fractional part of 53.785 and returns an integer, which is then printed." } ] },
-  { question:"What is the value of the follwing expression?", code:"16 - 2 * 5 // 3 + 1", answers:[
+  { question:"What is the value of the following expression?", code:"16 - 2 * 5 // 3 + 1", answers:[
     { answer:"14", correct:true, feedback:"Using parentheses, the expression is evaluated as (2*5) first, then (10 // 3), then (16-3), and then (13+1)." },
     { answer:"24", correct:false, feedback:"Remember that * has precedence over -." },
     { answer:"3", correct:false, feedback:"Remember that // has precedence over -." },
@@ -566,11 +572,11 @@ const QUIZ_DATA = [
     { answer:"Nothing is printed. It generates a runtime error.", correct:false, feedback:"The syntax is correct!" },
     { answer:"\"Hello!\"", correct:false, feedback:"The literal in the program includes the quote marks, but the printed representation omits them." },
     { answer:"Hello!", correct:true, feedback:"Correct." },
-    { answer:"哈囉!", correct:false, feedback:"It will not perfom translation." } ] },
+    { answer:"哈囉!", correct:false, feedback:"It will not perform translation." } ] },
   { question:"What value is printed when the following statement executes?", code:"print(18.0 // 4)", answers:[
-    { answer:"4.5", correct:false, feedback:"// does truncated division." },
+    { answer:"4.5", correct:false, feedback:"// rounds down to a whole number." },
     { answer:"5", correct:false, feedback:"Neither / nor // leads to rounding up" },
-    { answer:"4", correct:false, feedback:"Even though it truncates, it produces a floating point result!" },
+    { answer:"4", correct:false, feedback:"Even though // rounds down, it produces a floating point result!" },
     { answer:"4.0", correct:true, feedback:"When working with different numerical type, it will implicitly converted to a wider or more precise type before calculation." } ] },
 ];
 buildQuiz('quizContainer', 'quizProgress', QUIZ_DATA);

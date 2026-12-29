@@ -282,6 +282,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 @media (min-width:701px) and (max-width:1340px){.float-nav ~ .container{padding-right:96px;}}
 @media (max-width:700px){.float-nav{display:none;}.dia figcaption::before{content:'← swipe the picture sideways →';display:block;font-weight:700;margin-bottom:.3rem;}#l3svg{overflow:visible;}#l3svg text{font-size:22px;}}
 @media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}.viz-layout,.viz-layout>*{min-width:0;max-width:100%;}.viz-layout{grid-template-columns:minmax(0,1fr) !important;}}
+.opt-head span{overflow-wrap:anywhere;min-width:0;}
+.opt-head .opt-letter{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -339,7 +341,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 <div class="info-box green">
   <div class="info-label">📖 HOW TO USE THIS PAGE</div>
   <p style="margin-bottom:.4rem;">Each numbered section below matches one course video. A suggested study loop:</p>
-  <p style="margin-bottom:0;">① <strong>Watch</strong> the video on 網路大學 (the breakdown table tells you what happens when) → ② <strong>Read</strong> the digest and run the code yourself in the notebook → ③ <strong>Play</strong> with the interactive widgets to test your intuition → ④ <strong>Discuss</strong> the think-about-it questions (an AI assistant is a great sparring partner) → ⑤ Finish the module with the <a href="#quiz">quiz</a> and <a href="#cards">flashcards</a>.</p>
+  <p style="margin-bottom:0;">① <strong>Watch</strong> the video on 網路大學 (the breakdown table tells you what happens when) → ② <strong>Read</strong> the digest and run the code yourself in the notebook → ③ <strong>Play</strong> with the interactive widgets to test your intuition → ④ <strong>Discuss</strong> the think-about-it questions (an AI assistant is a great study partner) → ⑤ Finish the module with the <a href="#quiz">quiz</a> and <a href="#cards">flashcards</a>.</p>
 </div>
 
 <section id="why">
@@ -696,8 +698,9 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 <span class="line">        output[i] = <span class="num">1.0</span> / values[i]       <span class="com"># type-check + dispatch on EVERY element</span></span>
 <span class="line">    <span class="kw">return</span> output</span>
 <span class="line"></span>
-<span class="line">%%timeit compute_reciprocals(big_array)   <span class="com"># ≈ seconds</span></span>
-<span class="line">%%timeit (<span class="num">1.0</span> / big_array)                <span class="com"># ≈ milliseconds — same math, ~100× faster</span></span></div>
+<span class="line">big_array = np.random.randint(<span class="num">1</span>, <span class="num">100</span>, <span class="num">1_000_000</span>)</span>
+<span class="line">%timeit compute_reciprocals(big_array)    <span class="com"># ≈ seconds</span></span>
+<span class="line">%timeit <span class="num">1.0</span> / big_array                   <span class="com"># ≈ milliseconds — same math, ~100× faster</span></span></div>
   <p>Why so slow? Each pass through a Python loop re-does <strong>type checking and function dispatch</strong>. The vectorized version pushes the loop into compiled C code where the dtype is checked <em>once</em>.</p>
 
   <table class="cmp-table">
@@ -769,7 +772,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
   <figure class="dia" id="dia-bcast"><div class="dia-scroll"><svg viewBox="0 0 760 300" style="max-width:760px;min-width:620px" role="img" aria-label="Broadcasting (2,1) with (3,): pad the shape to (1,3), stretch both to (2,3), then add element by element." xmlns="http://www.w3.org/2000/svg"><defs><marker id="dia-bcast-1a6b4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1a6b4a"/></marker><marker id="dia-bcast-2c3e7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2c3e7a"/></marker></defs><rect x="20" y="14" width="720" height="36" rx="8" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.5"/><text x="380" y="37.25" font-size="15" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">shapes:  (2, 1)  and  (3,)   →   (2, 1)  and  (1, 3)   →   (2, 3)</text><rect x="60" y="130" width="44" height="38" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="82" y="153.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">0</text><rect x="104" y="130" width="44" height="38" fill="none" stroke="#cfc7b6" stroke-width="1.2"/><text x="126" y="153.9" font-size="14" fill="#6f6a5e" text-anchor="middle" font-family="'JetBrains Mono',monospace">0</text><rect x="148" y="130" width="44" height="38" fill="none" stroke="#cfc7b6" stroke-width="1.2"/><text x="170" y="153.9" font-size="14" fill="#6f6a5e" text-anchor="middle" font-family="'JetBrains Mono',monospace">0</text><rect x="60" y="168" width="44" height="38" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="82" y="191.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">10</text><rect x="104" y="168" width="44" height="38" fill="none" stroke="#cfc7b6" stroke-width="1.2"/><text x="126" y="191.9" font-size="14" fill="#6f6a5e" text-anchor="middle" font-family="'JetBrains Mono',monospace">10</text><rect x="148" y="168" width="44" height="38" fill="none" stroke="#cfc7b6" stroke-width="1.2"/><text x="170" y="191.9" font-size="14" fill="#6f6a5e" text-anchor="middle" font-family="'JetBrains Mono',monospace">10</text><rect x="310" y="130" width="44" height="38" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="332" y="153.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">1</text><rect x="354" y="130" width="44" height="38" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="376" y="153.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">2</text><rect x="398" y="130" width="44" height="38" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="420" y="153.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">3</text><rect x="310" y="168" width="44" height="38" fill="none" stroke="#cfc7b6" stroke-width="1.2"/><text x="332" y="191.9" font-size="14" fill="#6f6a5e" text-anchor="middle" font-family="'JetBrains Mono',monospace">1</text><rect x="354" y="168" width="44" height="38" fill="none" stroke="#cfc7b6" stroke-width="1.2"/><text x="376" y="191.9" font-size="14" fill="#6f6a5e" text-anchor="middle" font-family="'JetBrains Mono',monospace">2</text><rect x="398" y="168" width="44" height="38" fill="none" stroke="#cfc7b6" stroke-width="1.2"/><text x="420" y="191.9" font-size="14" fill="#6f6a5e" text-anchor="middle" font-family="'JetBrains Mono',monospace">3</text><rect x="560" y="130" width="44" height="38" fill="#fffdf7" stroke="#cfc7b6" stroke-width="1.2"/><text x="582" y="153.9" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'JetBrains Mono',monospace">1</text><rect x="604" y="130" width="44" height="38" fill="#fffdf7" stroke="#cfc7b6" stroke-width="1.2"/><text x="626" y="153.9" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'JetBrains Mono',monospace">2</text><rect x="648" y="130" width="44" height="38" fill="#fffdf7" stroke="#cfc7b6" stroke-width="1.2"/><text x="670" y="153.9" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'JetBrains Mono',monospace">3</text><rect x="560" y="168" width="44" height="38" fill="#fffdf7" stroke="#cfc7b6" stroke-width="1.2"/><text x="582" y="191.9" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'JetBrains Mono',monospace">11</text><rect x="604" y="168" width="44" height="38" fill="#fffdf7" stroke="#cfc7b6" stroke-width="1.2"/><text x="626" y="191.9" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'JetBrains Mono',monospace">12</text><rect x="648" y="168" width="44" height="38" fill="#fffdf7" stroke="#cfc7b6" stroke-width="1.2"/><text x="670" y="191.9" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'JetBrains Mono',monospace">13</text><text x="126" y="112" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>column (2, 1)</text><text x="376" y="112" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>row (3,)</text><text x="626" y="112" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>sum (2, 3)</text><text x="240" y="176" font-size="26" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">+</text><text x="505" y="176" font-size="26" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">=</text><path d="M108,226 L190,226" fill="none" stroke="#1a6b4a" stroke-width="1.8" marker-end='url(#dia-bcast-1a6b4a)'/><text x="148" y="248" font-size="13" fill="#1a6b4a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">stretches right</text><path d="M292,150 L292,204" fill="none" stroke="#2c3e7a" stroke-width="1.8" marker-end='url(#dia-bcast-2c3e7a)'/><text x="376" y="248" font-size="13" fill="#2c3e7a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">stretches down</text><text x="380" y="284" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-style='italic'>gray cells are repeated only in the picture: no memory is copied</text></svg></div><figcaption>Write the shapes right-aligned first. Then every size-1 axis stretches to its partner.</figcaption></figure>
 
   <h3>🧪 Interactive: broadcasting compatibility checker</h3>
-  <p>Type two shapes (comma-separated, e.g. <code>4,2</code> — a plain number is a scalar) and watch the rules run dimension by dimension. The presets include every case from the video and the quiz:</p>
+  <p>Type two shapes (comma-separated, e.g. <code>4,2</code> — <code>3</code> means shape (3,), and the word <code>scalar</code> means a single number, shape ()) and watch the rules run dimension by dimension. The presets include every case from the video and the quiz:</p>
   <div class="sandbox">
     <div class="sandbox-label">🧪 SANDBOX</div>
     <div class="input-row">
@@ -797,7 +800,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
   <div class="mat-map">
     <span class="mm-title">MATERIALS · ON 網路大學 ▸</span>
     <a class="mm-doc" data-doc="02_Adv_NumPy_slides.html">🎞 Slides (Part 2)</a>
-    <a class="mm-doc" data-doc="02_Adv_NumPy_notebook.html" data-frag="array--Operators">📓 Notebook §Operators</a>
+    <a class="mm-doc" data-doc="02_Adv_NumPy_notebook.html" data-frag="Broadcasting">📓 Notebook §Broadcasting</a>
     <span class="mm-video">🎬 Exercise video: 1.6_Exercise.mp4</span>
   </div>
 
@@ -848,21 +851,21 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
     <tr><td>Comparison</td><td>np.greater, np.less, np.equal, …</td></tr>
   </table>
 
-  <p>Custom scalar logic (like a Heaviside step function with a threshold) can't use operators directly — wrap it:</p>
+  <p>Custom scalar logic (like a Heaviside step function: 0 below a threshold, 1 from the threshold on) can't use operators directly — wrap it:</p>
   <div class="pseudo-code">
 <span class="line"><span class="kw">def</span> <span class="fn">Theta</span>(x, th):                <span class="com"># scalar version: if/else on one number</span></span>
 <span class="line">    <span class="kw">return</span> <span class="num">1</span> <span class="kw">if</span> x &gt;= th <span class="kw">else</span> <span class="num">0</span></span>
 <span class="line">Theta_vec = np.vectorize(Theta)   <span class="com"># now it maps over whole arrays</span></span>
 <span class="line">Theta_vec(np.array([-<span class="num">3</span>, -<span class="num">1</span>, <span class="num">0</span>, <span class="num">2</span>]), <span class="num">1</span>)   <span class="com"># [0 0 0 1]</span></span></div>
   <div class="info-box warm">
-    <div class="info-label">⚠ HONEST FINE PRINT</div>
+    <div class="info-label">⚠ NOT ACTUALLY FASTER</div>
     <p style="margin-bottom:0;"><code>np.vectorize()</code> gives you the <em>convenience</em> of array syntax, but under the hood it still calls your Python function per element — it is <strong>not</strong> compiled-C fast. True speed needs real ufuncs or rewriting with array operations.</p>
   </div>
 
   <div class="mat-map">
     <span class="mm-title">MATERIALS · ON 網路大學 ▸</span>
     <a class="mm-doc" data-doc="02_Adv_NumPy_slides.html">🎞 Slides (Part 2)</a>
-    <a class="mm-doc" data-doc="02_Adv_NumPy_notebook.html" data-frag="array--Operators">📓 Notebook §Operators</a>
+    <a class="mm-doc" data-doc="02_Adv_NumPy_notebook.html" data-frag="Universal-Functions-(Vectorization)">📓 Notebook §Universal Functions</a>
     <span class="mm-video">🎬 Exercise video: 1.7_Exercise.mp4</span>
   </div>
 
@@ -875,7 +878,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
   <div class="info-box warm">
     <div class="info-label">✍️ EXERCISES</div>
     <p style="margin-bottom:.4rem;">(a) Work along with the exercise video <code>1.7_Exercise.mp4</code>.</p>
-    <p style="margin-bottom:0;">(b) ReLU and Sigmoid are the classic neural-network activation functions. Create vectorized versions of both and apply them to a vector of values.</p>
+    <p style="margin-bottom:0;">(b) ReLU, max(0, x), and Sigmoid, 1/(1 + e⁻ˣ), are the classic neural-network activation functions. Create vectorized versions of both and apply them to a vector of values.</p>
   </div>
 </section>
 
@@ -943,7 +946,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
   <div class="info-box warm">
     <div class="info-label">✍️ EXERCISES</div>
     <p style="margin-bottom:.4rem;">(a) Generate a large array and benchmark reading/writing it as text vs binary.</p>
-    <p style="margin-bottom:0;">(b) Vectorize the pairwise Euclidean-distance double loop from the test bank (10 points × 5 dims → 10×10 distance matrix) using broadcasting — no loops allowed.</p>
+    <p style="margin-bottom:0;">(b) Vectorize a double loop that computes all pairwise Euclidean distances (10 points × 5 dims → 10×10 distance matrix) using broadcasting — no loops allowed.</p>
   </div>
 </section>
 
@@ -995,7 +998,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
   <h3>View vs copy — the one-line summary</h3>
   <table class="cmp-table">
     <tr><th>view (shared memory)</th><th>copy (independent)</th></tr>
-    <tr><td>slicing · reshape() · ravel() · .T · view()</td><td>flatten() · fancy indexing · .copy() · astype()</td></tr>
+    <tr><td>slicing · .T · view() · reshape() and ravel() when possible</td><td>flatten() · fancy indexing · .copy() · astype()</td></tr>
   </table>
 
   <h3>Further reading</h3>
@@ -1176,7 +1179,8 @@ function buildQuiz(containerId, progressId, data) {
     const q = data[+opt.dataset.q], a = q.answers[+opt.dataset.a];
     opt.classList.add('revealed', a.correct ? 'correct' : 'wrong');
     opt.querySelector('.opt-fb').textContent = (a.correct ? '✔ Correct: ' : '✘ Not quite: ') + a.feedback;
-    if (a.correct) {
+    const found = opt.parentElement.querySelectorAll('.quiz-opt.correct').length;
+    if (a.correct && found === q.answers.filter(x => x.correct).length) {
       solved.add(+opt.dataset.q);
       progress.textContent = `Solved ${solved.size} / ${data.length}`;
     }
@@ -1391,9 +1395,9 @@ const SLICE_PRESETS = [
       resEl.innerHTML = '<span class="bad">Enter shapes as positive integers, e.g. "4, 2" — or the word "scalar".</span>';
       return;
     }
-    const n = Math.max(a.length, b.length, 1);
-    const pa = Array(n - a.length).fill(1).concat(a.length?a:[1]);
-    const pb = Array(n - b.length).fill(1).concat(b.length?b:[1]);
+    const n = Math.max(a.length, b.length);
+    const pa = Array(n - a.length).fill(1).concat(a);
+    const pb = Array(n - b.length).fill(1).concat(b);
     let rows = '', out = [], ok = true, failDim = -1;
     for (let i=0;i<n;i++){
       const da = pa[i], db = pb[i];
@@ -1448,7 +1452,7 @@ const QUIZ_DATA = [
     { answer:'Just like the built-in list, NumPy arrays can be sliced and indexed.', correct:false, feedback:'This is true — and array slicing is even richer (multi-dimensional, fancy indexing).' } ] },
   { question:'Which function cannot produce an array that contains the numerical value 10?', answers:[
     { answer:'np.linspace(1, 11, 5)', correct:true, feedback:'linspace(1, 11, 5) = [1, 3.5, 6, 8.5, 11] — no 10 in there. (Verified by running it!)' },
-    { answer:'np.random.randint(11)', correct:false, feedback:'randint(11) draws from 0…10 — the value 10 is possible (the high endpoint 11 is excluded).' },
+    { answer:'np.random.randint(11, size=5)', correct:false, feedback:'randint(11, size=5) draws five integers from 0…10 — the value 10 is possible (the high endpoint 11 is excluded).' },
     { answer:'np.arange(11)', correct:false, feedback:'arange(11) = [0, 1, …, 10] — contains 10.' },
     { answer:'np.array(range(11))', correct:false, feedback:'range(11) also ends at 10, so the array contains 10.' } ] },
   { question:'Which of the following statements is False?', answers:[
@@ -1456,8 +1460,8 @@ const QUIZ_DATA = [
     { answer:'linspace() includes the endpoint by default.', correct:false, feedback:'This is true — endpoint=True is the default.' },
     { answer:'The main difference between the built-in random.randint() and np.random.randint() is that the former excludes the endpoint while the latter does not.', correct:true, feedback:'It is exactly the other way round: the BUILT-IN random.randint(a, b) INCLUDES b, while np.random.randint(a, b) EXCLUDES b.' },
     { answer:'A reduction with axis=0 on a 2-D array computes over all the row values within each column.', correct:false, feedback:'This is true — axis 0 collapses the rows, producing one value per column.' } ] },
-  { question:'In NumPy, what is returned by slicing, reshape(), and flatten(), respectively?', answers:[
-    { answer:'view, view, copy', correct:true, feedback:'Slicing → view; reshape() → view (when possible); flatten() → always a copy. (ravel() would be the view-returning cousin.)' },
+  { question:'For an ordinary array such as np.arange(12), what is returned by slicing, reshape(), and flatten(), respectively?', answers:[
+    { answer:'view, view, copy', correct:true, feedback:'Slicing → view; reshape() → view (when possible); flatten() → always a copy. (ravel() is like flatten(), but returns a view when it can.)' },
     { answer:'copy, view, copy', correct:false, feedback:'Array slicing returns a VIEW — that is the big difference from list slicing.' },
     { answer:'copy, copy, view', correct:false, feedback:'Reversed: slicing and reshape give views, flatten gives the copy.' },
     { answer:'view, copy, view', correct:false, feedback:'reshape() gives a view when possible; flatten() is the one that always copies.' } ] },
@@ -1473,7 +1477,7 @@ const QUIZ_DATA = [
     { answer:'A common NumPy idiom uses ":" inside reshape() to auto-compute one dimension.', correct:false, feedback:'The auto-compute placeholder in reshape() is -1, not ":" — e.g. grades.reshape(-1, 3).' } ] },
   { question:'Which of the following statements is True?', answers:[
     { answer:'reshape() returns a deep copy while resize() returns a view.', correct:false, feedback:'reshape() returns a view (when possible); resize() modifies the array IN PLACE and returns None.' },
-    { answer:'ravel() returns a view of the original array while flatten() returns a deep copy.', correct:true, feedback:'Correct — same result, different memory behavior. np.shares_memory() confirms it.' },
+    { answer:'ravel() returns a view of the original array whenever possible, while flatten() always returns a copy.', correct:true, feedback:'Correct — same result, different memory behavior. np.shares_memory() confirms it.' },
     { answer:'A for loop is usually faster than a vectorized operation for element-wise work.', correct:false, feedback:'The benchmark in video 1.5 shows the opposite — vectorized is orders of magnitude faster.' },
     { answer:'Element-wise operations between two arrays require identical shapes.', correct:false, feedback:'Not identical — just broadcast-compatible shapes (module 1.6).' } ] },
   { question:'Which of the following operations is invalid?', answers:[
@@ -1507,7 +1511,7 @@ const CARD_DATA = [
   {front:'Fancy Indexing', back:'Selecting elements with an integer or boolean array — e.g. grades[[1, 3]]. Powerful, and it returns a COPY, not a view.'},
   {front:'Slicing', back:'Accessing a range/subset such as a[0:3] or a[:, 1:3]. In NumPy, slices are VIEWS of the original data.'},
   {front:'Copies', back:'A new, independent replica of the data — changes to the copy never touch the original. flatten() and .copy() produce copies.'},
-  {front:'Views', back:'A new way of looking at the SAME underlying data — no duplication, so writing through a view changes the original. Slicing and reshape() give views.'},
+  {front:'Views', back:'A new way of looking at the SAME underlying data — no duplication, so writing through a view changes the original. Slicing gives a view; reshape() and ravel() give one when possible.'},
   {front:'Mutable', back:'An object whose contents can be changed in place after creation — NumPy arrays are mutable (assignment through indexing/slicing modifies them).'},
   {front:'Reduction', back:'Collapsing many values into one (or fewer) — sum, mean, max… Applied to the whole array or along one axis (axis=0 per column, axis=1 per row).'},
   {front:'Vectorization', back:'Performing operations on whole arrays instead of element by element — the loop runs in compiled code, giving large speedups.'},

@@ -181,6 +181,11 @@ footer a{color:var(--accent2);}
 .mat-map a{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;padding:3px 12px;border-radius:6px;text-decoration:none;border:2px solid var(--card-border);color:var(--accent2);transition:all .2s;background:var(--paper);}
 .mat-map a:hover{border-color:var(--accent2);}
 code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.float-nav ~ .container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}}
+.opt-head span{overflow-wrap:anywhere;min-width:0;}
+.opt-head .opt-letter{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -212,8 +217,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <div class="container">
 
 <div class="prereq-banner">
-  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT PART OF THE ASSIGNMENTS</div>
-  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded, and none of it will appear in the course assignments</strong>（補充先備知識，不列入作業範圍）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
+  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT GRADED</div>
+  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded</strong>（補充先備知識，不列入成績）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
 </div>
 
 <!-- TOC -->
@@ -314,7 +319,13 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <span class="line"></span>
 <span class="line">    <span class="kw">def</span> <span class="fn">increment_odometer</span>(self, miles):</span>
 <span class="line">        <span class="str">"""Add the given amount to the odometer reading."""</span></span>
-<span class="line">        self.odometer_reading += miles</span></div>
+<span class="line">        self.odometer_reading += miles</span>
+<span class="line"></span>
+<span class="line">    <span class="kw">def</span> <span class="fn">get_descriptive_name</span>(self):</span>
+<span class="line">        <span class="kw">return</span> <span class="str">f"{self.year} {self.make} {self.model}"</span>.title()</span>
+<span class="line"></span>
+<span class="line">    <span class="kw">def</span> <span class="fn">fill_gas_tank</span>(self):</span>
+<span class="line">        <span class="fn">print</span>(<span class="str">"Filling the gas tank."</span>)</span></div>
   <p>You can change an attribute three ways — directly through the instance, through a method that <em>sets</em> it, or through a method that <em>increments</em> it:</p>
   <div class="pseudo-code">
 <span class="line">my_new_car = <span class="fn">Car</span>(<span class="str">'audi'</span>, <span class="str">'a4'</span>, <span class="num">2025</span>)</span>
@@ -372,7 +383,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   </ul>
   <div class="pseudo-code">
 <span class="line">my_leaf = <span class="fn">ElectricCar</span>(<span class="str">'nissan'</span>, <span class="str">'leaf'</span>, <span class="num">2025</span>)</span>
-<span class="line"><span class="fn">print</span>(my_leaf.get_descriptive_name())     <span class="com"># inherited from Car</span></span>
+<span class="line"><span class="fn">print</span>(my_leaf.get_descriptive_name())     <span class="com"># 2025 Nissan Leaf — inherited from Car</span></span>
 <span class="line">my_leaf.describe_battery()                 <span class="com"># new in ElectricCar</span></span>
 <span class="line">my_leaf.fill_gas_tank()                    <span class="com"># This car doesn't have a gas tank!</span></span>
 <span class="line"></span>
@@ -537,7 +548,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="quiz">
   <div class="section-number">QUIZ · PREREQUISITE SELF-CHECK · NOT GRADED</div>
   <h2>Self-check quiz: 6 questions</h2>
-  <p>Purely for your own calibration — <strong>this quiz is not graded and not part of the course assignments</strong>. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
+  <p>Purely for your own calibration — <strong>this quiz is not graded</strong>. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
   <div class="quiz-progress" id="quizProgress">Solved 0 / 6</div>
   <div id="quizContainer"></div>
 </section>
@@ -624,7 +635,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 </div><!-- /container -->
 
 <footer>
-  Scientific Computing with Python · Prerequisite P8: Object-Oriented Programming · supplementary self-study — not graded, not part of the assignments<br>
+  Scientific Computing with Python · Prerequisite P8: Object-Oriented Programming · supplementary self-study — not graded<br>
   Digest of <code>08_OOP.ipynb</code> · quiz &amp; flashcards from the notebook's own question bank
 </footer>
 <script>
@@ -662,7 +673,8 @@ function buildQuiz(containerId, progressId, data) {
     const q = data[+opt.dataset.q], a = q.answers[+opt.dataset.a];
     opt.classList.add('revealed', a.correct ? 'correct' : 'wrong');
     opt.querySelector('.opt-fb').textContent = (a.correct ? '✔ Correct: ' : '✘ Not quite: ') + a.feedback;
-    if (a.correct) {
+    const found = opt.parentElement.querySelectorAll('.quiz-opt.correct').length;
+    if (a.correct && found === q.answers.filter(x => x.correct).length) {
       solved.add(+opt.dataset.q);
       progress.textContent = `Solved ${solved.size} / ${data.length}`;
     }

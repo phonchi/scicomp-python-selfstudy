@@ -262,6 +262,11 @@ footer a{color:var(--accent2);}
 .ag-axis{font-family:'JetBrains Mono',monospace;font-size:.64rem;color:var(--muted);}
 @media(max-width:600px){.ag-cell{width:42px;height:32px;font-size:.72rem;}}
 code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.float-nav ~ .container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}}
+.opt-head span{overflow-wrap:anywhere;min-width:0;}
+.opt-head .opt-letter{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -270,7 +275,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <nav class="float-nav" id="floatNav" aria-label="Chapter navigation">
   <div class="fn-title">CHAPTER 00A</div>
   <a href="#intro" data-target="intro"><span class="fn-num">P00</span><span class="fn-name">The honest question</span></a>
-  <a href="#vibe-vs-eng" data-target="vibe-vs-eng"><span class="fn-num">P01</span><span class="fn-name">Vibe coding vs engineering</span></a>
+  <a href="#vibe-vs-eng" data-target="vibe-vs-eng"><span class="fn-num">P01</span><span class="fn-name">Vibe coding vs understanding</span></a>
   <a href="#determinism" data-target="determinism"><span class="fn-num">P02</span><span class="fn-name">AI is confidently wrong</span></a>
   <a href="#loop" data-target="loop"><span class="fn-num">P03</span><span class="fn-name">The learning loop</span></a>
   <a href="#foryou" data-target="foryou"><span class="fn-num">P04</span><span class="fn-name">Why it matters to YOU</span></a>
@@ -299,7 +304,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <div class="toc-title">CONTENTS</div>
   <div class="toc-grid">
     <a href="#intro"><span class="toc-num">P00</span>The honest question</a>
-    <a href="#vibe-vs-eng"><span class="toc-num">P01</span>Vibe coding vs software engineering</a>
+    <a href="#vibe-vs-eng"><span class="toc-num">P01</span>Vibe coding vs understanding your code</a>
     <a href="#determinism"><span class="toc-num">P02</span>AI is confidently wrong</a>
     <a href="#loop"><span class="toc-num">P03</span>The learning loop cannot be skipped</a>
     <a href="#foryou"><span class="toc-num">P04</span>Why this matters to YOU</a>
@@ -314,7 +319,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="intro">
   <div class="section-number">PROLOGUE · THE HONEST QUESTION</div>
   <h2>"AI already writes the code — why am I here?"</h2>
-  <p>You have probably tried it: paste a homework prompt into ChatGPT, Gemini, or Claude, and out comes a complete, runnable script — NumPy arrays, a Matplotlib figure, even a t-test at the end. It looks like scientific programming has been fully outsourced. So what is left to learn?</p>
+  <p>You have probably tried it: paste a calculus problem into ChatGPT, Gemini, or Claude, and out comes a complete, runnable script — NumPy arrays, a Matplotlib figure, even a t-test at the end. It looks like scientific programming has been fully outsourced. So what is left to learn?</p>
   <p>The short answer first: <strong>precisely because AI can write code, people who can <em>read and judge</em> code have become more valuable, not less.</strong> That sounds like a paradox; the next few minutes explain why — and it is the shared view of many senior engineers, including Martin Fowler, one of the most influential thinkers in software engineering.</p>
   <div class="info-box">
     <div class="info-label">💡 THINK FOR 30 SECONDS FIRST</div>
@@ -325,12 +330,12 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <!-- ============================================================ -->
 <section id="vibe-vs-eng">
   <div class="section-number">PART 01 · TWO WAYS OF USING AI</div>
-  <h2>Vibe coding vs. software engineering</h2>
+  <h2>Vibe coding vs. understanding your code</h2>
   <p>People who code with AI fall into two camps. The difference is <strong>not</strong> whether they use AI — both camps do — but whether they <strong>understand what they produce</strong>:</p>
   <table class="cmp-table">
-    <tr><th></th><th>🎲 Vibe coding</th><th>🔧 Software engineering</th></tr>
+    <tr><th></th><th>🎲 Vibe coding</th><th>🔧 Understanding what you run</th></tr>
     <tr><td>Attitude to the code</td><td class="tl">Never reads it — only cares whether it runs</td><td class="tl best">Understands every line and why it is there</td></tr>
-    <tr><td>When output is wrong</td><td class="tl worst">Can only "re-roll the dice" and hope</td><td class="tl best">Can locate the bug and say "this line is wrong — fix it"</td></tr>
+    <tr><td>When output is wrong</td><td class="tl worst">Can only ask again and hope</td><td class="tl best">Can locate the bug and say "this line is wrong — fix it"</td></tr>
     <tr><td>Skill over time</td><td class="tl worst">Stagnates — the AI does the thinking</td><td class="tl best">Compounds with every use</td></tr>
     <tr><td>Good for</td><td class="tl">Quick throwaway experiments</td><td class="tl">Anything you must trust or maintain — like research results</td></tr>
   </table>
@@ -346,7 +351,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="determinism">
   <div class="section-number">PART 02 · AN UNCOMFORTABLE FACT</div>
   <h2>AI is confidently wrong</h2>
-  <p>Traditional programs have a beautiful property: <strong>determinism</strong> — the same input always yields the same output, so errors can be traced step by step. AI assistants are different: ask the same question twice and you may get two different answers, and <strong>the wrong one sounds exactly as confident as the right one</strong>.</p>
+  <p>An ordinary calculation has a beautiful property: <strong>determinism</strong> — the same input always yields the same output (random numbers repeat too, once you fix the seed), so errors can be traced step by step. AI assistants are different: ask the same question twice and you may get two different answers, and <strong>the wrong one sounds exactly as confident as the right one</strong>.</p>
   <table class="cmp-table">
     <tr><th></th><th>Deterministic (traditional code)</th><th>Non-deterministic (AI assistants)</th></tr>
     <tr><td>Behavior</td><td class="tl">Same input → always the same output</td><td class="tl">Same prompt → possibly different answers</td></tr>
@@ -381,10 +386,10 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="foryou">
   <div class="section-number">PART 04 · SO WHAT?</div>
   <h2>Why this matters to <em>you</em> — three reasons for a science/engineering student</h2>
-  <p>Everything above was the software engineer's view. Maybe you never plan to be one — fine. Here are three reasons this course is still a good investment, whatever field you end up in:</p>
+  <p>Maybe you never plan to write software for a living — fine. Here are three reasons this course is still a good investment, whatever field you end up in:</p>
 
   <h3>REASON 01 · Your field already runs on this stack — and someone must be able to judge the code</h3>
-  <p>Physics labs, bio pipelines, financial models, machine-learning papers — NumPy, Matplotlib, SciPy and Pandas are the <strong>lingua franca of quantitative work</strong> in essentially every discipline. You <em>will</em> work with AI on this stack; the dividing line is who directs whom. A person who cannot multiply cannot get the right answer out of the world's best calculator; a person without these foundations can only accept whatever the AI produces — including its mistakes.</p>
+  <p>Physics labs, bio pipelines, financial models, machine-learning papers — NumPy, Matplotlib, SciPy and Pandas are the <strong>standard tools for quantitative work</strong> in essentially every discipline. You <em>will</em> work with AI on this stack; the dividing line is who directs whom. A person who cannot multiply cannot get the right answer out of the world's best calculator; a person without these foundations can only accept whatever the AI produces — including its mistakes.</p>
 
   <h3>REASON 02 · Computational thinking is weight training for research</h3>
   <p>Turning a vague idea into precise, executable steps — decomposing problems, spotting patterns, handling errors — is exactly the skill set of <strong>reproducible research</strong>. The computer is the most honest teammate you will ever have: if your thinking is fuzzy, the program simply won't work. Train with it long enough and your experiment designs, data analyses, and reports get sharper too.</p>
@@ -405,9 +410,9 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <ol>
     <li><strong>Build the foundation first.</strong> Understanding arrays, figures, symbols, algorithms and tables (Modules 1–5) is what lets you judge whether AI-generated scientific code is any good.</li>
     <li><strong>Ask "why", not "write it for me".</strong> When you meet code you don't understand, ask an AI to explain the logic and decompose the concept — this is exactly the habit <a href="00b_setup.html">Colab Learn Mode</a> (next chapter) is built to train.</li>
-    <li><strong>Form your own hypothesis before asking.</strong> When something breaks, predict the cause first, then bring your hypothesis to the AI — don't just dump the traceback and disengage.</li>
+    <li><strong>Form your own hypothesis before asking.</strong> When something breaks, predict the cause first, then bring your hypothesis to the AI — don't just paste the error message and stop thinking.</li>
     <li><strong>Regularly go AI-free.</strong> After each module, redo one exercise with AI switched off. It verifies that you actually learned it — not merely that you can follow along.</li>
-    <li><strong>Reading your code is a duty, not an option.</strong> Before submitting anything, ask yourself: what does this code do, line by line? If you can't answer, don't submit it.</li>
+    <li><strong>Reading your code is a duty, not an option.</strong> Before you trust a result, ask yourself: what does this code do, line by line? If you can't answer, don't use it yet.</li>
   </ol>
 </section>
 
@@ -415,7 +420,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="quiz">
   <div class="section-number">QUIZ · DID YOU CATCH THE POINT?</div>
   <h2>Self-check: 3 questions</h2>
-  <p>These don't test Python — they check whether this page's main ideas landed.</p>
+  <p>These don't test Python — they check whether the main ideas of this page are clear.</p>
   <div class="quiz-progress" id="quizProgress">Solved 0 / 3</div>
   <div id="quizContainer"></div>
 </section>
@@ -448,7 +453,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
       <li>Verification (tests, predictions, sanity checks) is your safety factor against confidently wrong answers.</li>
       <li>Protect your learning loop: look at outputs, ask why, and regularly work without AI.</li>
     </ul>
-    <p class="bb-next">NEXT ▸ Chapter 00B sets up your environment at home — and shows you how to turn Colab's AI into a tutor instead of a ghostwriter.</p>
+    <p class="bb-next">NEXT ▸ Chapter 00B sets up your environment at home — and shows you how to turn Colab's AI into a tutor that guides you step by step.</p>
   </div>
 
   <div class="chapter-nav">
@@ -516,14 +521,14 @@ const QUIZ_DATA = [
     { answer:'It is slower than writing code by hand.', correct:false, feedback:'Speed is exactly what vibe coding is good at — the cost lies elsewhere.' },
     { answer:'It cuts out the learning loop, so you never become able to judge or fix what the AI produces.', correct:true, feedback:'That is Fowler\'s point: if you don\'t look at the output, you are not learning — and when the AI can\'t fix it, neither can you.' },
     { answer:'AI-generated code never runs.', correct:false, feedback:'It usually runs fine — that is what makes silent errors so dangerous.' },
-    { answer:'Using AI to write code is not allowed in this course.', correct:false, feedback:'The course encourages AI use — as a tutor and sparring partner, not a ghostwriter.' } ] },
+    { answer:'Using AI to write code is not allowed in this course.', correct:false, feedback:'The course encourages AI use — as a tutor and study partner, not a tool that does the thinking for you.' } ] },
   { question:'"The same input always produces the same output." Which property is this, and who has it?', answers:[
-    { answer:'Determinism — traditional programs have it; AI chat assistants do not.', correct:true, feedback:'Exactly. That is why AI output needs YOUR verification: the wrong answer sounds as confident as the right one.' },
-    { answer:'Determinism — AI assistants have it; traditional programs do not.', correct:false, feedback:'Reversed: ask an AI twice and you may get two different answers.' },
+    { answer:'Determinism — an ordinary calculation has it; AI chat assistants do not.', correct:true, feedback:'Exactly. That is why AI output needs YOUR verification: the wrong answer sounds as confident as the right one.' },
+    { answer:'Determinism — AI assistants have it; an ordinary calculation does not.', correct:false, feedback:'Reversed: ask an AI twice and you may get two different answers.' },
     { answer:'Broadcasting — a NumPy feature.', correct:false, feedback:'Broadcasting is a Module 1 concept about array shapes, not about reproducibility.' },
     { answer:'The safety factor — both have it automatically.', correct:false, feedback:'A safety factor is something YOU add (tests, verification) — nothing provides it automatically.' } ] },
   { question:'You meet AI-generated code you don\'t understand. Per this page, what is the best first question to ask?', answers:[
-    { answer:'"Please rewrite this so I can submit it."', correct:false, feedback:'That ships the work but skips the learning loop entirely.' },
+    { answer:'"Please rewrite this so I don\'t have to read it."', correct:false, feedback:'That skips the learning loop entirely.' },
     { answer:'"Is this code good? Answer yes or no."', correct:false, feedback:'A yes/no from a non-deterministic assistant is exactly what you cannot blindly trust.' },
     { answer:'"Explain step by step why this code is written this way — don\'t give me the final answer yet."', correct:true, feedback:'Ask WHY, not WRITE — that is the Learn-Mode habit, and it keeps the learning loop spinning.' },
     { answer:'Nothing — never ask AI anything.', correct:false, feedback:'Refusing AI wholesale wastes the best teaching assistant in history. The point is HOW you use it.' } ] },
@@ -532,8 +537,8 @@ buildQuiz('quizContainer', 'quizProgress', QUIZ_DATA);
 
 const CARD_DATA = [
   {front:'Vibe Coding', back:'Using AI output without reading or understanding it — only caring that it runs. Fast for throwaway experiments; disastrous as your only mode.'},
-  {front:'Software Engineering', back:'Understanding the code\'s logic, verifying its quality, and considering long-term maintenance — with or without AI assistance.'},
-  {front:'Determinism', back:'Same input → same output, always. Traditional programs have it (so they can be debugged and trusted); AI assistants do not.'},
+  {front:'Understanding Your Code', back:'Knowing what each line does, checking the result, and being able to fix it — with or without AI assistance.'},
+  {front:'Determinism', back:'Same input → same output, always. An ordinary calculation has it, so its errors can be traced; random simulations need a fixed seed; AI assistants do not have it.'},
   {front:'Learning Loop', back:'Idea → try → observe → understand why. Skipping the "observe & understand" half — as pure vibe coding does — means no learning happens.'},
   {front:'Safety Factor', back:'The engineer\'s margin against variability. For AI-generated code, your safety factor is tests and verification — never trust "it seems to work".'},
   {front:'Computational Thinking', back:'Decomposing vague problems into precise, executable steps; finding patterns; handling errors. The transferable core skill behind reproducible research.'},

@@ -28,7 +28,7 @@ Each module page includes per-video breakdown timelines, concept digests, intera
 
 ### Prerequisite pages (P1–P8)
 
-Supplementary refreshers of the basic Python the modules assume — **not graded, never part of the course assignments**（補充先備知識，不列入作業範圍）. Digested from the intro-programming notebooks (`01_Python.ipynb` … `08_OOP.ipynb`, publicly hosted in [phonchi/nsysu-math106A](https://github.com/phonchi/nsysu-math106A)), with each notebook's own quiz bank and flashcards embedded. No videos and no LMS config — the source-notebook badges link directly to Colab/GitHub.
+Supplementary refreshers of the basic Python the modules assume — **not graded**（補充先備知識，不列入成績）. Digested from the intro-programming notebooks (`01_Python.ipynb` … `08_OOP.ipynb`, publicly hosted in [phonchi/nsysu-math106A](https://github.com/phonchi/nsysu-math106A)), with each notebook's own quiz bank and flashcards embedded. No videos and no LMS config — the source-notebook badges link directly to Colab/GitHub.
 
 | Page | Topic |
 |---|---|

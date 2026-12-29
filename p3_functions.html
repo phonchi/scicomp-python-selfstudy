@@ -181,6 +181,11 @@ footer a{color:var(--accent2);}
 .mat-map a{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;padding:3px 12px;border-radius:6px;text-decoration:none;border:2px solid var(--card-border);color:var(--accent2);transition:all .2s;background:var(--paper);}
 .mat-map a:hover{border-color:var(--accent2);}
 code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.float-nav ~ .container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}}
+.opt-head span{overflow-wrap:anywhere;min-width:0;}
+.opt-head .opt-letter{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -212,8 +217,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <div class="container">
 
 <div class="prereq-banner">
-  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT PART OF THE ASSIGNMENTS</div>
-  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded, and none of it will appear in the course assignments</strong>（補充先備知識，不列入作業範圍）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
+  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT GRADED</div>
+  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded</strong>（補充先備知識，不列入成績）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
 </div>
 
 <!-- TOC -->
@@ -484,7 +489,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="quiz">
   <div class="section-number">QUIZ · PREREQUISITE SELF-CHECK · NOT GRADED</div>
   <h2>Self-check quiz: 7 questions</h2>
-  <p>Purely for your own calibration — <strong>this quiz is not graded and not part of the course assignments</strong>. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
+  <p>Purely for your own calibration — <strong>this quiz is not graded</strong>. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
   <div class="quiz-progress" id="quizProgress">Solved 0 / 7</div>
   <div id="quizContainer"></div>
 </section>
@@ -575,7 +580,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 </div><!-- /container -->
 
 <footer>
-  Scientific Computing with Python · Prerequisite P3: Functions · supplementary self-study — not graded, not part of the assignments<br>
+  Scientific Computing with Python · Prerequisite P3: Functions · supplementary self-study — not graded<br>
   Digest of <code>03_Function.ipynb</code> · quiz &amp; flashcards from the notebook's own question bank
 </footer>
 <script>
@@ -613,7 +618,8 @@ function buildQuiz(containerId, progressId, data) {
     const q = data[+opt.dataset.q], a = q.answers[+opt.dataset.a];
     opt.classList.add('revealed', a.correct ? 'correct' : 'wrong');
     opt.querySelector('.opt-fb').textContent = (a.correct ? '✔ Correct: ' : '✘ Not quite: ') + a.feedback;
-    if (a.correct) {
+    const found = opt.parentElement.querySelectorAll('.quiz-opt.correct').length;
+    if (a.correct && found === q.answers.filter(x => x.correct).length) {
       solved.add(+opt.dataset.q);
       progress.textContent = `Solved ${solved.size} / ${data.length}`;
     }
@@ -663,10 +669,10 @@ const QUIZ_DATA = [
     { answer:"You should not have any statements in a function after the return statement. Once the function gets to the return statement it will immediately stop executing the function.", correct:true, feedback:"This is a very common mistake so be sure to watch out for it when you write your code!" },
     { answer:"You must calculate the value of x+y+z before you return it.", correct:false, feedback:"Python will automatically calculate the value x+y+z and then return it in the statement as it is written" },
     { answer:"A function cannot return a number.", correct:false, feedback:"Functions can return any legal data, including (but not limited to) numbers, strings, booleans, etc." } ] },
-  { question:"What is wrong with the following function definition if we would like to receive the summation from the function", code:"def add_em(x, y, z):\n    print(x+y+z)", answers:[
+  { question:"We want to use the sum later. What does add_em(1, 2, 3) return with the definition below?", code:"def add_em(x, y, z):\n    print(x+y+z)", answers:[
     { answer:"The value None", correct:true, feedback:"We have accidentally used print where we mean return. Therefore, the function will return the value None by default. This mistake is also particularly difficult to find because when you run the function the output looks the same." },
     { answer:"The value of x+y+z", correct:false, feedback:"Careful! This is a very common mistake. Here we have printed the value x+y+z but we have not returned it. To return a value we MUST use the return keyword." },
-    { answer:"The string ’x+y+z’", correct:false, feedback:"x+y+z calculates a number which represents the sum of the values x, y and z." } ] },
+    { answer:"The string 'x+y+z'", correct:false, feedback:"x+y+z calculates a number which represents the sum of the values x, y and z." } ] },
   { question:"What would be the result of running the following code?", code:"x = 9\ndef adding():\n    x+=1\n    print(x)\nadding()", answers:[
     { answer:"1", correct:false, feedback:"Incorrect, pay attention to the local scope in the function." },
     { answer:"9", correct:false, feedback:"Incorrect, pay attention to the local scope in the function." },

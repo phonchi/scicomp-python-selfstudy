@@ -181,6 +181,11 @@ footer a{color:var(--accent2);}
 .mat-map a{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;padding:3px 12px;border-radius:6px;text-decoration:none;border:2px solid var(--card-border);color:var(--accent2);transition:all .2s;background:var(--paper);}
 .mat-map a:hover{border-color:var(--accent2);}
 code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.float-nav ~ .container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}}
+.opt-head span{overflow-wrap:anywhere;min-width:0;}
+.opt-head .opt-letter{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -211,8 +216,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <div class="container">
 
 <div class="prereq-banner">
-  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT PART OF THE ASSIGNMENTS</div>
-  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded, and none of it will appear in the course assignments</strong>（補充先備知識，不列入作業範圍）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
+  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT GRADED</div>
+  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded</strong>（補充先備知識，不列入成績）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
 </div>
 
 <!-- TOC -->
@@ -249,7 +254,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <p>Text is one of the most common forms of data your programs will handle. You already know how to concatenate two strings with <code>+</code> — but you can do much more: extract partial strings, add or remove spacing, convert letters to lowercase or uppercase, and check that strings are formatted correctly. First, the basics: the simplest way to create a <strong>string</strong> is to enclose the characters in single, double, or triple quotes:</p>
   <div class="pseudo-code">
 <span class="line"><span class="fn">type</span>(<span class="str">''</span>), <span class="fn">type</span>(<span class="str">""</span>), <span class="fn">type</span>(<span class="str">""""""</span>)   <span class="com"># (str, str, str) — all three quote styles work</span></span>
-<span class="line"><span class="fn">print</span>(<span class="str">"I'am fine"</span>)   <span class="com"># a benefit of double quotes: a single quote can live inside</span></span></div>
+<span class="line"><span class="fn">print</span>(<span class="str">"I'm fine"</span>)   <span class="com"># a benefit of double quotes: a single quote can live inside</span></span></div>
   <p>A string is a <strong>sequence that maps an index to case-sensitive characters</strong> — so everything you can do to a sequence, you can do to a string. Access one character at a time with the bracket operator, count characters with <code>len()</code>, and count backward from the end with negative indices:</p>
   <div class="pseudo-code">
 <span class="line">fruit = <span class="str">'banana'</span></span>
@@ -341,10 +346,10 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <span class="line">name = <span class="str">'AI'</span></span>
 <span class="line">age = <span class="num">33</span></span>
 <span class="line">language = <span class="str">'Python'</span></span>
-<span class="line"><span class="fn">print</span>(<span class="str">"Hey! I'm "</span> + name + <span class="str">", "</span> + <span class="fn">str</span>(age) + <span class="str">" old and I love "</span> + language + <span class="str">" Programing"</span>)</span></div>
+<span class="line"><span class="fn">print</span>(<span class="str">"Hey! I'm "</span> + name + <span class="str">", "</span> + <span class="fn">str</span>(age) + <span class="str">" old and I love "</span> + language + <span class="str">" Programming"</span>)</span></div>
   <p>A simpler approach is <strong>string interpolation</strong>. The first tool is the format operator <code>%</code>: the first operand is the <strong>format string</strong>, which contains one or more <strong>format specifiers</strong> saying how the second operand should be formatted — <code>%s</code> for a string, <code>%d</code> for an integer ("d" for decimal). One benefit: no <code>str()</code> calls needed.</p>
   <div class="pseudo-code">
-<span class="line"><span class="fn">print</span>(<span class="str">"\nHey! I'm %s, %d years old and I love %s Programing"</span> % (name, age, language))   <span class="com"># like printf in C</span></span></div>
+<span class="line"><span class="fn">print</span>(<span class="str">"\nHey! I'm %s, %d years old and I love %s Programming"</span> % (name, age, language))   <span class="com"># like printf in C</span></span></div>
   <div class="info-box">
     <div class="info-label">🔍 ONE SYMBOL, TWO JOBS</div>
     <p style="margin-bottom:0;">Applied to integers, <code>%</code> is the modulus operator (<code>45 % 4</code> → <code>1</code>). But when the <strong>first operand is a string</strong>, <code>%</code> is the format operator, and the result is again a string. Same symbol, completely different meaning — the type on the left decides.</p>
@@ -359,7 +364,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <h3>f-strings: the modern default</h3>
   <p>Python 3.6 introduced <strong>f-strings</strong> (the <code>f</code> is for <em>format</em>): like string interpolation, but braces replace <code>%</code>, and the variables — or whole expressions — go directly inside the braces. Like raw strings, f-strings take a one-letter prefix before the opening quote:</p>
   <div class="pseudo-code">
-<span class="line"><span class="fn">print</span>(<span class="str">f"\nHey! I'm {name}, {age+2} years old and I love {language} Programing"</span>)   <span class="com"># inline arithmetic works!</span></span></div>
+<span class="line"><span class="fn">print</span>(<span class="str">f"\nHey! I'm {name}, {age+2} years old and I love {language} Programming"</span>)   <span class="com"># inline arithmetic works!</span></span></div>
   <table class="cmp-table">
     <tr><th>Approach</th><th>Example</th><th>Notes</th></tr>
     <tr><td>+ concatenation</td><td>"I'm " + name + ", " + str(age)</td><td class="tl">every number needs str(); tedious to type and to read</td></tr>
@@ -467,7 +472,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="quiz">
   <div class="section-number">QUIZ · PREREQUISITE SELF-CHECK · NOT GRADED</div>
   <h2>Self-check quiz: 5 questions</h2>
-  <p>Purely for your own calibration — <strong>this quiz is not graded and not part of the course assignments</strong>. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
+  <p>Purely for your own calibration — <strong>this quiz is not graded</strong>. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
   <div class="quiz-progress" id="quizProgress">Solved 0 / 5</div>
   <div id="quizContainer"></div>
 </section>
@@ -550,7 +555,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 </div><!-- /container -->
 
 <footer>
-  Scientific Computing with Python · Prerequisite P6: Manipulating Strings · supplementary self-study — not graded, not part of the assignments<br>
+  Scientific Computing with Python · Prerequisite P6: Manipulating Strings · supplementary self-study — not graded<br>
   Digest of <code>06_Manipulating_string.ipynb</code> · quiz &amp; flashcards from the notebook's own question bank
 </footer>
 <script>
@@ -588,7 +593,8 @@ function buildQuiz(containerId, progressId, data) {
     const q = data[+opt.dataset.q], a = q.answers[+opt.dataset.a];
     opt.classList.add('revealed', a.correct ? 'correct' : 'wrong');
     opt.querySelector('.opt-fb').textContent = (a.correct ? '✔ Correct: ' : '✘ Not quite: ') + a.feedback;
-    if (a.correct) {
+    const found = opt.parentElement.querySelectorAll('.quiz-opt.correct').length;
+    if (a.correct && found === q.answers.filter(x => x.correct).length) {
       solved.add(+opt.dataset.q);
       progress.textContent = `Solved ${solved.size} / ${data.length}`;
     }
@@ -630,7 +636,7 @@ const QUIZ_DATA = [
     { answer:"Hello\nWorld!\\tWelcome to \"Python\" programming.\\", isCode:true, correct:false, feedback:"Incorrect. The \\t escape sequence should create a tab, not be shown as the literal characters \\t." },
     { answer:"Hello\\nWorld!\\tWelcome to \\\"Python\\\" programming.\\\\", isCode:true, correct:false, feedback:"Incorrect. This answer shows the literal string with escape sequences, not the processed output." } ] },
   { question:"What is printed by the following statements?", code:"s = \"python rocks\"\nprint(s[2] + s[-4])", answers:[
-    { answer:"tr", correct:false, feedback:"Almost, t is at postion 2, counting left to right starting from 0; but r is at -5, counting right to left starting from -1." },
+    { answer:"tr", correct:false, feedback:"Almost, t is at position 2, counting left to right starting from 0; but r is at -5, counting right to left starting from -1." },
     { answer:"to", correct:true, feedback:"For -4 you count from right to left, starting with -1." },
     { answer:"ps", correct:false, feedback:"p is at location 0, not 2." },
     { answer:"Error, you cannot use the [ ] operator with the + operator.", correct:false, feedback:"[ ] operator returns a string that can be concatenated with another string." } ] },
@@ -644,10 +650,10 @@ const QUIZ_DATA = [
     { answer:"BALL", correct:false, feedback:"Each character is converted to upper case but the order is wrong." },
     { answer:"LLAB", correct:true, feedback:"Yes, the order is reversed due to the order of the concatenation." } ] },
   { question:"What is printed by the following statements?", code:"s1 = \"HelloWorld\"\ns2 = \"Hello123\"\ns3 = \"12345\"\ns4 = \"Hello 123\"\ns5 = \"\"\n\nprint(s1.isalpha(), s2.isalnum(), s3.isdecimal(), s4.isalnum(), s5.isalpha())", answers:[
-    { answer:"True, True, True, False, False", isCode:true, correct:true, feedback:"Correct! 'HelloWorld' is all letters so isalpha() returns True. 'Hello123' has only letters and numbers so isalnum() returns True. '12345' is all numeric so isdecimal() returns True. 'Hello 123' contains a space so isalnum() returns False. An empty string returns False for isalpha()." },
-    { answer:"True, False, True, False, True", isCode:true, correct:false, feedback:"Incorrect. 'Hello123' consists of letters and numbers, so isalnum() should return True, and an empty string should return False." },
-    { answer:"False, True, False, False, False", isCode:true, correct:false, feedback:"Incorrect. 'HelloWorld' is all letters, so isalpha() should return True, and '12345' is all numeric so isdecimal() should return True." },
-    { answer:"True, True, True, True, False", isCode:true, correct:false, feedback:"Incorrect. 'Hello 123' contains a space, which causes isalnum() to return False." } ] },
+    { answer:"True True True False False", isCode:true, correct:true, feedback:"Correct! 'HelloWorld' is all letters so isalpha() returns True. 'Hello123' has only letters and numbers so isalnum() returns True. '12345' is all numeric so isdecimal() returns True. 'Hello 123' contains a space so isalnum() returns False. An empty string returns False for isalpha()." },
+    { answer:"True False True False True", isCode:true, correct:false, feedback:"Incorrect. 'Hello123' consists of letters and numbers, so isalnum() should return True, and an empty string should return False." },
+    { answer:"False True False False False", isCode:true, correct:false, feedback:"Incorrect. 'HelloWorld' is all letters, so isalpha() should return True, and '12345' is all numeric so isdecimal() should return True." },
+    { answer:"True True True True False", isCode:true, correct:false, feedback:"Incorrect. 'Hello 123' contains a space, which causes isalnum() to return False." } ] },
 ];
 buildQuiz('quizContainer', 'quizProgress', QUIZ_DATA);
 

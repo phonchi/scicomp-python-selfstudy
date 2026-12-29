@@ -181,6 +181,11 @@ footer a{color:var(--accent2);}
 .mat-map a{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;padding:3px 12px;border-radius:6px;text-decoration:none;border:2px solid var(--card-border);color:var(--accent2);transition:all .2s;background:var(--paper);}
 .mat-map a:hover{border-color:var(--accent2);}
 code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.float-nav ~ .container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}}
+.opt-head span{overflow-wrap:anywhere;min-width:0;}
+.opt-head .opt-letter{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -212,8 +217,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <div class="container">
 
 <div class="prereq-banner">
-  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT PART OF THE ASSIGNMENTS</div>
-  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded, and none of it will appear in the course assignments</strong>（補充先備知識，不列入作業範圍）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
+  <div class="pb-title">📌 SUPPLEMENTARY PREREQUISITE — NOT GRADED</div>
+  <p>The prerequisite pages (P1–P8) review the basic Python that Modules 1–5 assume you already know. They are <strong>optional background material for self-study: nothing on these pages is graded</strong>（補充先備知識，不列入成績）. Use them to warm up before Module 1, or to look things up whenever a module uses a Python idiom you have forgotten.</p>
 </div>
 
 <!-- TOC -->
@@ -248,8 +253,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <div class="section-number">PREREQ P5.1 · DICTIONARIES: KEY–VALUE PAIRS</div>
   <h2>P5.1 Dictionaries: key–value pairs</h2>
 
-  <p>Strings, lists, and tuples are <strong>sequences</strong> — you reach into them by integer position. This page covers Python's two built-in <strong>non-sequence</strong> collections. A <strong>dictionary</strong> is an unordered collection that stores <strong>key–value pairs</strong>, mapping immutable keys to values just as a paper dictionary maps words to definitions. A <strong>set</strong> is an unordered collection of unique immutable elements.</p>
-  <p>Like a list, a dictionary is a <em>mutable</em> collection of many values — but more general. In a list the index positions have to be integers; in a dictionary the indices (called <strong>keys</strong>) can be any immutable type, such as strings, integers, or tuples. Each key maps to a <strong>value</strong>, and the pairing of the two is called a key–value pair or an <strong>item</strong>. Keys must be unique — no duplicates — but multiple keys may map to the same value.</p>
+  <p>Strings, lists, and tuples are <strong>sequences</strong> — you reach into them by integer position. This page covers Python's two built-in <strong>non-sequence</strong> collections. A <strong>dictionary</strong> stores <strong>key–value pairs</strong>, mapping immutable keys to values just as a paper dictionary maps words to definitions. A <strong>set</strong> is an unordered collection of unique immutable elements.</p>
+  <p>Like a list, a dictionary is a <em>mutable</em> collection of many values — but more general. In a list the index positions have to be integers; in a dictionary the indices (called <strong>keys</strong>) can be strings, integers, or tuples of these (values that cannot change). Each key maps to a <strong>value</strong>, and the pairing of the two is called a key–value pair or an <strong>item</strong>. Keys must be unique — no duplicates — but multiple keys may map to the same value.</p>
   <p>Here is a dictionary that maps subjects to grades — string keys, integer values:</p>
   <div class="pseudo-code">
 <span class="line">grade = <span class="fn">dict</span>()               <span class="com"># a new, empty dictionary — type({}) is dict too</span></span>
@@ -270,9 +275,9 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <div class="info-box warm">
     <div class="info-label">⚠️ A DICTIONARY IS NOT A SEQUENCE</div>
     <ul style="margin-bottom:0;">
-      <li><code>grade[0]</code> does not mean "the first item" — dictionaries are unordered, so there is no integer indexing and no slicing. (Imagine a dictionary whose keys happen to be <code>4, 2, 1, 0</code>…)</li>
+      <li><code>grade[0]</code> does not mean "the first item" — it looks up the key <code>0</code>. There is no indexing by position and no slicing. (Imagine a dictionary whose keys happen to be <code>4, 2, 1, 0</code>…)</li>
       <li>Accessing a key that does not exist raises <code>KeyError</code> — the dictionary cousin of a list's out-of-range <code>IndexError</code>.</li>
-      <li>Since Python 3.7 dictionaries <em>remember insertion order</em>, but treat them as unordered anyway: never write code that depends on the order of the key–value pairs.</li>
+      <li>Since Python 3.7 a dictionary <em>keeps insertion order</em>, so a loop visits the pairs in the order you added them. Even so, reach for a value by its key, not by its place.</li>
     </ul>
   </div>
 </section>
@@ -450,7 +455,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="quiz">
   <div class="section-number">QUIZ · PREREQUISITE SELF-CHECK · NOT GRADED</div>
   <h2>Self-check quiz: 5 questions</h2>
-  <p>Purely for your own calibration — <strong>this quiz is not graded and not part of the course assignments</strong>. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
+  <p>Purely for your own calibration — <strong>this quiz is not graded</strong>. Click the option you believe is right; every option explains itself, so a wrong click still teaches you something.</p>
   <div class="quiz-progress" id="quizProgress">Solved 0 / 5</div>
   <div id="quizContainer"></div>
 </section>
@@ -530,7 +535,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 </div><!-- /container -->
 
 <footer>
-  Scientific Computing with Python · Prerequisite P5: Dictionaries &amp; Sets · supplementary self-study — not graded, not part of the assignments<br>
+  Scientific Computing with Python · Prerequisite P5: Dictionaries &amp; Sets · supplementary self-study — not graded<br>
   Digest of <code>05_Dictionaries_sets.ipynb</code> · quiz &amp; flashcards from the notebook's own question bank
 </footer>
 <script>
@@ -568,7 +573,8 @@ function buildQuiz(containerId, progressId, data) {
     const q = data[+opt.dataset.q], a = q.answers[+opt.dataset.a];
     opt.classList.add('revealed', a.correct ? 'correct' : 'wrong');
     opt.querySelector('.opt-fb').textContent = (a.correct ? '✔ Correct: ' : '✘ Not quite: ') + a.feedback;
-    if (a.correct) {
+    const found = opt.parentElement.querySelectorAll('.quiz-opt.correct').length;
+    if (a.correct && found === q.answers.filter(x => x.correct).length) {
       solved.add(+opt.dataset.q);
       progress.textContent = `Solved ${solved.size} / ${data.length}`;
     }
@@ -612,7 +618,7 @@ const QUIZ_DATA = [
   { question:"What is printed by the following statements?", code:"d = {\"fruit\": \"apple\", \"quantity\": 10, \"price\": 2.5}\nprint(list(d.keys()))\nprint(list(d.values()))\nprint(list(d.items()))", answers:[
     { answer:"[\"fruit\", \"quantity\", \"price\"]\n[\"apple\", 10, 2.5]\n[(\"fruit\", \"apple\"), (\"quantity\", 10), (\"price\", 2.5)]", isCode:true, correct:true, feedback:"Correct! Converting the keys, values, and items to lists returns the expected results in the order of insertion." },
     { answer:"[\"fruit\", \"quantity\", \"price\"]\n[(\"fruit\", \"apple\"), (\"quantity\", 10), (\"price\", 2.5)]\n[\"apple\", 10, 2.5]", isCode:true, correct:false, feedback:"Incorrect. The output order should be keys first, then values, and finally key-value pairs." },
-    { answer:"[\"fruit\", \"quantity\", \"price\"]\n[\"apple\", 10, 2.5]\n[\"fruit\", \"apple\", \"quantity\", 10, \"price\", 2.5]", isCode:true, correct:false, feedback:"Incorrect. The items() method returns a list of tuples, not a flattened list of values." },
+    { answer:"[\"fruit\", \"quantity\", \"price\"]\n[\"apple\", 10, 2.5]\n[\"fruit\", \"apple\", \"quantity\", 10, \"price\", 2.5]", isCode:true, correct:false, feedback:"Incorrect. items() gives (key, value) tuples, so list(d.items()) is a list of tuples, not one flat list." },
     { answer:"It prints the dictionary’s keys, values, and items without converting them to lists.", isCode:true, correct:false, feedback:"Incorrect. Since list() is used, the view objects are converted into lists, which formats the output as shown in the correct answer." } ] },
   { question:"What is printed by the following statements?", code:"d = {\"name\": \"Alice\", \"age\": 25}\nprint(d.get(\"name\"))\nprint(d.get(\"gender\", \"Not Specified\"))", answers:[
     { answer:"Alice\nNot Specified", isCode:true, correct:true, feedback:"Correct! The get() method returns the value for 'name' which is 'Alice' and returns the default 'Not Specified' for the missing key 'gender'." },

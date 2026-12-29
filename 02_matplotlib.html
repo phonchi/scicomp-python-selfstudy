@@ -282,6 +282,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 @media (min-width:701px) and (max-width:1340px){.float-nav ~ .container{padding-right:96px;}}
 @media (max-width:700px){.float-nav{display:none;}.dia figcaption::before{content:'← swipe the picture sideways →';display:block;font-weight:700;margin-bottom:.3rem;}#l3svg{overflow:visible;}#l3svg text{font-size:22px;}}
 @media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}.viz-layout,.viz-layout>*{min-width:0;max-width:100%;}.viz-layout{grid-template-columns:minmax(0,1fr) !important;}}
+.opt-head span{overflow-wrap:anywhere;min-width:0;}
+.opt-head .opt-letter{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -335,7 +337,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 <div class="info-box green">
   <div class="info-label">📖 HOW TO USE THIS PAGE</div>
   <p style="margin-bottom:.4rem;">Each numbered section below matches one course video. A suggested study loop:</p>
-  <p style="margin-bottom:0;">① <strong>Watch</strong> the video on 網路大學 (the breakdown table tells you what happens when) → ② <strong>Read</strong> the digest and run the code yourself in the notebook → ③ <strong>Play</strong> with the interactive widgets to test your intuition → ④ <strong>Discuss</strong> the think-about-it questions (an AI assistant is a great sparring partner) → ⑤ Finish the module with the <a href="#quiz">quiz</a> and <a href="#cards">flashcards</a>.</p>
+  <p style="margin-bottom:0;">① <strong>Watch</strong> the video on 網路大學 (the breakdown table tells you what happens when) → ② <strong>Read</strong> the digest and run the code yourself in the notebook → ③ <strong>Play</strong> with the interactive widgets to test your intuition → ④ <strong>Discuss</strong> the think-about-it questions (an AI assistant is a great study partner) → ⑤ Finish the module with the <a href="#quiz">quiz</a> and <a href="#cards">flashcards</a>.</p>
 </div>
 
 <section id="why">
@@ -389,7 +391,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
     <tr><td>Best for</td><td class="best">Quick, simple, MATLAB-style plots</td><td class="best">Intricate figures, many axes, reuse &amp; fine control</td></tr>
   </table>
   <div class="pseudo-code">
-<span class="line">%matplotlib inline                 <span class="com"># static backend: plots embedded as images in the notebook</span></span>
+<span class="line"><span class="com"># static backend: plots embedded as images in the notebook (no comment allowed on the % line)</span></span>
+<span class="line">%matplotlib inline</span>
 <span class="line"><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt   <span class="com"># the universal convention — everyone writes plt</span></span>
 <span class="line">plt.style.use(<span class="str">'seaborn-v0_8-whitegrid'</span>)</span>
 <span class="line">x = np.linspace(<span class="num">0</span>, <span class="num">10</span>, <span class="num">100</span>); S, C = np.sin(x), np.cos(x)   <span class="com"># the data to plot</span></span>
@@ -551,6 +554,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 <span class="line">plt.colorbar()                              <span class="com"># show the color scale</span></span>
 <span class="line"></span>
 <span class="line">data = np.random.normal(size=<span class="num">1000</span>)          <span class="com"># histograms: the distribution view</span></span>
+<span class="line">plt.figure()                                <span class="com"># start a new figure</span></span>
 <span class="line">plt.hist(data, bins=<span class="num">30</span>, density=<span class="kw">True</span>)       <span class="com"># density=True → total area = 1</span></span></div>
 
   <h3>Which plot for which question?</h3>
@@ -607,9 +611,10 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 <span class="line">plt.fill_between(x, np.cos(x), np.sin(x), color=<span class="str">'red'</span>, alpha=<span class="num">0.1</span>)  <span class="com"># shade between the two curves</span></span>
 <span class="line"></span>
 <span class="line">t = np.linspace(<span class="num">0</span>, <span class="num">2</span>*np.pi, <span class="num">64</span>); r = np.sin(t)</span>
+<span class="line">plt.figure()                              <span class="com"># start a new figure</span></span>
 <span class="line">plt.axes(projection=<span class="str">'polar'</span>)                <span class="com"># a polar Axes instead of a Cartesian one</span></span>
 <span class="line">plt.plot(t + (r &lt; <span class="num">0</span>)*np.pi, np.abs(r))      <span class="com"># the video's trick: flip negative r by π</span></span>
-<span class="line">plt.xticks([<span class="num">0</span>, np.pi/<span class="num">2</span>, np.pi, <span class="num">3</span>*np.pi/<span class="num">2</span>], [<span class="str">'0'</span>, <span class="str">'$\pi/2$'</span>, <span class="str">'$\pi$'</span>, <span class="str">'$3\pi/2$'</span>])</span></div>
+<span class="line">plt.xticks([<span class="num">0</span>, np.pi/<span class="num">2</span>, np.pi, <span class="num">3</span>*np.pi/<span class="num">2</span>], [<span class="str">'0'</span>, <span class="str">r'$\pi/2$'</span>, <span class="str">r'$\pi$'</span>, <span class="str">r'$3\pi/2$'</span>])</span></div>
 
   <div class="info-box warm">
     <div class="info-label">⚠ POLAR PLOTS VS YOUR CALCULUS BOOK</div>
@@ -668,12 +673,15 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
     <tr><td>Typical use</td><td class="tl">Labeling a curve or a region</td><td class="tl">Pointing at one specific feature (a maximum, an intersection…)</td></tr>
   </table>
   <div class="pseudo-code">
+<span class="line">x = np.linspace(<span class="num">0</span>, <span class="num">12</span>, <span class="num">500</span>)</span>
+<span class="line">plt.plot(x, np.cos(x), label=<span class="str">'cos(x)'</span>)</span>
+<span class="line">plt.ylim(-<span class="num">2</span>, <span class="num">5</span>)                                  <span class="com"># leave room for the text</span></span>
 <span class="line">plt.legend(loc=<span class="str">'upper left'</span>, frameon=<span class="kw">True</span>)      <span class="com"># where the legend sits + draw its frame</span></span>
 <span class="line">plt.text(<span class="num">3.14</span>, -<span class="num">1</span>, <span class="str">'local minimum'</span>, ha=<span class="str">'center'</span>)</span>
 <span class="line">plt.annotate(<span class="str">'local maximum'</span>, xy=(<span class="num">6.28</span>, <span class="num">1</span>), xytext=(<span class="num">10</span>, <span class="num">4</span>),</span>
 <span class="line">             arrowprops=dict(facecolor=<span class="str">'black'</span>))  <span class="com"># arrow: from xytext to xy</span></span>
 <span class="line"></span>
-<span class="line">plt.xticks([<span class="num">0</span>, np.pi, <span class="num">2</span>*np.pi], [<span class="str">'$0$'</span>, <span class="str">'$\pi$'</span>, <span class="str">'$2\pi$'</span>])  <span class="com"># our own ticks, LaTeX labels</span></span>
+<span class="line">plt.xticks([<span class="num">0</span>, np.pi, <span class="num">2</span>*np.pi], [<span class="str">'$0$'</span>, <span class="str">r'$\pi$'</span>, <span class="str">r'$2\pi$'</span>])  <span class="com"># our own ticks, LaTeX labels</span></span>
 <span class="line">ax = plt.gca()                                   <span class="com"># grab the current Axes → switch to OOP</span></span>
 <span class="line">ax.spines[[<span class="str">'top'</span>, <span class="str">'right'</span>]].set_visible(<span class="kw">False</span>)</span>
 <span class="line">ax.spines[<span class="str">'bottom'</span>].set_position((<span class="str">'data'</span>, <span class="num">0</span>))   <span class="com"># spines sit at the EDGES by default —</span></span>
@@ -694,7 +702,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
   <div class="info-box warm">
     <div class="info-label">✍️ EXERCISES</div>
     <p style="margin-bottom:.4rem;">(a) Plot <code>sin(x)</code> and <code>cos(x)</code> in the same figure with different line styles and colors, then create a legend placed <strong>outside</strong> the figure. Hint: the <code>bbox_to_anchor</code> option.</p>
-    <p style="margin-bottom:0;">(b) Plot the rose curve <code>r = a·sin(nθ)</code> with a = 2 and n = 2 — you should get four petals. Then modify the ticks so the figure matches the target plot in the exercise sheet.</p>
+    <p style="margin-bottom:0;">(b) Plot the rose curve <code>r = a·sin(nθ)</code> with a = 2 and n = 2 — you should get four petals. Then change the angle ticks to multiples of π.</p>
   </div>
 </section>
 
@@ -1009,7 +1017,8 @@ function buildQuiz(containerId, progressId, data) {
     const q = data[+opt.dataset.q], a = q.answers[+opt.dataset.a];
     opt.classList.add('revealed', a.correct ? 'correct' : 'wrong');
     opt.querySelector('.opt-fb').textContent = (a.correct ? '✔ Correct: ' : '✘ Not quite: ') + a.feedback;
-    if (a.correct) {
+    const found = opt.parentElement.querySelectorAll('.quiz-opt.correct').length;
+    if (a.correct && found === q.answers.filter(x => x.correct).length) {
       solved.add(+opt.dataset.q);
       progress.textContent = `Solved ${solved.size} / ${data.length}`;
     }
