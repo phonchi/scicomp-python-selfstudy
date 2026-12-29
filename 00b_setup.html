@@ -265,6 +265,14 @@ footer a{color:var(--accent2);}
 /* Materials links become placeholders until DOCS_BASE is configured */
 a.mm-doc.placeholder{opacity:.55;cursor:default;pointer-events:none;border-style:dashed !important;color:var(--muted) !important;text-decoration:none;}
 
+.dia{margin:1.4rem 0;background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:1rem;}
+.dia-scroll{overflow-x:auto;}
+.dia svg{display:block;width:100%;height:auto;margin:0 auto;}
+.dia figcaption{font-size:.88rem;color:#5f5a4e;margin-top:.7rem;text-align:center;}
+@media (max-width:700px){.dia figcaption::before{content:'← swipe the picture sideways →';display:block;font-weight:700;margin-bottom:.3rem;}}
+
+.cmp-table th code,.vb-table code{background:rgba(255,255,255,.16);color:inherit;}
+
 /* Setup checklist */
 .check-list{display:flex;flex-direction:column;gap:.45rem;margin:.6rem 0;}
 .check-item{padding:.55rem .9rem .55rem 2.4rem;background:var(--paper);border:2px solid var(--card-border);border-radius:8px;cursor:pointer;transition:all .2s;font-size:.92rem;position:relative;}
@@ -290,7 +298,9 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <a href="#anaconda" data-target="anaconda"><span class="fn-num">P02</span><span class="fn-name">Option 2 · Anaconda</span></a>
   <a href="#vscode" data-target="vscode"><span class="fn-num">P03</span><span class="fn-name">Option 3 · VS Code / pip</span></a>
   <a href="#learnmode" data-target="learnmode"><span class="fn-num">P04</span><span class="fn-name">Colab Learn Mode</span></a>
-  <a href="#checklist" data-target="checklist"><span class="fn-num">P05</span><span class="fn-name">Checklist &amp; FAQ</span></a>
+  <a href="#versions" data-target="versions"><span class="fn-num">P05</span><span class="fn-name">Versions</span></a>
+  <a href="#trouble" data-target="trouble"><span class="fn-num">P06</span><span class="fn-name">Error messages</span></a>
+  <a href="#checklist" data-target="checklist"><span class="fn-num">P07</span><span class="fn-name">Checklist &amp; FAQ</span></a>
   <a href="#reference" data-target="reference"><span class="fn-num">REF</span><span class="fn-name">Resources</span></a>
   <a href="#top" class="fn-top" title="Back to top"><span class="fn-num">↑ TOP</span></a>
 </nav>
@@ -317,7 +327,9 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
     <a href="#anaconda"><span class="toc-num">P02</span>Option 2 · Anaconda (local install)</a>
     <a href="#vscode"><span class="toc-num">P03</span>Option 3 · VS Code / pip</a>
     <a href="#learnmode"><span class="toc-num">P04</span>Colab Gemini "Learn Mode"</a>
-    <a href="#checklist"><span class="toc-num">P05</span>Setup checklist &amp; FAQ</a>
+    <a href="#versions"><span class="toc-num">P05</span>Which versions do I have?</a>
+    <a href="#trouble"><span class="toc-num">P06</span>Error messages: what to do</a>
+    <a href="#checklist"><span class="toc-num">P07</span>Setup checklist &amp; FAQ</a>
     <a href="#reference"><span class="toc-num">REF</span>Resources</a>
   </div>
 </div>
@@ -364,34 +376,104 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 <section id="colab">
   <div class="section-number">OPTION 1 · ZERO INSTALL · RECOMMENDED</div>
   <h2>Google Colab — Python in your browser</h2>
-  <p><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> is a free online Jupyter Notebook service: open the browser, sign in with a Gmail account, and write Python — nothing to install, and your work follows you to any computer.</p>
-  <h3>Steps</h3>
-  <ol>
-    <li>Get a Gmail account, then open <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> and sign in.</li>
-    <li>Download the course notebooks (<code>.ipynb</code> files) from 網路大學, then upload them to your <strong>Google Drive</strong>.</li>
-    <li>In Google Drive, right-click a notebook → <strong>Open with → Google Colaboratory</strong> — start reading and running cells.</li>
-  </ol>
-  <div class="info-box green">
-    <div class="info-label">✔ EVERY COURSE LIBRARY IS PRE-INSTALLED</div>
-    <p style="margin-bottom:0;">Colab already ships with <strong>all five libraries this course uses</strong> — NumPy, Matplotlib, SymPy, SciPy, and Pandas — so every notebook from Module 1 to Module 5 works right away without setup. (Each course notebook also starts with a package-check cell that installs anything missing.)</p>
+  <p><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> runs notebooks on a computer at Google and shows them in your browser. You need a Google account and nothing else. Use a laptop or desktop computer: on a phone the page is very hard to use.</p>
+
+  <div class="video-card">
+    <div class="vc-tag">WATCH FIRST · 13 MINUTES</div>
+    <div class="vc-file">0.1_Introduction to Colab.mp4</div>
+    <div class="vc-meta"><a class="vc-lms" data-video="0.1_Introduction to Colab.mp4" href="#">📺 Watch on 網路大學</a></div>
+    <details open>
+      <summary>▸ What is where in the video</summary>
+      <table class="vb-table">
+        <tr><td class="vb-time">00:35 – 02:01</td><td>Open a notebook from Google Drive; language, theme and font size</td></tr>
+        <tr><td class="vb-time">02:01 – 03:29</td><td>The two kinds of cells: text and code</td></tr>
+        <tr><td class="vb-time">03:29 – 04:47</td><td>Three ways to run a cell, and the computer behind it</td></tr>
+        <tr><td class="vb-time">04:47 – 05:50</td><td>Text cells: Markdown, formulas and tables</td></tr>
+        <tr><td class="vb-time">05:50 – 06:42</td><td>Add, move and delete cells</td></tr>
+        <tr><td class="vb-time">06:42 – 09:44</td><td>Commands that start with <code>!</code> and <code>%</code></td></tr>
+        <tr><td class="vb-time">09:44 – 10:51</td><td>The left sidebar: contents, search, variables, files</td></tr>
+        <tr><td class="vb-time">10:51 – 12:47</td><td>Connect Google Drive so that files are not lost</td></tr>
+      </table>
+    </details>
   </div>
   <div class="info-box warm">
-    <div class="info-label">⚠ GOOD TO KNOW</div>
-    <p style="margin-bottom:0;">Notebooks opened from Drive are auto-saved back to Drive, like Google Docs. The free tier is plenty for this course — no GPU needed. If a session sits idle it disconnects; just reconnect and re-run the cells (Runtime → Run all).</p>
+    <div class="info-label">⚠ THE SCREEN HAS CHANGED SINCE THE VIDEO</div>
+    <p style="margin-bottom:0;">The video was recorded in 2023. In December 2026 the buttons look a little different: <strong>Variables</strong> is now at the <strong>bottom</strong> of the window, no longer in the left sidebar, and there is a <strong>Run all</strong> button at the top. The ideas are the same. The names on this page are the ones we saw in December 2026.</p>
   </div>
+
+  <h3>Open your first notebook</h3>
+  <ol>
+    <li>Download the course notebooks (files that end in <code>.ipynb</code>) from 網路大學.</li>
+    <li>Open <a href="https://colab.research.google.com/" target="_blank" rel="noopener">colab.research.google.com</a> and sign in with your Google account.</li>
+    <li>Choose <strong>File → Upload notebook</strong> and select the file. Colab opens it and keeps a copy in your Google Drive.</li>
+    <li>Click the first code cell and press <strong>Shift + Enter</strong>. The first run takes some seconds, because Google has to start a computer for you.</li>
+    <li>Next time, <strong>do not upload the file again</strong>. Choose <strong>File → Open notebook</strong>, or double-click the file in Google Drive. If you upload it again, you get a second copy without your changes.</li>
+  </ol>
+  <p>If you open a notebook from a link (for example the "Open in Colab" badges in the Python refreshers), press <strong>Copy to Drive</strong> first. Without your own copy, your changes are not saved.</p>
+
+  <h3>Cells: where you read, write and run</h3>
+  <table class="cmp-table">
+    <tr><th>You want to…</th><th>Do this</th></tr>
+    <tr><td>Run a cell and stay there</td><td class="tl"><strong>Ctrl + Enter</strong> (Mac: Cmd + Enter), or the ▷ button at the left of the cell</td></tr>
+    <tr><td>Run a cell and go to the next one</td><td class="tl"><strong>Shift + Enter</strong>. This is the most useful one: press it again and again to go through a notebook</td></tr>
+    <tr><td>Run a cell and add a new one below</td><td class="tl"><strong>Alt + Enter</strong> (Mac: Option + Enter)</td></tr>
+    <tr><td>Add a cell</td><td class="tl"><strong>+ Code</strong> or <strong>+ Text</strong> at the top</td></tr>
+    <tr><td>Edit a text cell</td><td class="tl">Double-click it. A formula goes between two <code>$</code> signs: <code>$x^2$</code></td></tr>
+    <tr><td>Stop a cell that never ends</td><td class="tl"><strong>Runtime → Interrupt execution</strong></td></tr>
+    <tr><td>See your variables</td><td class="tl"><strong>Variables</strong> at the bottom of the window</td></tr>
+  </table>
+  <p>The number in <code>[ ]</code> beside a cell shows the <strong>order</strong> in which cells were run. The computer only knows the cells you have already run, in that order. Their position on the page does not matter. So run a notebook from top to bottom.</p>
+
+  <h3>Where is my work? What can disappear?</h3>
+  <figure class="dia" id="dia-where"><div class="dia-scroll"><svg viewBox="0 0 760 318" style="max-width:760px;min-width:620px" role="img" aria-label="Your browser shows the notebook. Code is sent to a temporary computer at Google called the runtime, which sends results back. The notebook file is saved in your Google Drive, which stays. Files in the runtime folder /content are deleted with the runtime. Mounting connects Drive to the runtime." xmlns="http://www.w3.org/2000/svg"><defs><marker id="wa-1a6b4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1a6b4a"/></marker><marker id="wa-2c3e7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2c3e7a"/></marker><marker id="wa-6f6a5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6f6a5e"/></marker></defs><rect x="20" y="40" width="220" height="118" rx="8" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.5"/><text x="130.0" y="68" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>Your browser</text><text x="130.0" y="89" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">shows the notebook:</text><text x="130.0" y="110" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">text, code, results</text><rect x="520" y="40" width="220" height="118" rx="8" fill="#fef5e7" stroke="#9a5b00" stroke-width="1.5"/><text x="630.0" y="68" font-size="14" fill="#9a5b00" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>Runtime (temporary)</text><text x="630.0" y="89" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">a computer at Google that</text><text x="630.0" y="110" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">runs your code. It holds your</text><text x="630.0" y="131" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">variables and /content</text><rect x="20" y="236" width="220" height="66" rx="8" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.5"/><text x="130.0" y="264" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>Google Drive (stays)</text><text x="130.0" y="285" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">your .ipynb files</text><path d="M242,80 L518,80" fill="none" stroke="#2c3e7a" stroke-width="1.8" marker-end="url(#wa-2c3e7a)"/><text x="380" y="70" font-size="13" fill="#2c3e7a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight="700">run a cell: code goes out</text><path d="M518,122 L242,122" fill="none" stroke="#2c3e7a" stroke-width="1.8" marker-end="url(#wa-2c3e7a)"/><text x="380" y="142" font-size="13" fill="#2c3e7a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight="700">results come back</text><path d="M130,160 L130,234" fill="none" stroke="#1a6b4a" stroke-width="1.8" marker-end="url(#wa-1a6b4a)" marker-start="url(#wa-1a6b4a)"/><text x="142" y="202" font-size="13" fill="#1a6b4a" text-anchor="start" font-family="'Noto Sans TC',sans-serif" font-weight="700">open and save</text><path d="M630,160 L630,269 L242,269" fill="none" stroke="#6f6a5e" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#wa-6f6a5e)" marker-start="url(#wa-6f6a5e)"/><text x="436" y="259" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight="700">only if you mount Drive</text></svg></div><figcaption>The notebook is safe in Drive. Everything in the runtime is temporary: when it is deleted, you get a new, empty one.</figcaption></figure>
+  <table class="cmp-table">
+    <tr><th>What happens</th><th>Notebook text and code</th><th>Variables</th><th>Files in <code>/content</code></th></tr>
+    <tr><td>Runtime → Restart session</td><td class="best">kept</td><td class="worst">gone</td><td class="best">kept</td></tr>
+    <tr><td>You are away for a while and Colab disconnects</td><td class="best">kept in Drive</td><td class="worst">gone</td><td class="worst">gone</td></tr>
+    <tr><td>Runtime → Disconnect and delete runtime</td><td class="best">kept in Drive</td><td class="worst">gone</td><td class="worst">gone</td></tr>
+  </table>
+  <p>Losing the variables is not a problem: choose <strong>Runtime → Run all</strong>, and they are calculated again. Google deletes a runtime that is not used for a while, and a free one runs for <a href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener">at most 12 hours</a>.</p>
+  <div class="info-box green">
+    <div class="info-label">✔ A GOOD HABIT: START FRESH</div>
+    <p style="margin-bottom:0;">After a long session, a notebook can work only because of a cell that you have changed or deleted since. To find out, choose <strong>Runtime → Restart session and run all</strong>. It forgets everything and runs all cells from top to bottom. If this works, your notebook will also work tomorrow, and on another person's computer.</p>
+  </div>
+
+  <h3>Files and Google Drive</h3>
+  <p>To read a data file, the file must be in the runtime. For one small file, open <strong>Files</strong> (the folder icon at the left) and upload it. It is gone when the runtime is deleted. If you want to keep files, connect your Drive:</p>
+  <div class="pseudo-code">
+<span class="line"><span class="kw">from</span> google.colab import drive</span>
+<span class="line">drive.mount('/content/drive')      <span class="com"># Colab asks for your permission</span></span></div>
+  <p>After that, your Drive is the folder <code>/content/drive/MyDrive</code>. Mounting allows the code in this notebook to read and change files in your Drive, so do it only in notebooks that you trust.</p>
+
+  <h3>Commands that start with ! or %</h3>
+  <p>These are not Python. A line with <code>!</code> starts a separate helper program, and what it changes is forgotten when it ends. A line with <code>%</code> acts on your notebook itself. So only <code>%cd</code> really changes the folder:</p>
+  <div class="pseudo-code">
+<span class="line">!cd sample_data</span>
+<span class="line">!pwd                <span class="com"># /content               nothing has changed</span></span>
+<span class="line"> </span>
+<span class="line">%cd sample_data</span>
+<span class="line">!pwd                <span class="com"># /content/sample_data   now it has</span></span></div>
+  <p>You will mostly need two of them: <code>!ls</code> shows the files in the current folder, and <code>%pip install name</code> installs a package.</p>
 </section>
 
 <!-- ============================================================ -->
 <section id="anaconda">
   <div class="section-number">OPTION 2 · LOCAL INSTALL</div>
   <h2>Anaconda + Jupyter — your own machine, works offline</h2>
-  <p><a href="https://www.anaconda.com/download/success" target="_blank" rel="noopener">Anaconda</a> is a one-shot installer that sets up the Python interpreter, Jupyter Notebook, <strong>and the entire scientific stack of this course</strong> (NumPy, Matplotlib, SymPy, SciPy, Pandas — all included). Install once and you can study offline, forever.</p>
+  <p><a href="https://www.anaconda.com/download/success" target="_blank" rel="noopener">Anaconda</a> is a one-shot installer that sets up the Python interpreter, Jupyter Notebook, <strong>and the five packages of this course</strong> (NumPy, Matplotlib, SymPy, SciPy, Pandas). After that you can study offline.</p>
   <h3>Steps</h3>
   <ol>
     <li>Download <a href="https://www.anaconda.com/download/success" target="_blank" rel="noopener">Anaconda</a> for your OS (Windows / macOS) and install it.</li>
-    <li>Download the course notebooks from 網路大學 and unzip them into a folder you can find again.</li>
+    <li>Download the course notebooks from 網路大學 and put them in a folder you can find again. If they are in a zip file, unzip it first.</li>
     <li>Launch <strong>Jupyter Notebook</strong> (from Anaconda Navigator or by running <code>jupyter notebook</code> in a terminal), browse to the course folder, and open a notebook such as <code>01_Basic_NumPy.ipynb</code>.</li>
   </ol>
+  <h3>Better: a separate environment for this course</h3>
+  <p>An <strong>environment</strong> is a separate box with its own Python and its own packages. What you install for another course cannot break this one. Open <strong>Anaconda Prompt</strong> (Windows) or <strong>Terminal</strong> (Mac) and type these lines one by one:</p>
+  <div class="pseudo-code">
+<span class="line">conda create -n scicomp python=3.13 numpy scipy pandas matplotlib sympy ipympl notebook</span>
+<span class="line">conda activate scicomp        <span class="com"># do this every time you open a new window</span></span>
+<span class="line">jupyter notebook              <span class="com"># opens in your browser</span></span></div>
+  <p>The beginning of the line must show <code>(scicomp)</code>. If it shows <code>(base)</code>, you are not in the environment yet. To leave Jupyter, press Ctrl + C in that window.</p>
   <div class="info-box warm">
     <div class="info-label">⚠ COMMON PROBLEMS</div>
     <p style="margin-bottom:0;">The installer is large (500&nbsp;MB+): allow 10–20 minutes and ~5&nbsp;GB of disk. If the download stalls, antivirus software or a restrictive network is the most common cause — try another network. On Windows, prefer "Just Me" installation if you hit permission errors.</p>
@@ -415,10 +497,12 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
   <h3>B. Plain pip in a virtual environment</h3>
   <div class="pseudo-code">
 <span class="line">python -m venv scicomp          <span class="com"># create an isolated environment</span></span>
-<span class="line">source scicomp/bin/activate     <span class="com"># Windows: scicomp\Scripts\activate</span></span>
-<span class="line">pip install numpy matplotlib sympy scipy pandas jupyter</span>
+<span class="line">source scicomp/bin/activate     <span class="com"># Mac and Linux</span></span>
+<span class="line">scicomp\Scripts\activate        <span class="com"># Windows (Command Prompt): use this line instead</span></span>
+<span class="line">pip install numpy matplotlib sympy scipy pandas ipympl notebook</span>
 <span class="line">jupyter notebook                <span class="com"># then open the course notebooks</span></span></div>
-  <p>Whichever option you chose, verify it with this two-liner in a notebook cell — every version should print without an error:</p>
+  <p>In VS Code, press <strong>Select Kernel</strong> at the top right of the notebook and choose the <code>scicomp</code> environment. If Windows PowerShell says that running scripts is disabled, use the Command Prompt instead.</p>
+  <p>Whichever option you chose, test it with these two lines in a notebook cell. They must print five version numbers without an error (see <a href="#versions">P05</a> for what the numbers mean):</p>
   <div class="pseudo-code">
 <span class="line"><span class="kw">import</span> numpy, matplotlib, sympy, scipy, pandas</span>
 <span class="line"><span class="fn">print</span>(numpy.__version__, matplotlib.__version__, sympy.__version__, scipy.__version__, pandas.__version__)</span></div>
@@ -458,8 +542,72 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
 </section>
 
 <!-- ============================================================ -->
+<section id="versions">
+  <div class="section-number">PART 05 · VERSIONS</div>
+  <h2>Which versions do I have, and does it matter?</h2>
+  <p>A package such as Pandas gets a new version several times a year. A new version can print results differently, or refuse something that the old version accepted. The videos were recorded in 2023, so your screen will sometimes look different. <strong>Usually nothing is wrong.</strong></p>
+  <h3>Step 1. Look at your versions</h3>
+  <div class="pseudo-code">
+<span class="line"><span class="kw">import</span> sys, numpy, scipy, pandas, matplotlib, sympy</span>
+<span class="line">print(sys.version)</span>
+<span class="line">for m in (numpy, scipy, pandas, matplotlib, sympy):</span>
+<span class="line">    print(m.__name__, m.__version__)</span></div>
+  <h3>Step 2. Compare</h3>
+  <p>We ran all course notebooks with these two sets of versions in December 2026. Except for the cells listed in <a href="#trouble">P06</a>, they run in both.</p>
+  <table class="cmp-table">
+    <tr><th>Package</th><th>Google Colab<br>(29 December 2026)</th><th>Newest versions<br>(29 December 2026)</th></tr>
+    <tr><td>Python</td><td>3.13</td><td>3.13</td></tr>
+    <tr><td>NumPy</td><td>2.4.6</td><td>2.6.0</td></tr>
+    <tr><td>SciPy</td><td>1.16.3</td><td>1.18.1</td></tr>
+    <tr><td>Pandas</td><td>2.2.3</td><td>3.1.2</td></tr>
+    <tr><td>Matplotlib</td><td>3.10.0</td><td>3.11.2</td></tr>
+    <tr><td>SymPy</td><td>1.14.0</td><td>1.14.0</td></tr>
+  </table>
+  <p>Your numbers do not have to be the same. You only need to act if the first number is <strong>smaller</strong> than in the table (for example NumPy 1.x or Pandas 1.x): then update.</p>
+  <h3>Step 3. Change a version, only if you must</h3>
+  <table class="cmp-table">
+    <tr><th>Where</th><th>What to do</th></tr>
+    <tr><td>Colab, one package</td><td class="tl">Run <code>%pip install pandas==2.2.3</code> in a cell. Then choose <strong>Runtime → Restart session</strong>: Python keeps using the old version until you restart. You need this again in every new runtime.</td></tr>
+    <tr><td>Colab, everything</td><td class="tl"><strong>Runtime → Change runtime type → Runtime Version</strong> lets you choose an older set of packages. It takes 2 to 3 minutes to start, and each version stays available for <a href="https://research.google.com/colaboratory/runtime-version-faq.html" target="_blank" rel="noopener">one year</a>.</td></tr>
+    <tr><td>Your computer, update</td><td class="tl">With the environment active: <code>pip install --upgrade pandas</code> (pip), or <code>conda update pandas</code> (Anaconda).</td></tr>
+    <tr><td>Your computer, same as Colab</td><td class="tl">In a <strong>pip</strong> environment with Python 3.13: <code>pip install numpy==2.4.6 scipy==1.16.3 pandas==2.2.3 matplotlib==3.10.0 sympy==1.14.0</code></td></tr>
+  </table>
+  <div class="info-box">
+    <div class="info-label">THE SAME NUMBER, PRINTED DIFFERENTLY</div>
+    <p style="margin-bottom:0;">The most common difference: since NumPy 2, a single number in a list is printed as <code>np.float64(0.5)</code>. In the videos you see <code>0.5</code>. It is the same value.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="trouble">
+  <div class="section-number">PART 06 · WHEN SOMETHING GOES WRONG</div>
+  <h2>Error messages: what they mean and what to do</h2>
+  <p>Read the <strong>last line</strong> of a red message first. It says what went wrong. The arrow above it shows the line of code.</p>
+  <table class="cmp-table">
+    <tr><th>What you see</th><th>What to do</th></tr>
+    <tr><td><code>NameError: name 'np' is not defined</code></td><td class="tl">A cell above was not run, or the session was restarted. Choose <strong>Runtime → Run all</strong> (in Jupyter: <strong>Run → Run All Cells</strong>).</td></tr>
+    <tr><td><code>ModuleNotFoundError: No module named 'ipympl'</code></td><td class="tl">The package is not installed. Run <code>%pip install ipympl</code>, then restart the session. This is normal in Colab: <code>ipympl</code> is only needed for figures that you can move with the mouse.</td></tr>
+    <tr><td><code>No module named 'google.colab'</code></td><td class="tl">This cell works only in Colab (for example in the Matplotlib notebook). On your own computer, skip it.</td></tr>
+    <tr><td><code>TypeError</code> at <code>df.mean()</code> in the Pandas notebook</td><td class="tl">The table contains text. In 2023, Pandas ignored text columns; now it stops. Write <code>df.mean(numeric_only=True)</code>, and <code>df.mean(axis=1, numeric_only=True)</code> for the rows.</td></tr>
+    <tr><td><code>FileNotFoundError</code></td><td class="tl">Python looks in the current folder. <code>!ls</code> shows its files (in a Windows terminal: <code>dir</code>). In Colab, the file may have disappeared with the old runtime: upload it again.</td></tr>
+    <tr><td>Nothing happens; the cell shows <code>[*]</code> or keeps turning</td><td class="tl">It is still running or waiting for another cell. Interrupt it. If this does not help, restart the session.</td></tr>
+    <tr><td>Pictures in a notebook are missing</td><td class="tl">The pictures are loaded from the internet. Check your connection, or look at the slides (HTML or PDF) of the same module.</td></tr>
+  </table>
+  <div class="info-box green">
+    <div class="info-label">✔ SOME ERRORS ARE THERE ON PURPOSE</div>
+    <p style="margin-bottom:.4rem;">Some cells in the course notebooks show what you <em>cannot</em> do, and the video explains why:</p>
+    <ul style="margin-bottom:0;">
+      <li>NumPy: <code>M + a</code> with shapes that do not fit (video 1.6)</li>
+      <li>SymPy: adding a number to a matrix, <code>m1 + 2</code> (video 3.6)</li>
+      <li>Pandas: changing one entry of an index, <code>ind[1] = 0</code>, and asking for a label that does not exist</li>
+    </ul>
+    <p style="margin:.4rem 0 0;">With <strong>Run all</strong>, Colab stops at such a cell. Click the next cell and choose <strong>Runtime → Run cell and below</strong>. Empty exercise cells also give an error until you fill them in.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
 <section id="checklist">
-  <div class="section-number">PART 05 · READY?</div>
+  <div class="section-number">PART 07 · READY?</div>
   <h2>Setup checklist &amp; FAQ</h2>
   <p>Whichever option you picked, click each item off before starting Module 1:</p>
 
@@ -470,7 +618,9 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
       <div class="check-item">I downloaded the course notebooks from 網路大學 (and, for Colab, uploaded them to Google Drive)</div>
       <div class="check-item">I can open at least one course notebook (e.g. 01_Basic_NumPy.ipynb)</div>
       <div class="check-item">I ran the first code cell and saw its output</div>
-      <div class="check-item">The five-library import check prints all versions without errors</div>
+      <div class="check-item">The version check prints five version numbers without an error</div>
+      <div class="check-item">I used "Restart session and run all" once and know what it does</div>
+      <div class="check-item">I closed the notebook, opened it again, and my changes were still there</div>
       <div class="check-item optional">(Colab only, optional) I found the Gemini chat window and tried Learn Mode</div>
     </div>
     <div class="sandbox-result" id="checkResult"></div>
@@ -481,8 +631,8 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
     <div class="info-label">⚠ Q &amp; A</div>
     <p style="margin-bottom:.4rem;"><strong>Q: Can I use both Colab and a local install?</strong><br>Yes — they don't interfere. Many students use Anaconda at home and Colab everywhere else.</p>
     <p style="margin-bottom:.4rem;"><strong>Q: Will my edits in Colab be lost?</strong><br>No. Notebooks opened from Google Drive are saved back to Drive automatically, like Google Docs.</p>
-    <p style="margin-bottom:.4rem;"><strong>Q: I can't find the Gemini chat window.</strong><br>It normally sits at the top-right or in the side panel of a Colab notebook. If it's absent, the feature may not have reached your account yet — everything else in the course works without it.</p>
-    <p style="margin-bottom:0;"><strong>Q: Do I need a GPU or Colab Pro?</strong><br>No. Every notebook in Modules 1–5 runs comfortably on the free CPU tier.</p>
+    <p style="margin-bottom:.4rem;"><strong>Q: I can't find the Gemini chat window.</strong><br>Look for the Gemini button in a notebook that you opened while signed in. If it's absent, the feature may not have reached your account yet — everything else in the course works without it.</p>
+    <p style="margin-bottom:0;"><strong>Q: Do I need a GPU or Colab Pro?</strong><br>No. Every notebook in Modules 1–5 runs on the free version without a GPU.</p>
   </div>
 </section>
 
@@ -496,13 +646,14 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula{font-variant-ligatures:n
     <tr><td><a href="https://www.anaconda.com/download/success" target="_blank" rel="noopener">Anaconda download</a></td><td class="tl">One-shot local installer with the full scientific stack (Option 2)</td></tr>
     <tr><td><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code</a></td><td class="tl">Editor that runs .ipynb via the Python + Jupyter extensions (Option 3)</td></tr>
     <tr><td><a href="https://blog.google/innovation-and-ai/technology/developers-tools/colab-updates/" target="_blank" rel="noopener">Colab updates (Google blog)</a></td><td class="tl">Official announcement of Learn Mode &amp; Custom Instructions</td></tr>
+    <tr><td><a href="https://research.google.com/colaboratory/faq.html" target="_blank" rel="noopener">Colab: frequently asked questions</a></td><td class="tl">Google's own answers about time limits, Drive and lost sessions</td></tr>
     <tr><td>網路大學 course site</td><td class="tl">All course videos, notebooks, and slides live here</td></tr>
   </table>
 
   <div class="bridge-box">
     <div class="bb-title">🎓 ENVIRONMENT READY?</div>
     <ul>
-      <li>You can open and run a course notebook, and the five-library import check passes.</li>
+      <li>You can open and run a course notebook, and the version check prints five numbers.</li>
       <li>You know where the videos, notebooks, and slides live (網路大學).</li>
       <li>Bonus: your Colab Gemini is switched into tutor mode.</li>
     </ul>

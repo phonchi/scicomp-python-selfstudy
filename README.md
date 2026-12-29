@@ -10,7 +10,7 @@ Interactive self-study companion site for the **Scientific Computing with Python
 |---|---|
 | `index.html` | Course hub: study loop, prerequisites, module cards |
 | `00a_why_code.html` | Why still learn scientific computing in the AI era |
-| `00b_setup.html` | Home environment setup (Colab / Anaconda / VS Code) + Colab Learn Mode |
+| `00b_setup.html` | Home environment setup: Colab step by step (with video 0.1 breakdown), Anaconda, VS Code / pip, package versions, error messages, Colab Learn Mode |
 | `01_numpy.html` | Module 1 · Array-Oriented Programming with NumPy (8 videos) |
 | `02_matplotlib.html` | Module 2 · Visualization with Matplotlib (6 videos) |
 | `03_sympy.html` | Module 3 · Symbolic Mathematics with SymPy (6 videos) |
