@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X2 · More Pandas: Sort, Clean, Combine, Group | Scientific Computing with Python</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1a1a2e;--paper:#f7f3eb;--accent:#c0392b;--accent2:#2c3e7a;--accent3:#1a6b4a;
+  --muted:#8a8578;--card:#fffdf7;--card-border:#e8e2d6;--highlight:#fff3cd;
+  --code-bg:#2d2d3f;--code-fg:#e8e6df;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:17px;}
+
+/* Hero */
+.hero{min-height:56vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2.5rem 2rem;position:relative;overflow:hidden;background:linear-gradient(170deg,#1a1a2e 0%,#2c3e7a 40%,#1a6b4a 100%);}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.06) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.04) 0%,transparent 40%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 70%);}
+.hero-content{position:relative;z-index:1;max-width:880px;}
+.hero .chapter-tag{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#f39c12;letter-spacing:.3em;margin-bottom:.8rem;}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:clamp(1.9rem,4.6vw,3rem);font-weight:900;color:#fff;letter-spacing:.02em;line-height:1.25;margin-bottom:1rem;}
+.hero h1 .green{color:#2ecc71;}
+.hero h1 .blue{color:#5dade2;}
+.hero h1 .orange{color:#f39c12;}
+.hero .subtitle{font-size:clamp(.95rem,2.2vw,1.15rem);color:rgba(255,255,255,.65);font-weight:300;margin-bottom:2rem;}
+.hero .big-formula{font-family:'JetBrains Mono',monospace;color:#2ecc71;background:rgba(0,0,0,.3);padding:.8rem 2rem;border-radius:12px;display:inline-block;border:1px solid rgba(255,255,255,.1);margin-bottom:2rem;backdrop-filter:blur(4px);font-size:1.0rem;}
+.scroll-hint{color:rgba(255,255,255,.4);font-size:.9rem;animation:bounce 2s infinite;}
+.scroll-hint span{display:block;font-size:1.4rem;margin-top:.3rem;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+/* Layout */
+.container{max-width:1180px;margin:0 auto;padding:3rem 1.5rem;}
+.section-number{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--accent3);font-weight:600;letter-spacing:.15em;margin-bottom:.5rem;}
+h2{font-family:'Noto Serif TC',serif;font-size:1.65rem;font-weight:700;color:var(--ink);margin-bottom:1.2rem;line-height:1.4;}
+h3{font-family:'Noto Serif TC',serif;font-size:1.15rem;font-weight:700;color:var(--accent2);margin:1.4rem 0 .8rem;}
+section{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid var(--card-border);}
+section:last-of-type{border-bottom:none;}
+p{margin-bottom:1rem;}
+code{font-family:'JetBrains Mono',monospace;font-size:.85em;background:rgba(44,62,122,.08);padding:1px 6px;border-radius:4px;color:var(--accent2);}
+ul,ol{margin:0 0 1rem 1.4rem;}
+
+/* Prerequisite banner */
+.prereq-banner{background:#fef5e7;border:3px solid #d68910;border-radius:12px;padding:1.2rem 1.5rem;margin:0 0 2.2rem;box-shadow:0 3px 12px rgba(214,137,16,.12);}
+.prereq-banner .pb-title{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#b9770e;font-weight:700;letter-spacing:.12em;margin-bottom:.5rem;}
+.prereq-banner p{margin-bottom:0;font-size:.95rem;}
+
+/* TOC */
+.toc{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:1.2rem 1.5rem;margin:1rem 0 2rem;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.toc-title{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--accent3);font-weight:600;letter-spacing:.15em;margin-bottom:.7rem;}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.5rem .8rem;}
+.toc-grid a{color:var(--accent2);text-decoration:none;font-size:.9rem;padding:.3rem 0;display:flex;align-items:center;gap:.4rem;transition:color .2s;}
+.toc-grid a:hover{color:var(--accent);}
+.toc-grid a .toc-num{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);min-width:40px;}
+
+/* Info box */
+.info-box{background:#eef2ff;border:2px solid var(--accent2);border-radius:10px;padding:1.1rem 1.4rem;margin:1.3rem 0;position:relative;}
+.info-box .info-label{position:absolute;top:-11px;left:14px;background:var(--accent2);color:#fff;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:4px;letter-spacing:.05em;}
+.info-box.warm{background:#fef5e7;border-color:#d68910;}
+.info-box.warm .info-label{background:#d68910;}
+.info-box.green{background:#eafaf1;border-color:var(--accent3);}
+.info-box.green .info-label{background:var(--accent3);}
+.info-box p:last-child,.info-box ul:last-child,.info-box ol:last-child{margin-bottom:0;}
+
+/* Pill labels */
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:600;padding:2px 9px;border-radius:4px;margin:0 .15rem;vertical-align:1px;}
+.pill-blue{background:rgba(41,128,185,.12);color:#2980b9;border:1px solid rgba(41,128,185,.3);}
+.pill-red{background:rgba(192,57,43,.12);color:var(--accent);border:1px solid rgba(192,57,43,.3);}
+.pill-green{background:rgba(39,174,96,.12);color:var(--accent3);border:1px solid rgba(39,174,96,.3);}
+.pill-orange{background:rgba(243,156,18,.12);color:#d68910;border:1px solid rgba(243,156,18,.3);}
+.pill-purple{background:rgba(142,68,173,.12);color:#8e44ad;border:1px solid rgba(142,68,173,.3);}
+
+/* Comparison table */
+.cmp-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:.8rem 0;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.cmp-table th{background:var(--accent2);color:#fff;padding:.6rem .8rem;text-align:center;font-weight:600;font-size:.82rem;}
+.cmp-table td{padding:.6rem .8rem;text-align:center;border-bottom:1px solid var(--card-border);font-family:'JetBrains Mono',monospace;font-size:.82rem;}
+.cmp-table td:first-child{font-family:'Noto Sans TC',sans-serif;color:var(--accent2);font-weight:600;text-align:left;}
+.cmp-table tr:last-child td{border-bottom:none;}
+.cmp-table tr:nth-child(even){background:rgba(0,0,0,.015);}
+.cmp-table .best{color:var(--accent3);font-weight:700;}
+.cmp-table .worst{color:var(--accent);font-weight:700;}
+.cmp-table td.tl{font-family:'Noto Sans TC',sans-serif;text-align:left;font-size:.85rem;}
+
+/* Pseudo code */
+.pseudo-code{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:.85rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.65;overflow-x:auto;margin:.8rem 0;}
+.pseudo-code .line{padding:1px 4px;border-radius:3px;display:block;white-space:pre;}
+.pseudo-code .kw{color:#ff79c6;}
+.pseudo-code .fn{color:#50fa7b;}
+.pseudo-code .num{color:#bd93f9;}
+.pseudo-code .str{color:#f1fa8c;}
+.pseudo-code .com{color:#6272a4;font-style:italic;}
+
+/* Quiz */
+.quiz-box{background:var(--card);border:2px solid var(--accent2);border-radius:12px;padding:1.3rem 1.5rem;margin:1.5rem 0;}
+.quiz-box .quiz-label{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.1em;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;}
+.quiz-box .quiz-label .multi-badge{background:#8e44ad;color:#fff;font-size:.68rem;padding:1px 8px;border-radius:3px;}
+.quiz-box .quiz-q{font-weight:600;margin-bottom:.6rem;}
+.quiz-box .quiz-code{background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:.6rem .9rem;font-family:'JetBrains Mono',monospace;font-size:.84rem;margin-bottom:.8rem;white-space:pre-wrap;}
+.quiz-options{display:flex;flex-direction:column;gap:.5rem;margin:.8rem 0 0;}
+.quiz-opt{display:flex;flex-direction:column;padding:.55rem .9rem;background:var(--paper);border:2px solid var(--card-border);border-radius:8px;cursor:pointer;transition:all .2s;font-size:.9rem;}
+.quiz-opt:hover{border-color:var(--accent2);}
+.quiz-opt .opt-head{display:flex;align-items:baseline;gap:.6rem;}
+.quiz-opt .opt-letter{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent2);min-width:22px;}
+.quiz-opt .opt-code{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:.82rem;}
+.quiz-opt .opt-fb{display:none;font-size:.82rem;margin-top:.4rem;padding-top:.4rem;border-top:1px dashed var(--card-border);color:#555;}
+.quiz-opt.revealed .opt-fb{display:block;}
+.quiz-opt.correct{background:#eafaf1;border-color:var(--accent3);}
+.quiz-opt.correct .opt-letter{color:var(--accent3);}
+.quiz-opt.correct .opt-fb{color:#14532d;}
+.quiz-opt.wrong{background:#fef5e7;border-color:#d68910;}
+.quiz-opt.wrong .opt-letter{color:#d68910;}
+.quiz-progress{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--accent3);font-weight:600;margin:.8rem 0;}
+
+/* Flashcards */
+.card-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0 1.2rem;}
+.btn{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;padding:.45rem 1rem;border-radius:6px;border:none;cursor:pointer;transition:all .2s;}
+.btn-play{background:var(--accent3);color:#fff;}
+.btn-play:hover{background:#22845c;}
+.btn-step{background:var(--accent2);color:#fff;}
+.btn-step:hover{background:#1f2e5f;}
+.btn-reset{background:var(--card-border);color:var(--ink);}
+.btn-reset:hover{background:#ccc;}
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.9rem;}
+.flashcard{perspective:900px;height:160px;cursor:pointer;}
+.flashcard .fc-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg);}
+.flashcard .fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:.9rem;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.08);}
+.flashcard .fc-front{background:linear-gradient(150deg,#2c3e7a,#1a1a2e);color:#fff;font-family:'Noto Serif TC',serif;font-size:1.05rem;font-weight:700;letter-spacing:.02em;flex-direction:column;gap:.4rem;}
+.flashcard .fc-front .fc-hint{font-size:.66rem;color:rgba(255,255,255,.45);font-family:'JetBrains Mono',monospace;font-weight:400;letter-spacing:.1em;}
+.flashcard .fc-back{background:var(--card);border:2px solid var(--accent3);color:var(--ink);font-size:.78rem;line-height:1.55;transform:rotateY(180deg);overflow-y:auto;}
+
+/* Floating sidebar navigation */
+.float-nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:2px;background:rgba(255,253,250,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--card-border);border-radius:12px;padding:10px 7px;box-shadow:0 6px 24px rgba(0,0,0,.10);font-family:'JetBrains Mono',monospace;max-height:88vh;overflow-y:auto;transition:padding .25s ease;}
+.float-nav .fn-title{font-family:'Noto Serif TC',serif;font-weight:700;font-size:.68rem;color:var(--accent2);text-align:center;letter-spacing:1.5px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--card-border);max-width:0;overflow:hidden;transition:max-width .25s ease;}
+.float-nav:hover .fn-title{max-width:220px;}
+.float-nav a{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:7px;color:var(--ink);text-decoration:none;white-space:nowrap;transition:all .2s ease;border-left:3px solid transparent;}
+.float-nav a .fn-num{font-weight:700;font-size:.66rem;color:var(--muted);letter-spacing:.4px;flex-shrink:0;width:34px;text-align:left;}
+.float-nav a .fn-name{font-family:'Noto Sans TC',sans-serif;font-size:.76rem;font-weight:500;max-width:0;overflow:hidden;transition:max-width .25s ease,padding .25s ease;padding:0;}
+.float-nav:hover a .fn-name{max-width:220px;padding-left:2px;}
+.float-nav a:hover{background:var(--card);}
+.float-nav a.active{background:var(--accent2);color:#fff;border-left-color:var(--accent);box-shadow:0 2px 6px rgba(192,57,43,.25);}
+.float-nav a.active .fn-num{color:rgba(255,255,255,.85);}
+.float-nav a.active .fn-name{color:#fff;}
+.float-nav .fn-top{margin-top:6px;padding-top:6px;border-top:1px solid var(--card-border);justify-content:center;}
+.float-nav .fn-top .fn-num{width:auto;color:var(--accent2);font-size:.78rem;}
+@media(max-width:768px){
+  .float-nav{right:8px;top:auto;bottom:14px;transform:none;padding:6px 5px;max-height:70vh;}
+  .float-nav .fn-title{display:none;}
+  .float-nav a{padding:4px 7px;}
+  .float-nav a .fn-num{width:26px;font-size:.62rem;}
+}
+
+/* Chapter nav */
+.chapter-nav{display:flex;justify-content:space-between;gap:1rem;margin:2rem 0 0;flex-wrap:wrap;}
+.chapter-nav a{flex:1;min-width:220px;background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:1rem 1.3rem;text-decoration:none;color:var(--ink);transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.chapter-nav a:hover{border-color:var(--accent2);transform:translateY(-2px);}
+.chapter-nav .nav-dir{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.1em;}
+.chapter-nav .nav-title{font-family:'Noto Serif TC',serif;font-weight:700;color:var(--accent2);}
+.chapter-nav a.next{text-align:right;}
+
+footer{text-align:center;padding:2rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--card-border);}
+footer a{color:var(--accent2);}
+
+/* 🤖 Ask-AI / discussion box */
+.ai-box{background:var(--card);border:2px dashed #8e44ad;border-radius:12px;padding:1.2rem 1.4rem;margin:1.3rem 0;position:relative;}
+.ai-box .ai-label{position:absolute;top:-11px;left:14px;background:#8e44ad;color:#fff;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:4px;letter-spacing:.05em;}
+.ai-box p:last-child{margin-bottom:0;}
+.ai-box .ai-prompt{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:rgba(142,68,173,.08);border-radius:6px;padding:.4rem .8rem;display:block;margin:.4rem 0;color:#6c3485;}
+
+/* 🎓 Chapter-end bridge */
+.bridge-box{background:#eafaf1;border:2px solid var(--accent3);border-radius:12px;padding:1.3rem 1.5rem;margin:2rem 0 0;}
+.bridge-box .bb-title{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent3);font-weight:700;letter-spacing:.12em;margin-bottom:.5rem;}
+.bridge-box ul{margin:.3rem 0 .8rem 1.3rem;font-size:.92rem;}
+.bridge-box .bb-next{font-size:.9rem;color:var(--accent2);border-top:1px dashed var(--accent3);padding-top:.6rem;margin-bottom:0;}
+
+/* Materials map */
+.mat-map{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.9rem 0;padding:.7rem 1rem;background:var(--card);border:1px solid var(--card-border);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.mat-map .mm-title{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.12em;margin-right:.3rem;}
+.mat-map a{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;padding:3px 12px;border-radius:6px;text-decoration:none;border:2px solid var(--card-border);color:var(--accent2);transition:all .2s;background:var(--paper);}
+.mat-map a:hover{border-color:var(--accent2);}
+
+/* Diagrams and "why this module" blocks */
+.dia{margin:1.4rem 0;background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:1rem;}
+.dia-scroll{overflow-x:auto;}
+.dia svg{display:block;width:100%;height:auto;margin:0 auto;}
+.dia figcaption{font-size:.88rem;color:#5f5a4e;margin-top:.7rem;text-align:center;}
+.why-lead{font-size:1.08rem;}
+.div-table td,.div-table td:first-child{font-family:'Noto Sans TC',sans-serif;text-align:left;font-size:.9rem;color:var(--ink);font-weight:400;vertical-align:top;width:33%;}
+.case{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:1.3rem 1.4rem 1rem;margin:1.6rem 0;position:relative;}
+.case .case-label{position:absolute;top:-11px;left:14px;background:var(--accent);color:#fff;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:4px;letter-spacing:.05em;}
+.case details{margin-top:.6rem;border-top:1px dashed var(--card-border);padding-top:.7rem;}
+.case summary{cursor:pointer;font-weight:700;color:var(--accent2);}
+.case details[open] summary{margin-bottom:.7rem;}
+.pseudo-code .out{color:#f1fa8c;}
+code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}.dia figcaption::before{content:'← swipe the picture sideways →';display:block;font-weight:700;margin-bottom:.3rem;}#l3svg{overflow:visible;}#l3svg text{font-size:22px;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}.viz-layout,.viz-layout>*{min-width:0;max-width:100%;}.viz-layout{grid-template-columns:minmax(0,1fr) !important;}}
+
+.lab{background:var(--card);border:2px solid var(--accent2);border-radius:12px;padding:1.3rem;margin:1.6rem 0;}
+.lab .lab-label{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--accent2);margin-bottom:.6rem;}
+.lab .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0;}
+.lab label{font-size:.92rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.lab input[type=range]{width:220px;max-width:60vw;}
+.lab button.pick{font-family:'Noto Sans TC',sans-serif;font-size:.88rem;padding:.5rem .9rem;border-radius:8px;border:2px solid var(--card-border);background:var(--paper);cursor:pointer;color:var(--ink);}
+.lab button.pick:hover{border-color:var(--accent2);}
+.lab button.pick.good{border-color:var(--accent3);background:#eafaf1;}
+.lab button.pick.soso{border-color:#d68910;background:#fef5e7;}
+.lab .msg{min-height:3.2em;margin:.6rem 0 0;font-size:.95rem;}
+.lab .num{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent2);}
+.lab svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;}
+.sbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+</style>
+</head>
+<body>
+
+<nav class="float-nav">
+  <div class="fn-title">X2 · Optional</div>
+  <a href="#data" data-target="data"><span class="fn-num">X2.1</span><span class="fn-name">The table for this page</span></a>
+  <a href="#sort" data-target="sort"><span class="fn-num">X2.2</span><span class="fn-name">Sort: which are the largest?</span></a>
+  <a href="#missing" data-target="missing"><span class="fn-num">X2.3</span><span class="fn-name">Missing values: decide, do not hide</span></a>
+  <a href="#concat" data-target="concat"><span class="fn-num">X2.4</span><span class="fn-name">Combine: more rows or more columns?</span></a>
+  <a href="#group" data-target="group"><span class="fn-num">X2.5</span><span class="fn-name">Group: one answer per station</span></a>
+  <a href="#play" data-target="play"><span class="fn-num">X2.6</span><span class="fn-name">Try it: split, apply, combine</span></a>
+  <a href="#wrong" data-target="wrong"><span class="fn-num">X2.7</span><span class="fn-name">Runs, and is wrong: the mean of means</span></a>
+  <a href="#top" class="fn-top" title="Back to top"><span class="fn-num">↑ TOP</span></a>
+</nav>
+
+<div class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="chapter-tag">OPTIONAL CHAPTER X2 · NO VIDEO · NOT GRADED</div>
+    <h1>More Pandas: Sort, Clean, Combine, <span class="green">Group</span></h1>
+    <div class="subtitle">Real tables arrive unsorted, with holes, and in several pieces. Four tools cover most of the work: sort, handle missing values, combine, and group.</div>
+    <div class="big-formula">sort_values → isna → concat → groupby</div>
+    <div class="scroll-hint">Scroll down to start<span>↓</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="prereq-banner">
+  <div class="pb-title">📌 OPTIONAL — FOR YOUR OWN INTEREST</div>
+  <p>This chapter goes beyond the course videos. <strong>Nothing on this page is graded, and you will not need it for the course.</strong>（延伸閱讀，不列入成績） You should know Series and DataFrames first (Module 5). The course notebook <code>05_Pandas.ipynb</code> has more examples of these tools.</p>
+</div>
+
+<div class="toc">
+  <div class="toc-title">CONTENTS</div>
+  <div class="toc-grid">
+    <a href="#data"><span class="toc-num">X2.1</span>The table for this page</a>
+    <a href="#sort"><span class="toc-num">X2.2</span>Sort: which are the largest?</a>
+    <a href="#missing"><span class="toc-num">X2.3</span>Missing values: decide, do not hide</a>
+    <a href="#concat"><span class="toc-num">X2.4</span>Combine: more rows or more columns?</a>
+    <a href="#group"><span class="toc-num">X2.5</span>Group: one answer per station</a>
+    <a href="#play"><span class="toc-num">X2.6</span>Try it: split, apply, combine</a>
+    <a href="#wrong"><span class="toc-num">X2.7</span>Runs, and is wrong: the mean of means</a>
+  </div>
+</div>
+
+<section id="data">
+  <div class="section-number">X2.1</div>
+  <h2>The table for this page</h2>
+  <p>Monthly rainfall at three weather stations. The numbers are invented for this page. <strong>One row is one station in one month</strong>, and one value is missing.</p>
+<div class="pseudo-code"><span class="line"><span class="kw">import</span> numpy <span class="kw">as</span> np</span><span class="line"><span class="kw">import</span> pandas <span class="kw">as</span> pd</span><span class="line"></span><span class="line">rain = pd.DataFrame({<span class="str">&#x27;station&#x27;</span>: [<span class="str">&#x27;North&#x27;</span>, <span class="str">&#x27;South&#x27;</span>, <span class="str">&#x27;East&#x27;</span>, <span class="str">&#x27;North&#x27;</span>, <span class="str">&#x27;South&#x27;</span>, <span class="str">&#x27;East&#x27;</span>, <span class="str">&#x27;North&#x27;</span>, <span class="str">&#x27;South&#x27;</span>],</span><span class="line">                     <span class="str">&#x27;month&#x27;</span>:   [1, 1, 1, 2, 2, 2, 3, 3],</span><span class="line">                     <span class="str">&#x27;mm&#x27;</span>:      [120.0, 20.0, 85.0, 160.0, np.nan, 95.0, 170.0, 40.0]})</span><span class="line"><span class="kw">print</span>(rain)</span><span class="line out">  station  month     mm</span><span class="line out">0   North      1  120.0</span><span class="line out">1   South      1   20.0</span><span class="line out">2    East      1   85.0</span><span class="line out">3   North      2  160.0</span><span class="line out">4   South      2    NaN</span><span class="line out">5    East      2   95.0</span><span class="line out">6   North      3  170.0</span><span class="line out">7   South      3   40.0</span></div>
+</section>
+
+<section id="sort">
+  <div class="section-number">X2.2</div>
+  <h2>Sort: which are the largest?</h2>
+<div class="pseudo-code"><span class="line"><span class="kw">print</span>(rain.sort_values(<span class="str">&#x27;mm&#x27;</span>, ascending=False).head(3))</span><span class="line out">  station  month     mm</span><span class="line out">6   North      3  170.0</span><span class="line out">3   North      2  160.0</span><span class="line out">0   North      1  120.0</span></div>  <p>Look at the index: every row keeps its old label. And sorting returns a <em>new</em> table. The original is unchanged:</p>
+<div class="pseudo-code"><span class="line"><span class="kw">print</span>(rain.head(2))</span><span class="line out">  station  month     mm</span><span class="line out">0   North      1  120.0</span><span class="line out">1   South      1   20.0</span></div>  <p>With two columns, the second one decides between rows that are equal in the first:</p>
+<div class="pseudo-code"><span class="line"><span class="kw">print</span>(rain.sort_values([<span class="str">&#x27;station&#x27;</span>, <span class="str">&#x27;month&#x27;</span>])[[<span class="str">&#x27;station&#x27;</span>, <span class="str">&#x27;month&#x27;</span>, <span class="str">&#x27;mm&#x27;</span>]].to_string(index=False))</span><span class="line out">station  month    mm</span><span class="line out">   East      1  85.0</span><span class="line out">   East      2  95.0</span><span class="line out">  North      1 120.0</span><span class="line out">  North      2 160.0</span><span class="line out">  North      3 170.0</span><span class="line out">  South      1  20.0</span><span class="line out">  South      2   NaN</span><span class="line out">  South      3  40.0</span></div>
+</section>
+
+<section id="missing">
+  <div class="section-number">X2.3</div>
+  <h2>Missing values: decide, do not hide</h2>
+  <p>Pandas marks a missing number with <code>NaN</code>. First find out how many there are, and where:</p>
+<div class="pseudo-code"><span class="line"><span class="kw">print</span>(rain[<span class="str">&#x27;mm&#x27;</span>].isna().sum(), <span class="str">&#x27;missing value&#x27;</span>)</span><span class="line"><span class="kw">print</span>(rain[rain[<span class="str">&#x27;mm&#x27;</span>].isna()])</span><span class="line out">1 missing value</span><span class="line out">  station  month  mm</span><span class="line out">4   South      2 NaN</span></div>  <p>Then decide what the hole means. Three choices give three different means for the South station:</p>
+<div class="pseudo-code"><span class="line">south = rain[rain[<span class="str">&#x27;station&#x27;</span>] == <span class="str">&#x27;South&#x27;</span>][<span class="str">&#x27;mm&#x27;</span>]</span><span class="line"><span class="kw">print</span>(<span class="str">&#x27;skip it     &#x27;</span>, south.mean())</span><span class="line"><span class="kw">print</span>(<span class="str">&#x27;call it 0   &#x27;</span>, round(south.fillna(0).mean(), 2))</span><span class="line"><span class="kw">print</span>(<span class="str">&#x27;overall mean&#x27;</span>, round(south.fillna(rain[<span class="str">&#x27;mm&#x27;</span>].mean()).mean(), 2))</span><span class="line out">skip it      30.0</span><span class="line out">call it 0    20.0</span><span class="line out">overall mean 52.86</span></div>  <div class="info-box warm"><div class="info-label">WHICH ONE IS RIGHT?</div><p>Pandas skips <code>NaN</code> by default, so you get the mean of the two months that were measured. Writing 0 claims that it did not rain, which is a statement about the weather that nobody measured. Using the overall mean gives a dry station the rain of the wet ones. No tool can decide this for you. Write down what you chose.</p></div>
+
+</section>
+
+<section id="concat">
+  <div class="section-number">X2.4</div>
+  <h2>Combine: more rows or more columns?</h2>
+<figure class="dia" id="dia-concat"><div class="dia-scroll"><svg viewBox="0 0 760 210" style="max-width:760px;min-width:620px" role="img" aria-label="concat with axis 0 puts tables on top of each other and gives more rows. With axis 1 it puts them side by side by label and gives more columns." xmlns="http://www.w3.org/2000/svg"><defs><marker id="dia-concat-6f6a5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6f6a5e"/></marker></defs><text x="190" y="24" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight='700'>pd.concat([A, B])</text><rect x="40" y="44" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="65" y="64.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="90" y="44" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="115" y="64.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="40" y="76" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="65" y="96.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="90" y="76" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="115" y="96.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="40" y="124" width="50" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="65" y="144.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">B</text><rect x="90" y="124" width="50" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="115" y="144.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">B</text><path d="M152,100 L208,100" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-concat-6f6a5e)'/><rect x="220" y="56" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="245" y="76.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="270" y="56" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="295" y="76.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="220" y="88" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="245" y="108.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="270" y="88" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="295" y="108.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="220" y="120" width="50" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="245" y="140.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">B</text><rect x="270" y="120" width="50" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="295" y="140.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">B</text><text x="190" y="192" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">more rows; same columns</text><path d="M378,20 L378,196" fill="none" stroke="#cfc7b6" stroke-width="1.8"/><text x="570" y="24" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight='700'>pd.concat([A, B], axis=1)</text><rect x="406" y="60" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="431" y="80.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="456" y="60" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="481" y="80.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="406" y="92" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="431" y="112.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="456" y="92" width="50" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="481" y="112.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="522" y="60" width="50" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="547" y="80.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">B</text><rect x="522" y="92" width="50" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="547" y="112.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">B</text><path d="M580,92 L598,92" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-concat-6f6a5e)'/><rect x="602" y="60" width="48" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="626" y="80.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="650" y="60" width="48" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="674" y="80.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="698" y="60" width="48" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="722" y="80.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">B</text><rect x="602" y="92" width="48" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="626" y="112.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="650" y="92" width="48" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="674" y="112.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">A</text><rect x="698" y="92" width="48" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="722" y="112.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">B</text><text x="570" y="192" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">more columns; rows matched by label</text></svg></div><figcaption>Before you combine, say which one you expect: more rows, or more columns.</figcaption></figure>  <p>The April data arrive in a second table:</p>
+<div class="pseudo-code"><span class="line">april = pd.DataFrame({<span class="str">&#x27;station&#x27;</span>: [<span class="str">&#x27;North&#x27;</span>, <span class="str">&#x27;South&#x27;</span>, <span class="str">&#x27;East&#x27;</span>], <span class="str">&#x27;month&#x27;</span>: [4, 4, 4], <span class="str">&#x27;mm&#x27;</span>: [150.0, 65.0, 90.0]})</span><span class="line">all_rain = pd.concat([rain, april])</span><span class="line"><span class="kw">print</span>(len(rain), <span class="str">&#x27;+&#x27;</span>, len(april), <span class="str">&#x27;=&#x27;</span>, len(all_rain))</span><span class="line"><span class="kw">print</span>(all_rain.loc[0])</span><span class="line out">8 + 3 = 11</span><span class="line out">  station  month     mm</span><span class="line out">0   North      1  120.0</span><span class="line out">0   North      4  150.0</span></div>  <p>The row count is right, but the label 0 now exists twice, because each table brought its own index. When the old labels have no meaning, ask for new ones:</p>
+<div class="pseudo-code"><span class="line">all_rain = pd.concat([rain, april], ignore_index=True)</span><span class="line"><span class="kw">print</span>(all_rain.tail(3))</span><span class="line out">   station  month     mm</span><span class="line out">8    North      4  150.0</span><span class="line out">9    South      4   65.0</span><span class="line out">10    East      4   90.0</span></div>  <div class="info-box green"><div class="info-label">THE CHECK</div><p>Count the rows before and after. 8 + 3 must be 11. Then look at the labels.</p></div>
+
+</section>
+
+<section id="group">
+  <div class="section-number">X2.5</div>
+  <h2>Group: one answer per station</h2>
+<figure class="dia" id="dia-group"><div class="dia-scroll"><svg viewBox="0 0 760 300" style="max-width:760px;min-width:620px" role="img" aria-label="Split, apply, combine: rows are split by station, a mean is computed in each group, and the results form a new table with one row per station." xmlns="http://www.w3.org/2000/svg"><defs><marker id="dia-group-6f6a5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6f6a5e"/></marker></defs><text x="6" y="24" font-size="13" fill="#6f6a5e" text-anchor="start" font-family="'Noto Sans TC',sans-serif" font-weight='700'>one row: a station in a month</text><text x="330" y="24" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>SPLIT by station</text><text x="520" y="24" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>APPLY mean</text><text x="676" y="24" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>COMBINE</text><rect x="20" y="54" width="60" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="50" y="74.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">North</text><rect x="80" y="54" width="60" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="110" y="74.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">120</text><rect x="20" y="88" width="60" height="32" fill="#fef5e7" stroke="#b9770e" stroke-width="1.2"/><text x="50" y="108.9" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">South</text><rect x="80" y="88" width="60" height="32" fill="#fef5e7" stroke="#b9770e" stroke-width="1.2"/><text x="110" y="108.9" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">20</text><rect x="20" y="122" width="60" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="50" y="142.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">East</text><rect x="80" y="122" width="60" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="110" y="142.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">85</text><rect x="20" y="156" width="60" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="50" y="176.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">North</text><rect x="80" y="156" width="60" height="32" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="110" y="176.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">160</text><rect x="20" y="190" width="60" height="32" fill="#fef5e7" stroke="#b9770e" stroke-width="1.2"/><text x="50" y="210.9" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">South</text><rect x="80" y="190" width="60" height="32" fill="#fef5e7" stroke="#b9770e" stroke-width="1.2"/><text x="110" y="210.9" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">40</text><rect x="20" y="224" width="60" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="50" y="244.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">East</text><rect x="80" y="224" width="60" height="32" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="110" y="244.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">95</text><path d="M146,155 L236,155" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-group-6f6a5e)'/><rect x="244" y="44" width="80" height="30" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="284" y="63.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">East</text><rect x="324" y="44" width="80" height="30" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="364" y="63.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">85</text><rect x="244" y="74" width="80" height="30" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="284" y="93.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">East</text><rect x="324" y="74" width="80" height="30" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="364" y="93.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">95</text><path d="M408,74 L450,74" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-group-6f6a5e)'/><rect x="452" y="54" width="136" height="40" rx="8" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.5"/><text x="520" y="78.55" font-size="13" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">(85 + 95) / 2</text><path d="M588,74 L612,74" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-group-6f6a5e)'/><rect x="614" y="57" width="66" height="34" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="647" y="78.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">East</text><rect x="680" y="57" width="66" height="34" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.2"/><text x="713" y="78.9" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'JetBrains Mono',monospace">90.0</text><rect x="244" y="126" width="80" height="30" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="284" y="145.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">North</text><rect x="324" y="126" width="80" height="30" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="364" y="145.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">120</text><rect x="244" y="156" width="80" height="30" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="284" y="175.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">North</text><rect x="324" y="156" width="80" height="30" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="364" y="175.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">160</text><path d="M408,156 L450,156" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-group-6f6a5e)'/><rect x="452" y="136" width="136" height="40" rx="8" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.5"/><text x="520" y="160.55" font-size="13" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">(120 + 160) / 2</text><path d="M588,156 L612,156" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-group-6f6a5e)'/><rect x="614" y="139" width="66" height="34" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="647" y="160.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">North</text><rect x="680" y="139" width="66" height="34" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.2"/><text x="713" y="160.9" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'JetBrains Mono',monospace">140.0</text><rect x="244" y="208" width="80" height="30" fill="#fef5e7" stroke="#b9770e" stroke-width="1.2"/><text x="284" y="227.9" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">South</text><rect x="324" y="208" width="80" height="30" fill="#fef5e7" stroke="#b9770e" stroke-width="1.2"/><text x="364" y="227.9" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">20</text><rect x="244" y="238" width="80" height="30" fill="#fef5e7" stroke="#b9770e" stroke-width="1.2"/><text x="284" y="257.9" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">South</text><rect x="324" y="238" width="80" height="30" fill="#fef5e7" stroke="#b9770e" stroke-width="1.2"/><text x="364" y="257.9" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">40</text><path d="M408,238 L450,238" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-group-6f6a5e)'/><rect x="452" y="218" width="136" height="40" rx="8" fill="#fef5e7" stroke="#b9770e" stroke-width="1.5"/><text x="520" y="242.55" font-size="13" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">(20 + 40) / 2</text><path d="M588,238 L612,238" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-group-6f6a5e)'/><rect x="614" y="221" width="66" height="34" fill="#fef5e7" stroke="#b9770e" stroke-width="1.2"/><text x="647" y="242.9" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">South</text><rect x="680" y="221" width="66" height="34" fill="#fef5e7" stroke="#b9770e" stroke-width="1.2"/><text x="713" y="242.9" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'JetBrains Mono',monospace">30.0</text><text x="680" y="288" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>one row = one station</text></svg></div><figcaption>One question decides everything: after grouping, what does <strong>one row</strong> stand for?</figcaption></figure>  <p>&quot;What is the mean rainfall at each station?&quot; asks for one number per group. Here it is for the real table:</p>
+<div class="pseudo-code"><span class="line"><span class="kw">print</span>(all_rain.groupby(<span class="str">&#x27;station&#x27;</span>)[<span class="str">&#x27;mm&#x27;</span>].mean())</span><span class="line out">station</span><span class="line out">East      90.000000</span><span class="line out">North    150.000000</span><span class="line out">South     41.666667</span><span class="line out">Name: mm, dtype: float64</span></div>  <p>You can ask for several numbers at once. Always include a count, because a mean of two values deserves less trust than a mean of four:</p>
+<div class="pseudo-code"><span class="line"><span class="kw">print</span>(all_rain.groupby(<span class="str">&#x27;station&#x27;</span>)[<span class="str">&#x27;mm&#x27;</span>].agg([<span class="str">&#x27;mean&#x27;</span>, <span class="str">&#x27;max&#x27;</span>, <span class="str">&#x27;count&#x27;</span>, <span class="str">&#x27;size&#x27;</span>]))</span><span class="line out">               mean    max  count  size</span><span class="line out">station                                </span><span class="line out">East      90.000000   95.0      3     3</span><span class="line out">North    150.000000  170.0      4     4</span><span class="line out">South     41.666667   65.0      3     4</span></div>  <p><code>count</code> counts the values that exist; <code>size</code> counts the rows. They differ for South, and that is how you find the hole again. Check one group by hand:</p>
+<div class="pseudo-code"><span class="line">north = all_rain[all_rain[<span class="str">&#x27;station&#x27;</span>] == <span class="str">&#x27;North&#x27;</span>][<span class="str">&#x27;mm&#x27;</span>]</span><span class="line"><span class="kw">print</span>((120 + 160 + 170 + 150) / 4, north.mean())    <span class="com"> # one group by hand</span></span><span class="line out">150.0 150.0</span></div>
+</section>
+
+<section id="play">
+  <div class="section-number">X2.6</div>
+  <h2>Try it: split, apply, combine</h2>
+
+  <div class="lab">
+    <div class="lab-label">🧪 INTERACTIVE · GROUP THE RAIN TABLE YOURSELF</div>
+    <div class="row"><label>Group by <select id="l2key"><option value="0">station</option><option value="1">month</option></select></label>
+    <label>and compute <select id="l2fn"><option>mean</option><option>sum</option><option>max</option><option>count</option><option>size</option></select></label>
+    <button class="btn btn-play" id="l2go">Next step ▸</button><button class="btn btn-reset" id="l2re">Start again</button></div>
+    <div class="pseudo-code" id="l2code"></div>
+    <div id="l2out" style="overflow-x:auto;"></div>
+    <p class="msg" id="l2msg" aria-live="polite"></p>
+  </div>
+
+</section>
+
+<section id="wrong">
+  <div class="section-number">X2.7</div>
+  <h2>Runs, and is wrong: the mean of means</h2>
+  <p>Class A has 10 students with mean 90. Class B has 40 students with mean 60. What is the mean of all 50 students?</p>
+<div class="pseudo-code"><span class="line">groups = pd.DataFrame({<span class="str">&#x27;class&#x27;</span>: [<span class="str">&#x27;A&#x27;</span>, <span class="str">&#x27;B&#x27;</span>], <span class="str">&#x27;students&#x27;</span>: [10, 40], <span class="str">&#x27;mean_score&#x27;</span>: [90.0, 60.0]})</span><span class="line"><span class="kw">print</span>(groups[<span class="str">&#x27;mean_score&#x27;</span>].mean())</span><span class="line out">75.0</span></div>  <p>Each class counts the same here, although B has four times as many students. The mean of all students must be much closer to 60:</p>
+<div class="pseudo-code"><span class="line"><span class="kw">print</span>((groups[<span class="str">&#x27;students&#x27;</span>] * groups[<span class="str">&#x27;mean_score&#x27;</span>]).sum() / groups[<span class="str">&#x27;students&#x27;</span>].sum())</span><span class="line out">66.0</span></div>  <p><strong>The check:</strong> after grouping, one row is a class and no longer a student. If you average again, you average classes. Ask what one row stands for, each time.</p>
+
+</section>
+
+
+<div class="chapter-nav">
+  <a href="x1_checking_ai_code.html"><div class="nav-dir">◂ PREVIOUS OPTIONAL</div><div class="nav-title">X1 · Checking Code You Did Not Write</div></a>
+  <a href="x3_capstone.html" class="next"><div class="nav-dir">NEXT OPTIONAL ▸</div><div class="nav-title">X3 · One Problem, Five Libraries</div></a>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  Scientific Computing with Python · Optional chapter X2 · supplementary self-study, not graded
+</footer>
+<script>
+const RAIN=[["North", 1, 120.0], ["South", 1, 20.0], ["East", 1, 85.0], ["North", 2, 160.0], ["South", 2, null], ["East", 2, 95.0], ["North", 3, 170.0], ["South", 3, 40.0], ["North", 4, 150.0], ["South", 4, 65.0], ["East", 4, 90.0]];
+(function(){
+  const $=i=>document.getElementById(i), COL=['#eef2ff','#fef5e7','#eafaf1','#fdedec']; let step=0;
+  const F={mean:v=>v.length?v.reduce((a,b)=>a+b,0)/v.length:NaN,sum:v=>v.reduce((a,b)=>a+b,0),max:v=>Math.max(...v),count:v=>v.length};
+  const nice=x=>Number.isNaN(x)?'NaN':String(Math.round(x*100)/100);
+  function draw(){
+    const k=+$('l2key').value, fn=$('l2fn').value, keys=[...new Set(RAIN.map(r=>r[k]))].sort((a,b)=>a<b?-1:a>b?1:0);
+    $('l2code').textContent="all_rain.groupby('"+['station','month'][k]+"')['mm']."+fn+"()";
+    let rows=step?keys.flatMap(q=>RAIN.filter(r=>r[k]===q)):RAIN, h='';
+    if(step<2){h='<table class="cmp-table"><tr><th>station</th><th>month</th><th>mm</th></tr>'+rows.map(r=>'<tr style="background:'+(step?COL[keys.indexOf(r[k])]:'#fff')+'"><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+(r[2]===null?'NaN':r[2])+'</td></tr>').join('')+'</table>';}
+    else{h='<table class="cmp-table"><tr><th>'+['station','month'][k]+'</th><th>values in the group</th><th>'+fn+'</th></tr>'+keys.map((q,i)=>{const all=RAIN.filter(r=>r[k]===q).map(r=>r[2]), v=all.filter(x=>x!==null);
+      return '<tr style="background:'+COL[i]+'"><td>'+q+'</td><td>'+all.map(x=>x===null?'NaN':x).join(', ')+'</td><td>'+(fn==='size'?all.length:nice(F[fn](v)))+'</td></tr>'}).join('')+'</table>';}
+    $('l2out').innerHTML=h;
+    $('l2msg').textContent=['The table: one row is one station in one month.','Split: rows with the same '+['station','month'][k]+' now belong together.','Apply and combine: one row is now one '+['station','month'][k]+'. '+(fn==='size'?'size counts all rows, also those with NaN.':fn==='count'?'count counts only the values that exist.':'The missing value is skipped.')][step];
+    $('l2go').disabled=step===2; $('l2go').style.opacity=step===2?.4:1;
+  }
+  $('l2go').onclick=()=>{if(step<2)step++;draw();}; $('l2re').onclick=()=>{step=0;draw();}; $('l2key').onchange=()=>{step=0;draw();}; $('l2fn').onchange=draw; draw();
+})();
+
+(function initFloatNav(){
+  const links = document.querySelectorAll('.float-nav a[data-target]');
+  const sections = [...links].map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  function update(){
+    let active = sections[0] && sections[0].id;
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top <= window.innerHeight * 0.35) active = s.id;
+    }
+    links.forEach(a => a.classList.toggle('active', a.dataset.target === active));
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  update();
+})();
+</script>
+</body>
+</html>

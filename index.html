@@ -275,6 +275,24 @@ a.module-card:hover{border-color:var(--accent2);transform:translateY(-3px);box-s
 
 /* Materials links become placeholders until DOCS_BASE is configured */
 a.mm-doc.placeholder{opacity:.55;cursor:default;pointer-events:none;border-style:dashed !important;color:var(--muted) !important;text-decoration:none;}
+
+/* Diagrams and "why this module" blocks */
+.dia{margin:1.4rem 0;background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:1rem;}
+.dia-scroll{overflow-x:auto;}
+.dia svg{display:block;width:100%;height:auto;margin:0 auto;}
+.dia figcaption{font-size:.88rem;color:#5f5a4e;margin-top:.7rem;text-align:center;}
+.why-lead{font-size:1.08rem;}
+.div-table td,.div-table td:first-child{font-family:'Noto Sans TC',sans-serif;text-align:left;font-size:.9rem;color:var(--ink);font-weight:400;vertical-align:top;width:33%;}
+.case{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:1.3rem 1.4rem 1rem;margin:1.6rem 0;position:relative;}
+.case .case-label{position:absolute;top:-11px;left:14px;background:var(--accent);color:#fff;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:4px;letter-spacing:.05em;}
+.case details{margin-top:.6rem;border-top:1px dashed var(--card-border);padding-top:.7rem;}
+.case summary{cursor:pointer;font-weight:700;color:var(--accent2);}
+.case details[open] summary{margin-bottom:.7rem;}
+.pseudo-code .out{color:#f1fa8c;}
+code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}.dia figcaption::before{content:'← swipe the picture sideways →';display:block;font-weight:700;margin-bottom:.3rem;}#l3svg{overflow:visible;}#l3svg text{font-size:22px;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}.viz-layout,.viz-layout>*{min-width:0;max-width:100%;}.viz-layout{grid-template-columns:minmax(0,1fr) !important;}}
 </style>
 </head>
 <body>
@@ -296,6 +314,7 @@ a.mm-doc.placeholder{opacity:.55;cursor:default;pointer-events:none;border-style
 <section id="about">
   <div class="section-number">ABOUT · HOW THIS COURSE WORKS</div>
   <h2>Watch, read, play, quiz — in that order</h2>
+  <p>This video series is designed for first- and second-year college students who want to explore a range of Python packages for scientific computing. Hands-on programming is meant to spark your curiosity and to strengthen the mathematics you are learning: linear algebra, calculus, probability and statistics. Each video can be watched on its own, but we recommend following the order of the outline.</p>
   <p>This course is a series of short videos (hosted on 網路大學, the university e-learning site) paired with Jupyter notebooks and RISE slides. Each module below has a <strong>companion page</strong> — a guided version of the material with video timelines, worked digests, interactive widgets, a self-check quiz from the course test bank, and key-term flashcards.</p>
   <p>One thing this course is <strong>not</strong>: software-engineering training. Think of it as a <strong>toolbox for the subjects you are already studying</strong> — when calculus hands you an integral, linear algebra a matrix, or statistics a claim about data, you will be able to compute it, draw it, and verify your own answer. A result you have checked with your own hands is a result you truly understand.</p>
   <div class="info-box green">
@@ -305,7 +324,8 @@ a.mm-doc.placeholder{opacity:.55;cursor:default;pointer-events:none;border-style
   <div class="info-box">
     <div class="info-label">🎒 PREREQUISITES</div>
     <p style="margin-bottom:.4rem;">Basic Python: variables, flow control, functions, containers, and a nodding acquaintance with OOP vocabulary (class, object, method, attribute). The modules are designed for first- and second-year college students and reinforce linear algebra, calculus, and statistics along the way.</p>
-    <p style="margin-bottom:.4rem;">Need a refresher first? This site includes <a href="#prereq">eight optional prerequisite pages (P1–P8)</a> covering exactly that ground — supplementary background only, <strong>not part of the course assignments</strong>.</p>
+    <p style="margin-bottom:.4rem;">Not familiar with these yet? Please review the introductory course first: <a href="https://phonchi.github.io/nsysu-math106A/" target="_blank" rel="noopener">phonchi.github.io/nsysu-math106A</a>.</p>
+    <p style="margin-bottom:.4rem;">Need only a quick refresher? This site includes <a href="#prereq">eight optional prerequisite pages (P1–P8)</a> covering exactly that ground — supplementary background only, <strong>not part of the course assignments</strong>.</p>
     <p style="margin-bottom:0;">Prefer a full external course? <a href="https://www.py4e.com/" target="_blank" rel="noopener">Python for Everybody</a> · <a href="https://automatetheboringstuff.com/" target="_blank" rel="noopener">Automate the Boring Stuff with Python</a> · <a href="https://ehmatthes.github.io/pcc_3e/" target="_blank" rel="noopener">Python Crash Course</a></p>
   </div>
 </section>
@@ -345,6 +365,7 @@ a.mm-doc.placeholder{opacity:.55;cursor:default;pointer-events:none;border-style
   <div class="section-number">MODULES · PICK YOUR NEXT ONE</div>
   <h2>The five modules</h2>
   <p>The recommended order is 1 → 5 (later modules lean on NumPy and Matplotlib), but each module is self-contained enough to study independently.</p>
+<figure class="dia" id="dia-map"><div class="dia-scroll"><svg viewBox="0 0 760 360" style="max-width:760px;min-width:620px" role="img" aria-label="Course map. Start with 00A and 00B, then NumPy, which leads to Matplotlib, SymPy, SciPy and Pandas. Prerequisite pages come before, optional chapters after." xmlns="http://www.w3.org/2000/svg"><defs><marker id="dia-map-6f6a5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6f6a5e"/></marker></defs><rect x="12" y="130" width="128" height="64" rx="8" fill="none" stroke="#cfc7b6" stroke-width="1.5" stroke-dasharray='5 4'/><text x="76" y="157.1" font-size="14" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>P1–P8</text><text x="76" y="176.7" font-size="14" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">basic Python</text><path d="M140,162 L160,162" fill="none" stroke="#6f6a5e" stroke-width="1.8" stroke-dasharray='5 4' marker-end='url(#dia-map-6f6a5e)'/><rect x="162" y="130" width="118" height="64" rx="8" fill="#fffdf7" stroke="#cfc7b6" stroke-width="1.5"/><text x="221" y="157.45" font-size="13" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>00A · 00B</text><text x="221" y="175.65" font-size="13" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">why, and set-up</text><path d="M280,162 L302,162" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-map-6f6a5e)'/><rect x="304" y="130" width="140" height="64" rx="8" fill="#2c3e7a" stroke="#2c3e7a" stroke-width="1.5"/><text x="374" y="157.1" font-size="14" fill="#ffffff" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>1 · NumPy</text><text x="374" y="176.7" font-size="14" fill="#ffffff" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">arrays</text><rect x="516" y="16" width="232" height="60" rx="8" fill="#fef5e7" stroke="#b9770e" stroke-width="1.5"/><text x="632" y="41.1" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>2 · Matplotlib</text><text x="632" y="60.7" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">see it</text><rect x="516" y="96" width="232" height="60" rx="8" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.5"/><text x="632" y="121.1" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>3 · SymPy</text><text x="632" y="140.7" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">exact answers</text><rect x="516" y="176" width="232" height="60" rx="8" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.5"/><text x="632" y="201.1" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>4 · SciPy</text><text x="632" y="220.7" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">numerical answers</text><rect x="516" y="256" width="232" height="60" rx="8" fill="#fef5e7" stroke="#b9770e" stroke-width="1.5"/><text x="632" y="281.1" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>5 · Pandas</text><text x="632" y="300.7" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">tables with labels</text><path d="M444,162 L480,162" fill="none" stroke="#6f6a5e" stroke-width="1.8"/><path d="M480,162 L480,46 L514,46" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-map-6f6a5e)'/><path d="M480,162 L480,126 L514,126" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-map-6f6a5e)'/><path d="M480,162 L480,206 L514,206" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-map-6f6a5e)'/><path d="M480,162 L480,286 L514,286" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-map-6f6a5e)'/><rect x="162" y="276" width="250" height="60" rx="8" fill="none" stroke="#cfc7b6" stroke-width="1.5" stroke-dasharray='5 4'/><text x="287" y="301.45" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>X1–X4 · optional chapters</text><text x="287" y="319.65" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">each card says when to read it</text><path d="M514,306 L412,306" fill="none" stroke="#6f6a5e" stroke-width="1.8" stroke-dasharray='5 4'/></svg></div><figcaption>Follow the numbers 1 to 5. An arrow means &quot;study this first&quot;. Dashed boxes are optional and can be read at any suitable time.</figcaption></figure>
 
   <div class="module-grid">
     <a class="module-card" href="01_numpy.html">
@@ -371,7 +392,7 @@ a.mm-doc.placeholder{opacity:.55;cursor:default;pointer-events:none;border-style
     <a class="module-card" href="04_scipy.html">
       <div class="mc-num">MODULE 04</div>
       <div class="mc-title">High-level Scientific Computing with SciPy</div>
-      <div class="mc-desc">The numerical methods your math courses mention, ready to call: linear systems and eigenvalues, numerical integration, curve fitting, optimization, and statistics — for the problems pen and paper can’t finish.</div>
+      <div class="mc-desc">The numerical methods your math courses mention, ready to call: linear systems and eigenvalues, numerical integration, curve fitting, optimization, and statistics — for the problems pen and paper can&#39;t finish.</div>
       <div class="mc-meta"><span class="pill pill-blue">6 videos</span><span class="pill pill-green">≈ 54 min</span></div>
       <div class="mc-topics">linalg.solve · eig &amp; eigh · integrate.quad · curve_fit · minimize &amp; root · stats</div>
     </a>
@@ -385,10 +406,50 @@ a.mm-doc.placeholder{opacity:.55;cursor:default;pointer-events:none;border-style
     <div class="module-card done-card">
       <div class="mc-num">AFTER MODULE 05</div>
       <div class="mc-title">🎓 Your toolbox is complete</div>
-      <div class="mc-desc">Arrays to compute with, figures to see with, symbols to check exact math, algorithms for what hand calculation can’t reach, tables to organize real data. Point it at whatever you learn next — and verify it yourself.</div>
+      <div class="mc-desc">Arrays to compute with, figures to see with, symbols to check exact math, algorithms for what hand calculation can&#39;t reach, tables to organize real data. Point it at whatever you learn next — and verify it yourself.</div>
       <div class="mc-meta"><span class="pill pill-purple">capstone idea</span></div>
       <div class="mc-topics">analyze a dataset you care about — load with Pandas, compute with NumPy/SciPy, plot with Matplotlib</div>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="optional">
+  <div class="section-number">OPTIONAL · GO FURTHER</div>
+  <h2>Four optional chapters</h2>
+  <div class="info-box warm">
+    <div class="info-label">📌 OPTIONAL — NOT GRADED</div>
+    <p style="margin-bottom:0;">These chapters go beyond the videos, for your own interest. <strong>Nothing here is graded, and you will not need it for the course.</strong>（延伸閱讀，不列入成績）</p>
+  </div>
+  <div class="module-grid">
+    <a class="module-card" href="x1_checking_ai_code.html">
+      <div class="mc-num">OPTIONAL X1</div>
+      <div class="mc-title">Checking Code You Did Not Write</div>
+      <div class="mc-desc">Four quick checks that find most mistakes in code you did not write: look, known case, put it back, second way.</div>
+      <div class="mc-meta"><span class="pill pill-orange">not graded</span><span class="pill pill-green">choose the check</span><span class="pill pill-blue">after NumPy</span></div>
+      <div class="mc-topics">extreme cases · known answers · residuals · simulation</div>
+    </a>
+    <a class="module-card" href="x2_more_pandas.html">
+      <div class="mc-num">OPTIONAL X2</div>
+      <div class="mc-title">More Pandas: Sort, Clean, Combine, Group</div>
+      <div class="mc-desc">The tools for real, messy tables: sorting, missing values, combining tables, and split–apply–combine.</div>
+      <div class="mc-meta"><span class="pill pill-orange">not graded</span><span class="pill pill-green">step-by-step groupby</span><span class="pill pill-blue">after Pandas</span></div>
+      <div class="mc-topics">sort_values · isna · fillna · concat · groupby · agg</div>
+    </a>
+    <a class="module-card" href="x3_capstone.html">
+      <div class="mc-num">OPTIONAL X3</div>
+      <div class="mc-title">One Problem, Five Libraries</div>
+      <div class="mc-desc">When is the coffee cool enough? One small question that uses all five libraries, from data to prediction.</div>
+      <div class="mc-meta"><span class="pill pill-orange">not graded</span><span class="pill pill-green">fit a curve by hand</span><span class="pill pill-blue">after all modules</span></div>
+      <div class="mc-topics">Newton's law of cooling · dsolve · curve_fit · residuals</div>
+    </a>
+    <a class="module-card" href="x4_ml_from_scratch.html">
+      <div class="mc-num">OPTIONAL X4</div>
+      <div class="mc-title">Machine Learning from Scratch</div>
+      <div class="mc-desc">What &quot;learning from data&quot; means, shown with one straight line, one derivative and one loop.</div>
+      <div class="mc-meta"><span class="pill pill-orange">not graded</span><span class="pill pill-green">walk down the loss</span><span class="pill pill-blue">after NumPy, SymPy</span></div>
+      <div class="mc-topics">loss · gradient · learning rate · least squares</div>
+    </a>
   </div>
 </section>
 

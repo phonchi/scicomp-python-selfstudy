@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X4 · Machine Learning from Scratch | Scientific Computing with Python</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1a1a2e;--paper:#f7f3eb;--accent:#c0392b;--accent2:#2c3e7a;--accent3:#1a6b4a;
+  --muted:#8a8578;--card:#fffdf7;--card-border:#e8e2d6;--highlight:#fff3cd;
+  --code-bg:#2d2d3f;--code-fg:#e8e6df;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:17px;}
+
+/* Hero */
+.hero{min-height:56vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2.5rem 2rem;position:relative;overflow:hidden;background:linear-gradient(170deg,#1a1a2e 0%,#2c3e7a 40%,#1a6b4a 100%);}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.06) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.04) 0%,transparent 40%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 70%);}
+.hero-content{position:relative;z-index:1;max-width:880px;}
+.hero .chapter-tag{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#f39c12;letter-spacing:.3em;margin-bottom:.8rem;}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:clamp(1.9rem,4.6vw,3rem);font-weight:900;color:#fff;letter-spacing:.02em;line-height:1.25;margin-bottom:1rem;}
+.hero h1 .green{color:#2ecc71;}
+.hero h1 .blue{color:#5dade2;}
+.hero h1 .orange{color:#f39c12;}
+.hero .subtitle{font-size:clamp(.95rem,2.2vw,1.15rem);color:rgba(255,255,255,.65);font-weight:300;margin-bottom:2rem;}
+.hero .big-formula{font-family:'JetBrains Mono',monospace;color:#2ecc71;background:rgba(0,0,0,.3);padding:.8rem 2rem;border-radius:12px;display:inline-block;border:1px solid rgba(255,255,255,.1);margin-bottom:2rem;backdrop-filter:blur(4px);font-size:1.0rem;}
+.scroll-hint{color:rgba(255,255,255,.4);font-size:.9rem;animation:bounce 2s infinite;}
+.scroll-hint span{display:block;font-size:1.4rem;margin-top:.3rem;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+/* Layout */
+.container{max-width:1180px;margin:0 auto;padding:3rem 1.5rem;}
+.section-number{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--accent3);font-weight:600;letter-spacing:.15em;margin-bottom:.5rem;}
+h2{font-family:'Noto Serif TC',serif;font-size:1.65rem;font-weight:700;color:var(--ink);margin-bottom:1.2rem;line-height:1.4;}
+h3{font-family:'Noto Serif TC',serif;font-size:1.15rem;font-weight:700;color:var(--accent2);margin:1.4rem 0 .8rem;}
+section{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid var(--card-border);}
+section:last-of-type{border-bottom:none;}
+p{margin-bottom:1rem;}
+code{font-family:'JetBrains Mono',monospace;font-size:.85em;background:rgba(44,62,122,.08);padding:1px 6px;border-radius:4px;color:var(--accent2);}
+ul,ol{margin:0 0 1rem 1.4rem;}
+
+/* Prerequisite banner */
+.prereq-banner{background:#fef5e7;border:3px solid #d68910;border-radius:12px;padding:1.2rem 1.5rem;margin:0 0 2.2rem;box-shadow:0 3px 12px rgba(214,137,16,.12);}
+.prereq-banner .pb-title{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#b9770e;font-weight:700;letter-spacing:.12em;margin-bottom:.5rem;}
+.prereq-banner p{margin-bottom:0;font-size:.95rem;}
+
+/* TOC */
+.toc{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:1.2rem 1.5rem;margin:1rem 0 2rem;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.toc-title{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--accent3);font-weight:600;letter-spacing:.15em;margin-bottom:.7rem;}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.5rem .8rem;}
+.toc-grid a{color:var(--accent2);text-decoration:none;font-size:.9rem;padding:.3rem 0;display:flex;align-items:center;gap:.4rem;transition:color .2s;}
+.toc-grid a:hover{color:var(--accent);}
+.toc-grid a .toc-num{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);min-width:40px;}
+
+/* Info box */
+.info-box{background:#eef2ff;border:2px solid var(--accent2);border-radius:10px;padding:1.1rem 1.4rem;margin:1.3rem 0;position:relative;}
+.info-box .info-label{position:absolute;top:-11px;left:14px;background:var(--accent2);color:#fff;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:4px;letter-spacing:.05em;}
+.info-box.warm{background:#fef5e7;border-color:#d68910;}
+.info-box.warm .info-label{background:#d68910;}
+.info-box.green{background:#eafaf1;border-color:var(--accent3);}
+.info-box.green .info-label{background:var(--accent3);}
+.info-box p:last-child,.info-box ul:last-child,.info-box ol:last-child{margin-bottom:0;}
+
+/* Pill labels */
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:600;padding:2px 9px;border-radius:4px;margin:0 .15rem;vertical-align:1px;}
+.pill-blue{background:rgba(41,128,185,.12);color:#2980b9;border:1px solid rgba(41,128,185,.3);}
+.pill-red{background:rgba(192,57,43,.12);color:var(--accent);border:1px solid rgba(192,57,43,.3);}
+.pill-green{background:rgba(39,174,96,.12);color:var(--accent3);border:1px solid rgba(39,174,96,.3);}
+.pill-orange{background:rgba(243,156,18,.12);color:#d68910;border:1px solid rgba(243,156,18,.3);}
+.pill-purple{background:rgba(142,68,173,.12);color:#8e44ad;border:1px solid rgba(142,68,173,.3);}
+
+/* Comparison table */
+.cmp-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:.8rem 0;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.cmp-table th{background:var(--accent2);color:#fff;padding:.6rem .8rem;text-align:center;font-weight:600;font-size:.82rem;}
+.cmp-table td{padding:.6rem .8rem;text-align:center;border-bottom:1px solid var(--card-border);font-family:'JetBrains Mono',monospace;font-size:.82rem;}
+.cmp-table td:first-child{font-family:'Noto Sans TC',sans-serif;color:var(--accent2);font-weight:600;text-align:left;}
+.cmp-table tr:last-child td{border-bottom:none;}
+.cmp-table tr:nth-child(even){background:rgba(0,0,0,.015);}
+.cmp-table .best{color:var(--accent3);font-weight:700;}
+.cmp-table .worst{color:var(--accent);font-weight:700;}
+.cmp-table td.tl{font-family:'Noto Sans TC',sans-serif;text-align:left;font-size:.85rem;}
+
+/* Pseudo code */
+.pseudo-code{background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:.85rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.65;overflow-x:auto;margin:.8rem 0;}
+.pseudo-code .line{padding:1px 4px;border-radius:3px;display:block;white-space:pre;}
+.pseudo-code .kw{color:#ff79c6;}
+.pseudo-code .fn{color:#50fa7b;}
+.pseudo-code .num{color:#bd93f9;}
+.pseudo-code .str{color:#f1fa8c;}
+.pseudo-code .com{color:#6272a4;font-style:italic;}
+
+/* Quiz */
+.quiz-box{background:var(--card);border:2px solid var(--accent2);border-radius:12px;padding:1.3rem 1.5rem;margin:1.5rem 0;}
+.quiz-box .quiz-label{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.1em;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;}
+.quiz-box .quiz-label .multi-badge{background:#8e44ad;color:#fff;font-size:.68rem;padding:1px 8px;border-radius:3px;}
+.quiz-box .quiz-q{font-weight:600;margin-bottom:.6rem;}
+.quiz-box .quiz-code{background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:.6rem .9rem;font-family:'JetBrains Mono',monospace;font-size:.84rem;margin-bottom:.8rem;white-space:pre-wrap;}
+.quiz-options{display:flex;flex-direction:column;gap:.5rem;margin:.8rem 0 0;}
+.quiz-opt{display:flex;flex-direction:column;padding:.55rem .9rem;background:var(--paper);border:2px solid var(--card-border);border-radius:8px;cursor:pointer;transition:all .2s;font-size:.9rem;}
+.quiz-opt:hover{border-color:var(--accent2);}
+.quiz-opt .opt-head{display:flex;align-items:baseline;gap:.6rem;}
+.quiz-opt .opt-letter{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent2);min-width:22px;}
+.quiz-opt .opt-code{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:.82rem;}
+.quiz-opt .opt-fb{display:none;font-size:.82rem;margin-top:.4rem;padding-top:.4rem;border-top:1px dashed var(--card-border);color:#555;}
+.quiz-opt.revealed .opt-fb{display:block;}
+.quiz-opt.correct{background:#eafaf1;border-color:var(--accent3);}
+.quiz-opt.correct .opt-letter{color:var(--accent3);}
+.quiz-opt.correct .opt-fb{color:#14532d;}
+.quiz-opt.wrong{background:#fef5e7;border-color:#d68910;}
+.quiz-opt.wrong .opt-letter{color:#d68910;}
+.quiz-progress{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--accent3);font-weight:600;margin:.8rem 0;}
+
+/* Flashcards */
+.card-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0 1.2rem;}
+.btn{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;padding:.45rem 1rem;border-radius:6px;border:none;cursor:pointer;transition:all .2s;}
+.btn-play{background:var(--accent3);color:#fff;}
+.btn-play:hover{background:#22845c;}
+.btn-step{background:var(--accent2);color:#fff;}
+.btn-step:hover{background:#1f2e5f;}
+.btn-reset{background:var(--card-border);color:var(--ink);}
+.btn-reset:hover{background:#ccc;}
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:.9rem;}
+.flashcard{perspective:900px;height:160px;cursor:pointer;}
+.flashcard .fc-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg);}
+.flashcard .fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:.9rem;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.08);}
+.flashcard .fc-front{background:linear-gradient(150deg,#2c3e7a,#1a1a2e);color:#fff;font-family:'Noto Serif TC',serif;font-size:1.05rem;font-weight:700;letter-spacing:.02em;flex-direction:column;gap:.4rem;}
+.flashcard .fc-front .fc-hint{font-size:.66rem;color:rgba(255,255,255,.45);font-family:'JetBrains Mono',monospace;font-weight:400;letter-spacing:.1em;}
+.flashcard .fc-back{background:var(--card);border:2px solid var(--accent3);color:var(--ink);font-size:.78rem;line-height:1.55;transform:rotateY(180deg);overflow-y:auto;}
+
+/* Floating sidebar navigation */
+.float-nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:2px;background:rgba(255,253,250,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--card-border);border-radius:12px;padding:10px 7px;box-shadow:0 6px 24px rgba(0,0,0,.10);font-family:'JetBrains Mono',monospace;max-height:88vh;overflow-y:auto;transition:padding .25s ease;}
+.float-nav .fn-title{font-family:'Noto Serif TC',serif;font-weight:700;font-size:.68rem;color:var(--accent2);text-align:center;letter-spacing:1.5px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--card-border);max-width:0;overflow:hidden;transition:max-width .25s ease;}
+.float-nav:hover .fn-title{max-width:220px;}
+.float-nav a{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:7px;color:var(--ink);text-decoration:none;white-space:nowrap;transition:all .2s ease;border-left:3px solid transparent;}
+.float-nav a .fn-num{font-weight:700;font-size:.66rem;color:var(--muted);letter-spacing:.4px;flex-shrink:0;width:34px;text-align:left;}
+.float-nav a .fn-name{font-family:'Noto Sans TC',sans-serif;font-size:.76rem;font-weight:500;max-width:0;overflow:hidden;transition:max-width .25s ease,padding .25s ease;padding:0;}
+.float-nav:hover a .fn-name{max-width:220px;padding-left:2px;}
+.float-nav a:hover{background:var(--card);}
+.float-nav a.active{background:var(--accent2);color:#fff;border-left-color:var(--accent);box-shadow:0 2px 6px rgba(192,57,43,.25);}
+.float-nav a.active .fn-num{color:rgba(255,255,255,.85);}
+.float-nav a.active .fn-name{color:#fff;}
+.float-nav .fn-top{margin-top:6px;padding-top:6px;border-top:1px solid var(--card-border);justify-content:center;}
+.float-nav .fn-top .fn-num{width:auto;color:var(--accent2);font-size:.78rem;}
+@media(max-width:768px){
+  .float-nav{right:8px;top:auto;bottom:14px;transform:none;padding:6px 5px;max-height:70vh;}
+  .float-nav .fn-title{display:none;}
+  .float-nav a{padding:4px 7px;}
+  .float-nav a .fn-num{width:26px;font-size:.62rem;}
+}
+
+/* Chapter nav */
+.chapter-nav{display:flex;justify-content:space-between;gap:1rem;margin:2rem 0 0;flex-wrap:wrap;}
+.chapter-nav a{flex:1;min-width:220px;background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:1rem 1.3rem;text-decoration:none;color:var(--ink);transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.chapter-nav a:hover{border-color:var(--accent2);transform:translateY(-2px);}
+.chapter-nav .nav-dir{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.1em;}
+.chapter-nav .nav-title{font-family:'Noto Serif TC',serif;font-weight:700;color:var(--accent2);}
+.chapter-nav a.next{text-align:right;}
+
+footer{text-align:center;padding:2rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--card-border);}
+footer a{color:var(--accent2);}
+
+/* 🤖 Ask-AI / discussion box */
+.ai-box{background:var(--card);border:2px dashed #8e44ad;border-radius:12px;padding:1.2rem 1.4rem;margin:1.3rem 0;position:relative;}
+.ai-box .ai-label{position:absolute;top:-11px;left:14px;background:#8e44ad;color:#fff;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:4px;letter-spacing:.05em;}
+.ai-box p:last-child{margin-bottom:0;}
+.ai-box .ai-prompt{font-family:'JetBrains Mono',monospace;font-size:.85rem;background:rgba(142,68,173,.08);border-radius:6px;padding:.4rem .8rem;display:block;margin:.4rem 0;color:#6c3485;}
+
+/* 🎓 Chapter-end bridge */
+.bridge-box{background:#eafaf1;border:2px solid var(--accent3);border-radius:12px;padding:1.3rem 1.5rem;margin:2rem 0 0;}
+.bridge-box .bb-title{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent3);font-weight:700;letter-spacing:.12em;margin-bottom:.5rem;}
+.bridge-box ul{margin:.3rem 0 .8rem 1.3rem;font-size:.92rem;}
+.bridge-box .bb-next{font-size:.9rem;color:var(--accent2);border-top:1px dashed var(--accent3);padding-top:.6rem;margin-bottom:0;}
+
+/* Materials map */
+.mat-map{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.9rem 0;padding:.7rem 1rem;background:var(--card);border:1px solid var(--card-border);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.mat-map .mm-title{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.12em;margin-right:.3rem;}
+.mat-map a{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;padding:3px 12px;border-radius:6px;text-decoration:none;border:2px solid var(--card-border);color:var(--accent2);transition:all .2s;background:var(--paper);}
+.mat-map a:hover{border-color:var(--accent2);}
+
+/* Diagrams and "why this module" blocks */
+.dia{margin:1.4rem 0;background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:1rem;}
+.dia-scroll{overflow-x:auto;}
+.dia svg{display:block;width:100%;height:auto;margin:0 auto;}
+.dia figcaption{font-size:.88rem;color:#5f5a4e;margin-top:.7rem;text-align:center;}
+.why-lead{font-size:1.08rem;}
+.div-table td,.div-table td:first-child{font-family:'Noto Sans TC',sans-serif;text-align:left;font-size:.9rem;color:var(--ink);font-weight:400;vertical-align:top;width:33%;}
+.case{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:1.3rem 1.4rem 1rem;margin:1.6rem 0;position:relative;}
+.case .case-label{position:absolute;top:-11px;left:14px;background:var(--accent);color:#fff;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:4px;letter-spacing:.05em;}
+.case details{margin-top:.6rem;border-top:1px dashed var(--card-border);padding-top:.7rem;}
+.case summary{cursor:pointer;font-weight:700;color:var(--accent2);}
+.case details[open] summary{margin-bottom:.7rem;}
+.pseudo-code .out{color:#f1fa8c;}
+code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-ligatures:none;}
+@media (min-width:701px) and (max-width:1340px){.container{padding-right:96px;}}
+@media (max-width:700px){.float-nav{display:none;}.dia figcaption::before{content:'← swipe the picture sideways →';display:block;font-weight:700;margin-bottom:.3rem;}#l3svg{overflow:visible;}#l3svg text{font-size:22px;}}
+@media (max-width:900px){.cmp-table{display:block;overflow-x:auto;}.viz-layout,.viz-layout>*{min-width:0;max-width:100%;}.viz-layout{grid-template-columns:minmax(0,1fr) !important;}}
+
+.lab{background:var(--card);border:2px solid var(--accent2);border-radius:12px;padding:1.3rem;margin:1.6rem 0;}
+.lab .lab-label{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--accent2);margin-bottom:.6rem;}
+.lab .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0;}
+.lab label{font-size:.92rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.lab input[type=range]{width:220px;max-width:60vw;}
+.lab button.pick{font-family:'Noto Sans TC',sans-serif;font-size:.88rem;padding:.5rem .9rem;border-radius:8px;border:2px solid var(--card-border);background:var(--paper);cursor:pointer;color:var(--ink);}
+.lab button.pick:hover{border-color:var(--accent2);}
+.lab button.pick.good{border-color:var(--accent3);background:#eafaf1;}
+.lab button.pick.soso{border-color:#d68910;background:#fef5e7;}
+.lab .msg{min-height:3.2em;margin:.6rem 0 0;font-size:.95rem;}
+.lab .num{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent2);}
+.lab svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;}
+.sbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+</style>
+</head>
+<body>
+
+<nav class="float-nav">
+  <div class="fn-title">X4 · Optional</div>
+  <a href="#idea" data-target="idea"><span class="fn-num">X4.1</span><span class="fn-name">What &quot;learning&quot; means</span></a>
+  <a href="#loss" data-target="loss"><span class="fn-num">X4.2</span><span class="fn-name">Loss: how wrong is a guess?</span></a>
+  <a href="#gradient" data-target="gradient"><span class="fn-num">X4.3</span><span class="fn-name">Gradient: which way is down?</span></a>
+  <a href="#descent" data-target="descent"><span class="fn-num">X4.4</span><span class="fn-name">Descent: take many small steps</span></a>
+  <a href="#play" data-target="play"><span class="fn-num">X4.5</span><span class="fn-name">Try it: walk downhill</span></a>
+  <a href="#rate" data-target="rate"><span class="fn-num">X4.6</span><span class="fn-name">Learning rate: too small, good, too large</span></a>
+  <a href="#check" data-target="check"><span class="fn-num">X4.7</span><span class="fn-name">Check it with linear algebra</span></a>
+  <a href="#top" class="fn-top" title="Back to top"><span class="fn-num">↑ TOP</span></a>
+</nav>
+
+<div class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="chapter-tag">OPTIONAL CHAPTER X4 · NO VIDEO · NOT GRADED</div>
+    <h1>Machine Learning from <span class="green">Scratch</span></h1>
+    <div class="subtitle">&quot;The model learns from data.&quot; What does the computer actually do? With one straight line, one derivative and one loop, you can watch it happen.</div>
+    <div class="big-formula">guess → loss → gradient → step → repeat</div>
+    <div class="scroll-hint">Scroll down to start<span>↓</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="prereq-banner">
+  <div class="pb-title">📌 OPTIONAL — FOR YOUR OWN INTEREST</div>
+  <p>This chapter goes beyond the course videos. <strong>Nothing on this page is graded, and you will not need it for the course.</strong>（延伸閱讀，不列入成績） It uses NumPy (Module 1), a little SymPy (Module 3), and derivatives from calculus.</p>
+</div>
+
+<div class="toc">
+  <div class="toc-title">CONTENTS</div>
+  <div class="toc-grid">
+    <a href="#idea"><span class="toc-num">X4.1</span>What &quot;learning&quot; means</a>
+    <a href="#loss"><span class="toc-num">X4.2</span>Loss: how wrong is a guess?</a>
+    <a href="#gradient"><span class="toc-num">X4.3</span>Gradient: which way is down?</a>
+    <a href="#descent"><span class="toc-num">X4.4</span>Descent: take many small steps</a>
+    <a href="#play"><span class="toc-num">X4.5</span>Try it: walk downhill</a>
+    <a href="#rate"><span class="toc-num">X4.6</span>Learning rate: too small, good, too large</a>
+    <a href="#check"><span class="toc-num">X4.7</span>Check it with linear algebra</a>
+  </div>
+</div>
+
+<section id="idea">
+  <div class="section-number">X4.1</div>
+  <h2>What &quot;learning&quot; means</h2>
+  <p>A <strong>model</strong> is a formula with some free numbers in it. Here it is a straight line, w·x + b, with two free numbers: the slope <em>w</em> and the starting height <em>b</em>. <strong>Learning</strong> means changing these numbers step by step so that the formula fits the data better.</p>
+<figure class="dia" id="dia-loop"><div class="dia-scroll"><svg viewBox="0 0 760 250" style="max-width:760px;min-width:620px" role="img" aria-label="The learning loop: guess w and b, predict, measure the loss, compute the gradient, take a small step against the gradient, and repeat until the loss stops falling." xmlns="http://www.w3.org/2000/svg"><defs><marker id="dia-loop-6f6a5e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6f6a5e"/></marker><marker id="dia-loop-c0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#c0392b"/></marker></defs><rect x="14" y="30" width="152" height="66" rx="8" fill="#2c3e7a" stroke="#2c3e7a" stroke-width="1.5"/><text x="90" y="58.1" font-size="14" fill="#ffffff" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>Guess</text><text x="90" y="77.7" font-size="14" fill="#ffffff" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">w and b</text><path d="M166,63 L202,63" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-loop-6f6a5e)'/><rect x="204" y="30" width="152" height="66" rx="8" fill="#eef2ff" stroke="#2c3e7a" stroke-width="1.5"/><text x="280" y="58.1" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>Predict</text><text x="280" y="77.7" font-size="14" fill="#2c3e7a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">w·x + b</text><path d="M356,63 L392,63" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-loop-6f6a5e)'/><rect x="394" y="30" width="152" height="66" rx="8" fill="#fef5e7" stroke="#b9770e" stroke-width="1.5"/><text x="470" y="58.1" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>Loss</text><text x="470" y="77.7" font-size="14" fill="#7a4d05" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">how wrong?</text><path d="M546,63 L582,63" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-loop-6f6a5e)'/><rect x="584" y="30" width="152" height="66" rx="8" fill="#eafaf1" stroke="#1a6b4a" stroke-width="1.5"/><text x="660" y="58.1" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>Gradient</text><text x="660" y="77.7" font-size="14" fill="#1a6b4a" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">which way is up?</text><path d="M660,96 L660,160" fill="none" stroke="#6f6a5e" stroke-width="1.8" marker-end='url(#dia-loop-6f6a5e)'/><rect x="500" y="162" width="246" height="66" rx="8" fill="#fffdf7" stroke="#cfc7b6" stroke-width="1.5"/><text x="623" y="190.1" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>Small step the other way</text><text x="623" y="209.7" font-size="14" fill="#1a1a2e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">w − rate · dw,  b − rate · db</text><path d="M500,195 L280,195 L280,98" fill="none" stroke="#c0392b" stroke-width="1.8" marker-end='url(#dia-loop-c0392b)'/><text x="392" y="186" font-size="13" fill="#c0392b" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-weight='700'>repeat until the loss stops falling</text></svg></div><figcaption>This loop trains a straight line here. Large neural networks repeat the same loop, with billions of numbers instead of two.</figcaption></figure>
+</section>
+
+<section id="loss">
+  <div class="section-number">X4.2</div>
+  <h2>Loss: how wrong is a guess?</h2>
+  <p>A small spring gets longer when you hang weights on it. Here is its length for five weights (numbers invented for this page), and a function that says how badly a line fits them:</p>
+<div class="pseudo-code"><span class="line"><span class="kw">import</span> numpy <span class="kw">as</span> np</span><span class="line"><span class="kw">import</span> sympy <span class="kw">as</span> sp</span><span class="line"></span><span class="line">x = np.array([0.0, 1.0, 2.0, 3.0, 4.0])      <span class="com"> # kg on the spring</span></span><span class="line">y = np.array([1.1, 2.9, 5.2, 6.8, 9.0])      <span class="com"> # length of the spring in cm</span></span><span class="line"></span><span class="line"><span class="kw">def</span> loss(w, b):</span><span class="line">    <span class="kw">return</span> np.mean((w * x + b - y) ** 2)</span><span class="line"></span><span class="line"><span class="kw">print</span>(round(loss(0, 0), 3), round(loss(1, 1), 3), round(loss(2, 1), 3))</span><span class="line out">32.78 5.9 0.02</span></div><figure class="dia" id="dia-err"><div class="dia-scroll"><svg viewBox="0 0 760 300" style="max-width:760px;min-width:620px" role="img" aria-label="Data points with a trial line; vertical orange segments are the errors that are squared and averaged." xmlns="http://www.w3.org/2000/svg"><defs></defs><path d="M100,20V260H700" fill="none" stroke="#1a1a2e" stroke-width="2"/><path d="M107,238.4 L679,132.8" fill="none" stroke="#c0392b" stroke-width="2.5"/><line x1="120.0" x2="120.0" y1="233.6" y2="236.0" stroke="#b9770e" stroke-width="3"/><circle cx="120.0" cy="233.6" r="6" fill="#2c3e7a"/><text x="120" y="280" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">0</text><line x1="250.0" x2="250.0" y1="190.4" y2="212.0" stroke="#b9770e" stroke-width="3"/><circle cx="250.0" cy="190.4" r="6" fill="#2c3e7a"/><text x="250" y="280" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">1</text><line x1="380.0" x2="380.0" y1="135.2" y2="188.0" stroke="#b9770e" stroke-width="3"/><circle cx="380.0" cy="135.2" r="6" fill="#2c3e7a"/><text x="380" y="280" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">2</text><line x1="510.0" x2="510.0" y1="96.8" y2="164.0" stroke="#b9770e" stroke-width="3"/><circle cx="510.0" cy="96.8" r="6" fill="#2c3e7a"/><text x="510" y="280" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">3</text><line x1="640.0" x2="640.0" y1="44.0" y2="140.0" stroke="#b9770e" stroke-width="3"/><circle cx="640.0" cy="44.0" r="6" fill="#2c3e7a"/><text x="640" y="280" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">4</text><text x="700" y="296" font-size="13" fill="#6f6a5e" text-anchor="middle" font-family="'Noto Sans TC',sans-serif">kg</text><text x="90" y="24" font-size="13" fill="#6f6a5e" text-anchor="end" font-family="'Noto Sans TC',sans-serif">cm</text><text x="654" y="92" font-size="14" fill="#7a4d05" text-anchor="start" font-family="'Noto Sans TC',sans-serif" font-weight='700'>error</text></svg></div><figcaption>The loss is the average of the squared orange lengths. (Line drawn: w = 1, b = 1.)</figcaption></figure>  <p>The errors are squared so that too high and too low both count, and large errors count more. The smaller the loss, the better the line. (2, 1) is already good. How can a program find such numbers by itself?</p>
+
+</section>
+
+<section id="gradient">
+  <div class="section-number">X4.3</div>
+  <h2>Gradient: which way is down?</h2>
+  <p>Hold <em>b</em> fixed and change only <em>w</em>: the loss is then an ordinary function of one variable, and its derivative says whether it rises or falls. Do the same for <em>b</em>. The two derivatives together are called the <strong>gradient</strong>. For one data point, SymPy finds:</p>
+<div class="pseudo-code"><span class="line">w, b, xi, yi = sp.symbols(<span class="str">&#x27;w b x_i y_i&#x27;</span>)</span><span class="line">one = (w * xi + b - yi) ** 2                  <span class="com"> # the loss of one data point</span></span><span class="line"><span class="kw">print</span>(sp.factor(sp.diff(one, w)))</span><span class="line"><span class="kw">print</span>(sp.factor(sp.diff(one, b)))</span><span class="line out">2*x_i*(b + w*x_i - y_i)</span><span class="line out">2*(b + w*x_i - y_i)</span></div>  <p>For all points, take the mean:</p>
+<div class="pseudo-code"><span class="line"><span class="kw">def</span> gradient(w, b):</span><span class="line">    error = w * x + b - y</span><span class="line">    <span class="kw">return</span> np.mean(2 * error * x), np.mean(2 * error)</span><span class="line"></span><span class="line"><span class="kw">print</span>(<span class="str">&#x27;dw = %.2f, db = %.2f&#x27;</span> % gradient(0, 0))</span><span class="line out">dw = -27.88, db = -10.00</span></div>  <p>Both are negative at (0, 0), so the loss falls when <em>w</em> and <em>b</em> grow. The derivative was easy to get wrong, so compare it with a tiny difference quotient, which does not use the formula at all:</p>
+<div class="pseudo-code"><span class="line">h = 1e-6</span><span class="line"><span class="kw">print</span>(<span class="str">&#x27;dw = %.2f, db = %.2f&#x27;</span> % ((loss(h, 0) - loss(-h, 0)) / (2 * h), (loss(0, h) - loss(0, -h)) / (2 * h)))</span><span class="line out">dw = -27.88, db = -10.00</span></div>
+</section>
+
+<section id="descent">
+  <div class="section-number">X4.4</div>
+  <h2>Descent: take many small steps</h2>
+  <p>Now walk against the gradient, a little at a time. The <strong>learning rate</strong> decides how long each step is.</p>
+<div class="pseudo-code"><span class="line"><span class="kw">def</span> descend(rate, steps, w=0.0, b=0.0):</span><span class="line">    <span class="kw">for</span> i <span class="kw">in</span> range(steps):</span><span class="line">        dw, db = gradient(w, b)</span><span class="line">        w, b = w - rate * dw, b - rate * db   <span class="com"> # one step downhill</span></span><span class="line">    <span class="kw">return</span> w, b</span><span class="line"></span><span class="line"><span class="kw">for</span> steps <span class="kw">in</span> [1, 10, 100, 1000]:</span><span class="line">    w1, b1 = descend(0.05, steps)</span><span class="line">    <span class="kw">print</span>(steps, round(w1, 4), round(b1, 4), round(loss(w1, b1), 5))</span><span class="line out">1 1.394 0.5 3.6127</span><span class="line out">10 2.0551 0.8173 0.03794</span><span class="line out">100 1.9756 1.0441 0.01828</span><span class="line out">1000 1.97 1.06 0.0182</span></div>  <p>The first steps bring most of the improvement. After that it moves slowly along a flat valley.</p>
+
+</section>
+
+<section id="play">
+  <div class="section-number">X4.5</div>
+  <h2>Try it: walk downhill</h2>
+
+  <div class="lab">
+    <div class="lab-label">🧪 INTERACTIVE · WALK DOWNHILL</div>
+    <p>Left: every point is one line (one choice of w and b), and darker means a smaller loss. <strong>Click anywhere</strong> to choose a start. Right: the line that belongs to the current point.</p>
+    <div class="row"><label>learning rate <input type="range" id="l4r" min="0.005" max="0.17" step="0.005" value="0.05"><span class="num" id="l4rv"></span></label></div>
+    <div class="row"><button class="btn btn-step" id="l4s">1 step</button><button class="btn btn-play" id="l4t">20 steps</button><button class="btn btn-reset" id="l4c">Start again</button></div>
+    <div class="sbs"><svg viewBox="0 0 320 300" id="l4a" role="img" aria-label="Map of the loss for w and b with the path of gradient descent" style="cursor:crosshair;"></svg><svg viewBox="0 0 320 300" id="l4b" role="img" aria-label="Data points and the current line"></svg></div>
+    <p class="msg" id="l4m" aria-live="polite"></p>
+  </div>
+  <div class="info-box green"><div class="info-label">THINGS TO TRY</div><p>Take single steps with rate 0.05 and watch the line. Then set the rate to 0.13: the path jumps from side to side but still arrives. At 0.17 it flies away.</p></div>
+
+</section>
+
+<section id="rate">
+  <div class="section-number">X4.6</div>
+  <h2>Learning rate: too small, good, too large</h2>
+<div class="pseudo-code"><span class="line"><span class="kw">for</span> rate <span class="kw">in</span> [0.001, 0.05, 0.13, 0.16]:</span><span class="line">    w1, b1 = descend(rate, 100)</span><span class="line">    <span class="kw">print</span>(rate, f<span class="str">&#x27;{loss(w1, b1):.4g}&#x27;</span>)</span><span class="line out">0.001 2.252</span><span class="line out">0.05 0.01828</span><span class="line out">0.13 0.0182</span><span class="line out">0.16 1.73e+13</span></div>  <p>With 0.001 the walk is not finished after 100 steps. With 0.16 every step jumps over the valley and lands higher than before. No error message appears; only the loss tells you. (For these data the limit is about 0.149.)</p>
+
+</section>
+
+<section id="check">
+  <div class="section-number">X4.7</div>
+  <h2>Check it with linear algebra</h2>
+  <p>For a straight line there is also an exact answer. Write the five predictions as a matrix product A·(w, b). The loss is smallest where both derivatives are 0. That gives two linear equations for the two unknowns w and b. Written with matrices, they are AᵀA·(w, b) = Aᵀy:</p>
+<div class="pseudo-code"><span class="line">A = np.column_stack([x, np.ones(len(x))])      <span class="com"> # each row: [x_i, 1]</span></span><span class="line">exact = np.linalg.solve(A.T @ A, A.T @ y)</span><span class="line"><span class="kw">print</span>(exact.round(4))</span><span class="line"><span class="kw">print</span>(np.round(descend(0.05, 1000), 4))</span><span class="line out">[1.97 1.06]</span><span class="line out">[1.97 1.06]</span></div>  <p>Two very different methods, the same line. So why use the slow walk at all? Because most models are not straight lines, and then there is no system to solve. The walk still works: it only needs derivatives.</p>
+  <div class="info-box "><div class="info-label">WHAT CHANGES IN LARGE MODELS</div><p>The formula is longer, there may be billions of free numbers instead of two, each step uses only a small part of the data, and there may be many valleys. A low loss on the data used for training is also not enough: the model must be tested on data it has never seen. The loop itself stays the same.</p></div>
+
+</section>
+
+
+<div class="chapter-nav">
+  <a href="x3_capstone.html"><div class="nav-dir">◂ PREVIOUS OPTIONAL</div><div class="nav-title">X3 · One Problem, Five Libraries</div></a>
+  <a href="index.html" class="next"><div class="nav-dir">COURSE HOME ▸</div><div class="nav-title">Back to overview</div></a>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  Scientific Computing with Python · Optional chapter X4 · supplementary self-study, not graded
+</footer>
+<script>
+const DX=[0.0, 1.0, 2.0, 3.0, 4.0], DY=[1.1, 2.9, 5.2, 6.8, 9.0], BW=1.9700, BB=1.0600;
+(function(){
+  const $=i=>document.getElementById(i), W0=-1,W1=5,B0=-4,B1=6, X=w=>40+(w-W0)/(W1-W0)*270, Y=b=>265-(b-B0)/(B1-B0)*250;
+  const L=(w,b)=>DX.reduce((a,x,i)=>a+(w*x+b-DY[i])**2,0)/DX.length, G=(w,b)=>[DX.reduce((a,x,i)=>a+2*(w*x+b-DY[i])*x,0)/DX.length,DX.reduce((a,x,i)=>a+2*(w*x+b-DY[i]),0)/DX.length];
+  let bg=''; const n=36;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const w=W0+(i+.5)/n*(W1-W0),b=B0+(j+.5)/n*(B1-B0),q=Math.min(1,Math.log10(1+L(w,b)*8)/3), c=[44,62,122].map((d,k)=>Math.round(d+([247,243,235][k]-d)*q));
+    bg+='<rect x="'+(X(w)-3.95).toFixed(1)+'" y="'+(Y(b)-3.7).toFixed(1)+'" width="7.9" height="7.4" fill="rgb('+c+')"/>';}
+  const T=(x,y,t,a)=>'<text x="'+x+'" y="'+y+'" font-size="13" fill="#1a1a2e" text-anchor="'+(a||'middle')+'">'+t+'</text>';
+  let path=[[0,0]], stop=false;
+  function draw(note){
+    const [w,b]=path[path.length-1], pts=path.filter(p=>Math.abs(p[0])<50&&Math.abs(p[1])<50).map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+    $('l4a').innerHTML='<defs><clipPath id="cp"><rect x="40" y="15" width="270" height="250"/></clipPath></defs>'+bg+'<g clip-path="url(#cp)"><polyline points="'+pts+'" fill="none" stroke="#c0392b" stroke-width="2"/>'+path.slice(-200).map(p=>'<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3" fill="#c0392b"/>').join('')+'<circle cx="'+X(w)+'" cy="'+Y(b)+'" r="6" fill="#fff" stroke="#c0392b" stroke-width="3"/></g>'+T(175,297,'w (slope)')+T(12,20,'b','start')+[0,2,4].map(v=>T(X(v),278,v)).join('')+[-2,0,2,4].map(v=>T(34,Y(v)+4,v,'end')).join('');
+    const U=x=>40+x/4.4*270, V=y=>265-(y+1)/12*250;
+    $('l4b').innerHTML='<defs><clipPath id="cq"><rect x="40" y="15" width="270" height="250"/></clipPath></defs><path d="M40,15V265H310" fill="none" stroke="#1a1a2e" stroke-width="1.5"/><g clip-path="url(#cq)"><line x1="'+U(0)+'" y1="'+V(b)+'" x2="'+U(4.4)+'" y2="'+V(4.4*w+b)+'" stroke="#c0392b" stroke-width="2.5"/></g>'+DX.map((x,i)=>'<circle cx="'+U(x)+'" cy="'+V(DY[i])+'" r="5" fill="#2c3e7a"/>').join('')+T(175,297,'x (kg)')+T(12,20,'y','start')+[0,2,4].map(v=>T(U(v),280,v)).join('')+[0,5,10].map(v=>T(34,V(v)+4,v,'end')).join('');
+    const f=v=>Math.abs(v)<1e4?v.toFixed(3):v.toExponential(1), l=L(w,b);
+    $('l4rv').textContent=(+$('l4r').value).toFixed(3);
+    $('l4m').innerHTML='Step '+(path.length-1)+': w = <span class="num">'+f(w)+'</span>, b = <span class="num">'+f(b)+'</span>, loss = <span class="num">'+f(l)+'</span>. '+(note||(stop?'Stopped: the numbers became too large. Choose a smaller rate and press \"Start again\".':path.length>1&&l>L(...path[path.length-2])?'The loss went up: the steps are too long and land further up the other side.':l<L(BW,BB)*1.05?'You are at the bottom.':''));
+  }
+  function step(n){for(let i=0;i<n;i++){const [w,b]=path[path.length-1], g=G(w,b), r=+$('l4r').value; if(Math.abs(w)>1e6){stop=true;break;} path.push([w-r*g[0],b-r*g[1]]);} draw();}
+  $('l4s').onclick=()=>step(1); $('l4t').onclick=()=>step(20); $('l4c').onclick=()=>{path=[[0,0]];stop=false;draw();}; $('l4r').oninput=()=>draw();
+  $('l4a').onclick=e=>{const r=$('l4a').getBoundingClientRect(), x=(e.clientX-r.left)/r.width*320, y=(e.clientY-r.top)/r.height*300; if(x<40||x>310||y<15||y>265)return; path=[[W0+(x-40)/270*(W1-W0),B0+(265-y)/250*(B1-B0)]]; stop=false; draw('New start. Now take a step.');};
+  draw();
+})();
+
+(function initFloatNav(){
+  const links = document.querySelectorAll('.float-nav a[data-target]');
+  const sections = [...links].map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  function update(){
+    let active = sections[0] && sections[0].id;
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top <= window.innerHeight * 0.35) active = s.id;
+    }
+    links.forEach(a => a.classList.toggle('active', a.dataset.target === active));
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  update();
+})();
+</script>
+</body>
+</html>

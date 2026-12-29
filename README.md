@@ -16,7 +16,13 @@ Interactive self-study companion site for the **Scientific Computing with Python
 | `03_sympy.html` | Module 3 · Symbolic Mathematics with SymPy (6 videos) |
 | `04_scipy.html` | Module 4 · High-level Scientific Computing with SciPy (6 videos) |
 | `05_pandas.html` | Module 5 · Data Analysis with Pandas (5 videos) |
+| `x1_checking_ai_code.html` | Optional X1 · Checking Code You Did Not Write (no video, not graded) |
+| `x2_more_pandas.html` | Optional X2 · More Pandas: Sort, Clean, Combine, Group (no video, not graded) |
+| `x3_capstone.html` | Optional X3 · One Problem, Five Libraries (no video, not graded) |
+| `x4_ml_from_scratch.html` | Optional X4 · Machine Learning from Scratch (no video, not graded) |
 | `p1_python_basics.html` … `p8_oop.html` | Prerequisites P1–P8 · optional basic-Python refreshers (see below) |
+
+Each module page opens with "Why learn this when AI can write it?": what you decide yourself, what to check, and one program that runs but gives a wrong answer. Diagrams are inline SVG.
 
 Each module page includes per-video breakdown timelines, concept digests, interactive widgets, a self-check quiz from the course test bank, and key-term flashcards.
 
