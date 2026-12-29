@@ -55,6 +55,7 @@ ul,ol{margin:0 0 1rem 1.4rem;}
 .info-box{background:#eef2ff;border:2px solid var(--accent2);border-radius:10px;padding:1.1rem 1.4rem;margin:1.3rem 0;position:relative;}
 .info-box .info-label{position:absolute;top:-11px;left:14px;background:var(--accent2);color:#fff;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:4px;letter-spacing:.05em;}
 .info-box.warm{background:#fef5e7;border-color:#d68910;}
+.upd{background:#fef5e7;border-left:4px solid #d68910;padding:.5rem .9rem;font-size:.88rem;margin:.8rem 0;}
 .info-box.warm .info-label{background:#d68910;}
 .info-box.green{background:#eafaf1;border-color:var(--accent3);}
 .info-box.green .info-label{background:var(--accent3);}
@@ -341,6 +342,16 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
   <p style="margin-bottom:0;">① <strong>Watch</strong> the video on 網路大學 (the breakdown table tells you what happens when) → ② <strong>Read</strong> the digest and run the code yourself in the notebook → ③ <strong>Play</strong> with the interactive widgets to test your intuition → ④ <strong>Discuss</strong> the think-about-it questions (an AI assistant is a great study partner) → ⑤ Finish the module with the <a href="#quiz">quiz</a> and <a href="#cards">flashcards</a>.</p>
 </div>
 
+<div class="info-box warm" id="updates">
+  <div class="info-label">🔄 UPDATED SINCE THE VIDEOS</div>
+  <p style="margin-bottom:.4rem;">The videos were recorded some years ago. Python packages have changed since then, and we have corrected a few explanations. <strong>Where this page differs from a video or its notebook, follow this page.</strong></p>
+  <ul style="margin:0;padding-left:1.2rem;">
+    <li><a href="#s32">3.2</a>: the notebook says at one point that SymPy never simplifies unless you ask. In fact it does simple cleanup by itself, such as <code>x + x</code> → <code>2*x</code>. It expands or simplifies further only when you ask.</li>
+    <li><a href="#s33">3.3</a>: the notebook says the list from <code>solve()</code> includes all solutions. That is true for its quadratic example, but <code>solve()</code> can miss some: for <code>sin(x) = 0</code> it gives only 0 and π.</li>
+    <li>A few <a href="#quiz">quiz</a> questions have clearer wording than in the original test bank.</li>
+  </ul>
+</div>
+
 <section id="why">
   <div class="section-number">MODULE 3 · WHY LEARN THIS WHEN AI CAN WRITE IT?</div>
   <h2>What this module gives you that a prompt does not</h2>
@@ -451,7 +462,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
     <p style="margin-bottom:0;">Create symbols with <code>sp.Symbol()</code> / <code>sp.symbols()</code>, build expressions from them, and transform those expressions with <code>expand()</code>, <code>factor()</code>, <code>subs()</code> and <code>simplify()</code> — plus control the order in which terms are printed.</p>
   </div>
 
-  <p>A <strong>symbol</strong> is a placeholder that never evaluates to a number until you substitute one. Combine symbols with operators and you get an <strong>expression</strong> — SymPy stores it as-is and <em>never</em> simplifies or expands unless explicitly asked:</p>
+  <p>A <strong>symbol</strong> is a placeholder that never evaluates to a number until you substitute one. Combine symbols with operators and you get an <strong>expression</strong> — SymPy does only simple cleanup by itself (<code>x + x</code> becomes <code>2*x</code>). It expands, factors or simplifies further only when you ask:</p>
   <div class="pseudo-code">
 <span class="line">x = sp.Symbol(<span class="str">'x'</span>)              <span class="com"># the name is given as a string</span></span>
 <span class="line">x, y = sp.symbols(<span class="str">'x y'</span>)        <span class="com"># several at once (sympy.abc is a third way)</span></span>
@@ -829,7 +840,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 <section id="quiz">
   <div class="section-number">QUIZ · TEST BANK MODULE 3</div>
   <h2>Self-check quiz: 8 questions</h2>
-  <p>Straight from the course test bank. Click the option you believe is right — every option explains itself, so a wrong click still teaches you something.</p>
+  <p>Based on the course test bank, with some questions updated. Click the option you believe is right — every option explains itself, so a wrong click still teaches you something.</p>
   <div class="quiz-progress" id="quizProgress">Solved 0 / 8</div>
   <div id="quizContainer"></div>
 </section>
@@ -910,7 +921,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 
 <footer>
   Scientific Computing with Python · Module 3: Symbolic Mathematics with SymPy · self-study companion<br>
-  Videos, slides &amp; notebooks on 網路大學 · quiz taken from the course test bank · works with <code>03_SymPy.ipynb</code>
+  Videos, slides &amp; notebooks on 網路大學 · quiz based on the course test bank · works with <code>03_SymPy.ipynb</code>
 </footer>
 <script>
 /* ============================================================

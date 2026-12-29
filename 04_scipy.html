@@ -55,6 +55,7 @@ ul,ol{margin:0 0 1rem 1.4rem;}
 .info-box{background:#eef2ff;border:2px solid var(--accent2);border-radius:10px;padding:1.1rem 1.4rem;margin:1.3rem 0;position:relative;}
 .info-box .info-label{position:absolute;top:-11px;left:14px;background:var(--accent2);color:#fff;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:4px;letter-spacing:.05em;}
 .info-box.warm{background:#fef5e7;border-color:#d68910;}
+.upd{background:#fef5e7;border-left:4px solid #d68910;padding:.5rem .9rem;font-size:.88rem;margin:.8rem 0;}
 .info-box.warm .info-label{background:#d68910;}
 .info-box.green{background:#eafaf1;border-color:var(--accent3);}
 .info-box.green .info-label{background:var(--accent3);}
@@ -341,6 +342,17 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
   <p style="margin-bottom:0;">① <strong>Watch</strong> the video on 網路大學 (the breakdown table tells you what happens when) → ② <strong>Read</strong> the digest and run the code yourself in the notebook → ③ <strong>Play</strong> with the interactive widgets to test your intuition → ④ <strong>Discuss</strong> the think-about-it questions (an AI assistant is a great study partner) → ⑤ Finish the module with the <a href="#quiz">quiz</a> and <a href="#cards">flashcards</a>.</p>
 </div>
 
+<div class="info-box warm" id="updates">
+  <div class="info-label">🔄 UPDATED SINCE THE VIDEOS</div>
+  <p style="margin-bottom:.4rem;">The videos were recorded some years ago. Python packages have changed since then, and we have corrected a few explanations. <strong>Where this page differs from a video or its notebook, follow this page.</strong></p>
+  <ul style="margin:0;padding-left:1.2rem;">
+    <li><a href="#s46">4.6</a>: the notebook describes the <strong>p-value</strong> as the probability that the two variables are identical. <strong>That is not correct.</strong> The p-value is the probability of data at least this different <em>if the two means were equal</em>.</li>
+    <li><a href="#s41">4.1</a>: the notebook says the main <code>scipy</code> namespace mostly contains NumPy functions. Current SciPy versions have removed them.</li>
+    <li><a href="#s43">4.3</a>: the notebook says the eigenvectors of a symmetric matrix are always orthogonal. This is certain for <em>different</em> eigenvalues. If an eigenvalue is repeated, use <code>eigh()</code> to get orthogonal ones.</li>
+    <li>A few <a href="#quiz">quiz</a> questions have clearer wording than in the original test bank.</li>
+  </ul>
+</div>
+
 <section id="why">
   <div class="section-number">MODULE 4 · WHY LEARN THIS WHEN AI CAN WRITE IT?</div>
   <h2>What this module gives you that a prompt does not</h2>
@@ -402,7 +414,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 
   <div class="info-box warm">
     <div class="info-label">⚠ NAMESPACE FINE PRINT</div>
-    <p style="margin-bottom:0;">SciPy's routines live in <strong>sub-modules</strong>, so you practically never use <code>import scipy</code> alone: you import the sub-module you need. (Old SciPy versions also held copies of NumPy functions, such as <code>scipy.sin</code>. The video mentions them; current versions have removed them.)</p>
+    <p style="margin-bottom:0;">SciPy's routines live in <strong>sub-modules</strong>, so you practically never use <code>import scipy</code> alone: you import the sub-module you need. (Old SciPy versions also held copies of NumPy functions, such as <code>scipy.sin</code>. The original notebook describes them; current versions have removed them.)</p>
   </div>
 
   <h3>From problem to tool to check</h3>
@@ -781,6 +793,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
     <tr><td>statistic (t)</td><td class="tl">the sign shows which sample mean is larger; for the same sample sizes, a larger |t| means a smaller p</td></tr>
     <tr><td>pvalue (p)</td><td class="tl">IF the two means were truly equal, how likely is data at least this extreme? Small p (&lt; 0.05) → the equal-means assumption looks implausible → reject it; large p → the data cannot tell the means apart</td></tr>
   </table>
+  <p class="upd">🔄 <strong>Updated.</strong> The original notebook calls the p-value &quot;the probability of both variables being identical&quot;. That is a common misunderstanding: a p-value of 0.9 does <em>not</em> mean that the means are equal with probability 90%. Please use the meaning in this table.</p>
 
   <div class="mat-map">
     <span class="mm-title">MATERIALS · ON 網路大學 ▸</span>
@@ -804,7 +817,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 <section id="quiz">
   <div class="section-number">QUIZ · TEST BANK MODULE 4</div>
   <h2>Self-check quiz: 8 questions</h2>
-  <p>Straight from the course test bank. Click the option you believe is right — every option explains itself, so a wrong click still teaches you something.</p>
+  <p>Based on the course test bank, with some questions updated. Click the option you believe is right — every option explains itself, so a wrong click still teaches you something.</p>
   <div class="quiz-progress" id="quizProgress">Solved 0 / 8</div>
   <div id="quizContainer"></div>
 </section>
@@ -879,7 +892,7 @@ code,pre,.pseudo-code,.quiz-code,.opt-code,.big-formula,.dia text{font-variant-l
 
 <footer>
   Scientific Computing with Python · Module 4: High-level Scientific Computing with SciPy · self-study companion<br>
-  Videos, slides &amp; notebooks on 網路大學 · quiz taken from the course test bank · works with <code>04_SciPy.ipynb</code>
+  Videos, slides &amp; notebooks on 網路大學 · quiz based on the course test bank · works with <code>04_SciPy.ipynb</code>
 </footer>
 <script>
 /* ============================================================

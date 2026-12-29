@@ -24,7 +24,7 @@ Interactive self-study companion site for the **Scientific Computing with Python
 
 Each module page opens with "Why learn this when AI can write it?": what you decide yourself, what to check, and one program that runs but gives a wrong answer. Diagrams are inline SVG.
 
-Each module page includes per-video breakdown timelines, concept digests, interactive widgets, a self-check quiz from the course test bank, and key-term flashcards.
+Each module page includes per-video breakdown timelines, concept digests, interactive widgets, a self-check quiz based on the course test bank, and key-term flashcards.
 
 ### Prerequisite pages (P1–P8)
 
